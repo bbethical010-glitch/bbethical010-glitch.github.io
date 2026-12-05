@@ -45,53 +45,78 @@ export default function About() {
                 textShadow: '4px 4px 0px #f4c300, -1px -1px 0px #f4c300, 1px -1px 0px #f4c300, -1px 1px 0px #f4c300, 1px 1px 0px #f4c300',
               }}
             >
-              About Meme Capsule
+              About Us
             </h1>
             <h2 className="font-oswald font-bold text-gold text-lg uppercase tracking-wider mt-4">
-              The Story. The App. The Chaos.
+              The Chaos. The App. The Tale.
             </h2>
             <div className="border-b-2 border-gold mt-8" />
           </div>
         </section>
 
-        {/* ─── Section 2 — What Is Meme Capsule (Entity Definition Block) ─── */}
+        {/* ─── Section 2 — The Story ─── */}
         <section className="py-16 px-4 bg-[#131313]">
           <div className="max-w-[720px] mx-auto">
-            <span className="font-oswald text-[11px] font-semibold uppercase tracking-[0.2em] text-muted block mb-6">
-              WHAT IS MEME CAPSULE
-            </span>
+            <p className="font-oswald text-lg md:text-xl font-bold tracking-wide text-gold mb-6">
+              WTF IS Meme Capsule?
+            </p>
             <div className="font-oswald text-text text-base leading-relaxed space-y-6">
               <p>
-                Meme Capsule is a free Android application available on the Google Play Store,
-                developed by{' '}
-                <Link to="/team" className="text-gold underline hover:text-purple transition-colors" data-cursor>
-                  Team Meme_Capsule
-                </Link>{' '}
-                and launched in 2026. It delivers random memes to users with a single button press.
-                The app has no social feed, no algorithm, and no content personalisation of any kind.
-                Every meme in the collection is curated from internet culture and filtered to ensure
-                it is appropriate for general audiences.
+                It started with three Musketeers: Pratham, Faraz &amp; Anmol (us!).
+                <br />
+                We were way too deep into the meme culture. We spent an unreasonable amount of time
+                watching, making, and sharing memes (nothing to be ashamed of).
               </p>
               <p>
-                Users can save memes to a personal Meme Vault or themed Mood Boards, react and
-                share directly to WhatsApp, Instagram, Telegram, and Discord via a flush
-                draggable Share Sheet Ribbon, and download favorites straight to their phone gallery.
-                Powered by a 12-meme rolling FIFO prefetch engine, every drop arrives with zero
-                loading pauses between stacks. The app also blends in a continuous stream of fresh
-                internet culture, with automatic safety and spoiler filtering applied. Meme Capsule
-                is free of charge and supported by infrequent advertisements.
+                We found the current memescape to be algorithmic, AI-driven treadmill. So we decided
+                to save the world by bringing back Classic Internet Essentials: Chaos, Randomness
+                &amp; Communities.
+              </p>
+              <p>And that&rsquo;s why we built Meme Capsule.</p>
+              <p>At its heart, Meme Capsule is a meme discovery application.</p>
+              <p>
+                Open it, press the button, and discover something from our growing collection of
+                handpicked memes. Find something you like? Keep it in your Meme Vault. Want to
+                organise your favourites? Make Mood Boards. Found something that perfectly
+                describes your friend&apos;s current situation? Share it with them.
+              </p>
+              <p>Simple enough.</p>
+              <p>But we&apos;re not particularly interested in stopping there.</p>
+
+              <h3 className="font-anton text-2xl md:text-3xl text-gold uppercase tracking-wide pt-4">
+                THERE&apos;S MORE TO THIS THAN MEMES.
+              </h3>
+
+              <p>
+                Behind every meme is a little piece of internet culture. Sometimes there&apos;s a
+                whole rabbit hole.
               </p>
               <p>
-                The app is available exclusively for Android devices via the Google Play Store. The
-                official website is memecapsule.wtf.
+                We want Meme Capsule to grow into a place where people don&apos;t just consume memes,
+                but discover, collect, share, participate and find rabbit holes behind memes.
               </p>
+              <p>
+                A place with its own identity, its own collections and, eventually, its own
+                community.
+              </p>
+              <p>That&apos;s the bigger picture.</p>
+
+              <h3 className="font-anton text-2xl md:text-3xl text-gold uppercase tracking-wide pt-4">
+                THAT&apos;S ABOUT IT. FOR NOW.
+              </h3>
+
+              <p>Meme Capsule is free of charge and supported by infrequent advertisements.</p>
+              <p>The app is available exclusively for Android devices.</p>
             </div>
           </div>
         </section>
 
-        {/* ─── Section 3 — Quick Facts Grid ─── */}
+        {/* ─── Section 3 — Quick Facts Grid (Information for NERDS) ─── */}
         <section className="py-16 px-4 bg-[#131313] border-t border-purple/20">
           <div className="max-w-4xl mx-auto">
+            <p className="font-oswald text-xs font-semibold tracking-[0.2em] text-gold mb-6">
+              Information for NERDS:
+            </p>
             <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
               {QUICK_FACTS.map((fact) => (
                 <div
