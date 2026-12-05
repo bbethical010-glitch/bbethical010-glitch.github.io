@@ -104,7 +104,15 @@ export default function About() {
 
                   <div className="font-oswald text-text text-base sm:text-lg leading-relaxed space-y-5">
                     <p className="text-lg sm:text-xl font-medium text-text leading-snug">
-                      It started with three Musketeers: Pratham, Faraz &amp; Anmol (us!).
+                      It started with three Musketeers:{' '}
+                      <Link
+                        to="/team"
+                        className="text-gold hover:text-purpleLight transition-colors underline decoration-gold/70 underline-offset-4"
+                        data-cursor
+                      >
+                        Pratham, Faraz &amp; Anmol
+                      </Link>{' '}
+                      (us!).
                       <br />
                       <span className="text-muted text-base sm:text-lg font-normal block mt-2">
                         We were way too deep into the meme culture. We spent an unreasonable amount
