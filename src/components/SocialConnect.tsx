@@ -93,7 +93,7 @@ export function FooterSocialStrip() {
 export function AboutOfficialChannels() {
   return (
     <div>
-      <h3 className="section-heading font-anton text-2xl md:text-3xl uppercase mb-1">
+      <h3 className="section-heading font-anton text-2xl sm:text-3xl text-gold uppercase mb-1">
         OFFICIAL CHANNELS
       </h3>
       <p className="section-sub font-oswald text-sm text-muted mb-6">
