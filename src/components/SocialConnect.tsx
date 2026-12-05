@@ -87,12 +87,12 @@ export function FooterSocialStrip() {
 }
 
 /**
- * PLACEMENT 2 — ABOUT / PRESS KIT OFFICIAL CHANNELS GRID
- * Card row placed where the existing "For press enquiries..." line sits.
+ * PLACEMENT 2 — ABOUT PAGE OFFICIAL CHANNELS GRID
+ * Card row placed in the Official Channels section on /about.
  */
 export function AboutOfficialChannels() {
   return (
-    <div className="border-t border-purple/20 pt-8 my-8">
+    <div>
       <h3 className="section-heading font-anton text-2xl md:text-3xl uppercase mb-1">
         OFFICIAL CHANNELS
       </h3>

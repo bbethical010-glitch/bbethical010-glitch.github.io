@@ -33,7 +33,7 @@ Traditional social platforms lock users into algorithmic feedback loops and enga
 - [Editorial & Culture Hub](https://memecapsule.wtf/editorial) *(Draft Status — currently deactivated in public navigation)*: Long-form essays on meme history, serendipity, and human curation ethics.
 - [How It Works](https://memecapsule.wtf/how-it-works): Product philosophy and experience guide.
 - [FAQ](https://memecapsule.wtf/faq): Frequently asked questions.
-- [About & Press Kit](https://memecapsule.wtf/about): Brand story, quick facts, and press assets.
+- [About](https://memecapsule.wtf/about): Brand story, quick facts, and official channels.
 - [Meet the Team](https://memecapsule.wtf/team): Team directory and developer credits.
 - [Terms of Service](https://memecapsule.wtf/terms): Terms of service, user conduct, intellectual property, and disclaimers.
 - [Privacy Policy](https://memecapsule.wtf/privacy): In-app data erasure, Google AdSense disclosures, and global privacy compliance details.

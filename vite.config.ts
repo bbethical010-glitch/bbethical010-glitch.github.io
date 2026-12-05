@@ -14,7 +14,7 @@ const ROUTE_SEO: Record<string, { title: string; description: string }> = {
   },
   '/about': {
     title: 'About Meme Capsule — Hand-Curated Random Meme App',
-    description: 'Learn about Meme Capsule: the story, the team, zero-algorithm philosophy, and press kit for the random meme delivery app on Android.',
+    description: 'Learn about Meme Capsule: the story, the team, and the zero-algorithm philosophy behind the random meme delivery app on Android.',
   },
   '/team': {
     title: 'Meet the Team — Meme Capsule',

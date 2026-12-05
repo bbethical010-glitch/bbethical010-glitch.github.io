@@ -1,6 +1,6 @@
-import { useState, useEffect } from 'react'
+import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowLeft, Download, Copy, Check } from 'lucide-react'
+import { ArrowLeft } from 'lucide-react'
 import { Navbar } from '../components/Navbar'
 import { Footer } from '../components/Footer'
 import { CustomCursor } from '../components/CustomCursor'
@@ -11,21 +11,6 @@ import { useNavbarScroll } from '../hooks/useNavbarScroll'
 import { CONFIG, trackInstallClick } from '../constants/config'
 import { AboutOfficialChannels } from '../components/SocialConnect'
 
-const DESCRIPTIONS = [
-  {
-    label: 'SHORT (UNDER 10 WORDS)',
-    text: 'Random memes. One tap. No algorithm.',
-  },
-  {
-    label: 'MEDIUM (UNDER 30 WORDS)',
-    text: 'Meme Capsule is a free Android app that delivers hand-curated random memes with one tap. No feed, no algorithm, just pure meme chaos.',
-  },
-  {
-    label: 'LONG (UNDER 80 WORDS)',
-    text: 'Meme Capsule is a free entertainment app for Android that randomly delivers curated memes from a library of thousands of hand-picked images, blended with fresh trending internet humor. Users tap one button to receive a meme — there is no algorithm, no personalisation, and no endless scrolling. Memes can be saved to a personal vault, shared to any messaging app, or downloaded directly to the phone gallery.',
-  },
-]
-
 const QUICK_FACTS: { label: string; value: string; href?: string }[] = [
   { label: 'PLATFORM', value: 'Android' },
   { label: 'DEVELOPER', value: 'Team Meme_Capsule', href: '/team' },
@@ -34,48 +19,6 @@ const QUICK_FACTS: { label: string; value: string; href?: string }[] = [
   { label: 'PRICE', value: 'Free' },
   { label: 'CATEGORY', value: 'Entertainment' },
 ]
-
-function CopyButton({ text }: { text: string }) {
-  const [copied, setCopied] = useState(false)
-
-  const handleCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(text)
-      setCopied(true)
-      setTimeout(() => setCopied(false), 2000)
-    } catch {
-      // Fallback for older browsers
-      const textarea = document.createElement('textarea')
-      textarea.value = text
-      document.body.appendChild(textarea)
-      textarea.select()
-      document.execCommand('copy')
-      document.body.removeChild(textarea)
-      setCopied(true)
-      setTimeout(() => setCopied(false), 2000)
-    }
-  }
-
-  return (
-    <button
-      onClick={handleCopy}
-      className="neo-button-primary px-4 py-1.5 text-xs flex items-center gap-1.5 whitespace-nowrap"
-      data-cursor
-    >
-      {copied ? (
-        <>
-          <Check size={12} />
-          COPIED ✓
-        </>
-      ) : (
-        <>
-          <Copy size={12} />
-          COPY
-        </>
-      )}
-    </button>
-  )
-}
 
 export default function About() {
   useScrollReveal()
@@ -178,109 +121,9 @@ export default function About() {
           </div>
         </section>
 
-        {/* ─── Section 4 — Press Kit ─── */}
+        {/* ─── Section 4 — Official Channels ─── */}
         <section className="py-16 px-4 bg-[#131313] border-t border-purple/20">
           <div className="max-w-4xl mx-auto">
-            <h2 className="font-anton text-4xl text-gold uppercase mb-2">Press Kit</h2>
-            <p className="font-oswald text-muted text-base mb-10">
-              Everything you need to write about us.
-            </p>
-
-            {/* Subsection A — One-liner descriptions */}
-            <div className="space-y-4 mb-12">
-              {DESCRIPTIONS.map((desc) => (
-                <div
-                  key={desc.label}
-                  className="border-l-4 border-purple bg-surface p-4 rounded-none flex flex-col sm:flex-row sm:items-start gap-3"
-                >
-                  <div className="flex-1">
-                    <span className="font-oswald text-[11px] font-semibold uppercase tracking-[0.2em] text-gold block mb-2">
-                      {desc.label}
-                    </span>
-                    <p className="font-oswald text-sm text-text leading-relaxed">
-                      {desc.text}
-                    </p>
-                  </div>
-                  <div className="flex-shrink-0 self-start sm:self-center">
-                    <CopyButton text={desc.text} />
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            {/* Subsection B — Brand Assets */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
-              {/* App Logo Card */}
-              <div
-                className="border-2 border-purple bg-surface rounded-none p-6"
-                style={{ boxShadow: '4px 4px 0px #dd0061' }}
-              >
-                <div className="flex items-center justify-center mb-4">
-                  <div className="w-24 h-24 bg-[#131313] border-2 border-purple p-2">
-                    <picture>
-                      <source srcSet="/logo.webp" type="image/webp" />
-                      <img
-                        src="/logo.webp"
-                        alt="Meme Capsule App Logo"
-                        className="w-full h-full object-contain"
-                        width="512"
-                        height="512"
-                      />
-                    </picture>
-                  </div>
-                </div>
-                <span className="font-oswald font-bold uppercase text-gold text-sm tracking-wider block text-center mb-1">
-                  APP LOGO
-                </span>
-                <span className="font-oswald text-[10px] text-muted uppercase tracking-wider block text-center mb-4">
-                  WebP · PNG · 512×512px
-                </span>
-                <a
-                  href="/logo.webp"
-                  download="meme-capsule-logo.webp"
-                  className="neo-button-primary w-full py-2 text-sm flex items-center justify-center gap-2"
-                  data-cursor
-                >
-                  <Download size={14} />
-                  DOWNLOAD LOGO
-                </a>
-              </div>
-
-              {/* OG Image Card */}
-              <div
-                className="border-2 border-purple bg-surface rounded-none p-6"
-                style={{ boxShadow: '4px 4px 0px #dd0061' }}
-              >
-                <div className="flex items-center justify-center mb-4">
-                  <div className="w-full max-w-[200px] bg-[#131313] border-2 border-purple p-1">
-                    <img
-                      src="/og-image.png"
-                      alt="Meme Capsule OG Banner Image"
-                      className="w-full h-auto object-cover"
-                      width="1200"
-                      height="630"
-                    />
-                  </div>
-                </div>
-                <span className="font-oswald font-bold uppercase text-gold text-sm tracking-wider block text-center mb-1">
-                  BANNER / OG IMAGE
-                </span>
-                <span className="font-oswald text-[10px] text-muted uppercase tracking-wider block text-center mb-4">
-                  PNG · 1200×630px
-                </span>
-                <a
-                  href="/og-image.png"
-                  download="meme-capsule-og-image.png"
-                  className="neo-button-primary w-full py-2 text-sm flex items-center justify-center gap-2"
-                  data-cursor
-                >
-                  <Download size={14} />
-                  DOWNLOAD BANNER
-                </a>
-              </div>
-            </div>
-
-            {/* Subsection C — Official Channels */}
             <AboutOfficialChannels />
           </div>
         </section>

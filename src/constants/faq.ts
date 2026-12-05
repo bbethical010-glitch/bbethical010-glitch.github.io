@@ -60,20 +60,12 @@ export const FAQ = [
     a: 'The Meme Vault is your personal saved memes collection inside Meme Capsule. When you tap the VAULT button on any meme, it is saved to your vault and can be viewed, shared, or downloaded at any time. Your vault is stored locally on your device.',
   },
   {
-    q: 'Why is there no algorithm in Meme Capsule?',
-    a: 'Meme Capsule was designed specifically to avoid the filter bubble problem that affects most social media platforms. By delivering completely random memes with no personalisation, the app ensures that every session is unpredictable and every user sees a different variety of content.',
-  },
-  {
     q: 'How often is the meme collection updated?',
     a: 'The curated meme library is updated regularly as new content is added, alongside a continuous stream of fresh trending internet humor in real time.',
   },
   {
     q: 'How does in-app data and history erasure work?',
     a: 'Inside the Android app (v2.8+), tap the top-left Settings gear to open Data & History Erasure. You can Delete All App History & Data (full 2-step local wipe), Clear Past Viewing History & Stats, or Empty Vault & Mood Boards with zero cloud tracking.',
-  },
-  {
-    q: 'What is the 12-Meme Rolling FIFO Prefetch Engine?',
-    a: 'Meme Capsule v3.1+ runs a 12-meme rolling buffer. Once you view 60%–70% of the loaded stack, the app silently refills the next batch in the background with streaming decode, eliminating loading pauses between stacks.',
   },
   {
     q: 'Who built Meme Capsule?',

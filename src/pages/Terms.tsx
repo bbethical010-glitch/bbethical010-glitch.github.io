@@ -58,7 +58,7 @@ export default function Terms() {
             <ul className={listClassName}>
               <li>Informational resources, articles, and cultural commentary regarding internet humor and digital culture;</li>
               <li>A client-side interactive preview simulator illustrating the random drop mechanics of the mobile application;</li>
-              <li>Official press kits, media assets, team backgrounds, and product changelogs;</li>
+              <li>Brand overview, team backgrounds, official channels, and product changelogs;</li>
               <li>Inquiries, customer support, and communication facilities via our contact form; and</li>
               <li>Links to download the official Android application from the Google Play Store.</li>
             </ul>

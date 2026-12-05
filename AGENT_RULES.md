@@ -3,7 +3,7 @@
 
 > **STOP. MANDATORY PRE-READ BEFORE TOUCHING ANY CODE:**
 > Before inspecting files or writing a single line of code in this repository, you **MUST** read this file completely and adhere to every instruction throughout your entire task.
-> This repository houses the public promotional, press, and brand showcase web platform: **https://memecapsule.wtf**.
+> This repository houses the public promotional and brand showcase web platform: **https://memecapsule.wtf**.
 
 ---
 
@@ -28,7 +28,7 @@ The following components and systems are **STRICTLY PROTECTED**. Agents **MUST N
 
 ### A. Core Platform & Prerendering Architecture
 - **Static HTML Prerendering**: Pre-rendered static landing pages for instant SEO, social crawlers, Google bot, and 0-latency first contentful paint. Do not switch to Next.js, Gatsby, or heavy SSR frameworks.
-- **Multi-Page Routing**: Root `/`, `/about` (Press Kit & Team), `/privacy` (Privacy Policy & Subprocessors), and contact forms.
+- **Multi-Page Routing**: Root `/`, `/about` (Brand Story, Quick Facts & Official Channels), `/team`, `/privacy` (Privacy Policy & Subprocessors), and contact forms.
 - **SEO, GEO & AEO Systems**: JSON-LD structured schemas, OpenGraph/Twitter meta cards, dynamic prerender meta headers, and `sitemap.xml` / `robots.txt`.
 
 ### B. Interactive Promotional Features

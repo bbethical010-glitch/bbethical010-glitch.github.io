@@ -482,7 +482,7 @@
     .connect-strip { flex-direction: column; align-items: flex-start; }
   }
 
-  /* --- official channels card row (About / Press Kit) --- */
+  /* --- official channels card row (About) --- */
   .channels-grid {
     display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 28px;
   }
