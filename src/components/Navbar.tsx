@@ -111,7 +111,7 @@ export function Navbar({ isHidden = false, isStuck = false }: NavbarProps) {
   const navGroups: NavGroup[] = [
     {
       key: 'product',
-      label: 'Product',
+      label: 'For Nerds',
       borderAccent: 'border-purple',
       desktopItems: [
         { label: 'Features', href: '/#features', scrollId: 'features' },
@@ -277,7 +277,7 @@ export function Navbar({ isHidden = false, isStuck = false }: NavbarProps) {
                   e.preventDefault()
                   handleScroll('hero')
                 }}
-                className={`nav-link-anim font-oswald text-sm lg:text-base uppercase font-semibold transition-colors ${
+                className={`nav-link-anim whitespace-nowrap font-oswald text-sm lg:text-base uppercase font-semibold transition-colors ${
                   location.pathname === '/' ? 'text-gold' : 'text-text hover:text-gold'
                 }`}
                 data-cursor
@@ -337,7 +337,7 @@ export function Navbar({ isHidden = false, isStuck = false }: NavbarProps) {
                         }`}
                         data-cursor
                       >
-                        <span className="nav-link-anim">
+                        <span className="nav-link-anim whitespace-nowrap">
                           <span>{group.label}</span>
                           <span className="alt">{group.label}</span>
                         </span>

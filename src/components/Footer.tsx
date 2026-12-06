@@ -52,9 +52,9 @@ export function Footer() {
 
           {/* Hierarchical Navigation & Highlights Grid */}
           <div className="lg:col-span-9 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-8" data-rv="up" style={{ transitionDelay: '100ms' }}>
-            {/* Product */}
+            {/* For Nerds */}
             <div className="flex flex-col">
-              <span className="font-anton text-lg text-text mb-3 uppercase">Product</span>
+              <span className="font-anton text-lg text-text mb-3 uppercase">For Nerds</span>
               <div className="flex flex-col gap-2 font-oswald text-sm">
                 <a href="/" onClick={(e) => { e.preventDefault(); handleScroll('hero') }} className="text-muted hover:text-gold uppercase w-fit" data-cursor>Home</a>
                 <a href="/#features" onClick={(e) => { e.preventDefault(); handleScroll('features') }} className="text-muted hover:text-gold uppercase w-fit" data-cursor>Features</a>
