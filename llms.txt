@@ -28,7 +28,8 @@ Traditional social platforms lock users into algorithmic feedback loops and enga
 - **Lightweight Android Native:** Fast load times with negligible battery and data usage.
 
 ## Key Pages
-- [Official Website](https://memecapsule.wtf): Main interactive meme drop and overview.
+- [Official Website](https://memecapsule.wtf): Overview, features, and Android app download.
+- [Live Meme Drop Demo](https://memecapsule.wtf/live-drop): Limited interactive web sandbox featuring Hit Me capsule drops, 12 reactions, Meme Vault (max 5), Mood Boards (max 2), and Downloads (max 2).
 - [Content Guidelines](https://memecapsule.wtf/guidelines): Editorial standards, anti-toxicity rules, humor taxonomy, and DMCA policy.
 - [Editorial & Culture Hub](https://memecapsule.wtf/editorial) *(Draft Status — currently deactivated in public navigation)*: Long-form essays on meme history, serendipity, and human curation ethics.
 - [How It Works](https://memecapsule.wtf/how-it-works): Product philosophy and experience guide.
