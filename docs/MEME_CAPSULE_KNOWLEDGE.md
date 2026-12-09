@@ -580,21 +580,19 @@ Settings was refactored from an ephemeral popup modal into an authentic first-cl
   - Tailwind CSS v3.4 (`^3.4.19`) with PostCSS & Autoprefixer
   - TypeScript 6 (`~6.0.2`) with strict type checking
 - **Deterministic Static Prerendering (`ReactSSRRenderer`):** 
-  Uses `vite-plugin-prerender` with an in-process headless `ReactSSRRenderer` (leveraging `react-dom/server` and `react-router-dom/server`'s `StaticRouter`) to produce fully-baked, SEO-ready static HTML files for all 8 active public routes (`/`, `/about`, `/team`, `/faq`, `/how-it-works`, `/privacy`, `/terms`, `/guidelines`). (Note: `/editorial` is preserved in draft status and excluded from active prerender routes).
+  Uses `vite-plugin-prerender` with an in-process headless `ReactSSRRenderer` (leveraging `react-dom/server` and `react-router-dom/server`'s `StaticRouter`) to produce fully-baked, SEO-ready static HTML files for all 9 active public routes (`/`, `/live-drop`, `/about`, `/team`, `/faq`, `/how-it-works`, `/privacy`, `/terms`, `/guidelines`). (Note: `/editorial` is preserved in draft status and excluded from active prerender routes).
 - **Dynamic Route-Specific SEO Metadata Injection:** 
   During build-time prerendering, `ReactSSRRenderer` reads route configurations (`ROUTE_SEO`) and surgically injects route-specific `<title>`, `<meta name="description">`, `<link rel="canonical">`, Open Graph tags (`og:title`, `og:description`, `og:url`), and Twitter card metadata directly into each route's generated `index.html`. This ensures 100% crawl fidelity without relying on JavaScript hydration or client-side redirects (`404.html`).
 
-### 4.2 Interactive Live Drop Preview Simulator, 4-Card 3D Spring Stack & 10-Meme Session Quota
-Located in `src/components/MemePreview.tsx`, `src/components/MemeStack.tsx`, `src/components/MemeCard.tsx`, and `src/components/GestureTeachingHand.tsx`:
-- **10-Meme Preview Stack Quota (`MAX_SESSION_MEMES = 10`):**
-  - Expanded web preview session limit to a full 10 memes (`MAX_SESSION_MEMES = 10`).
-  - Users can experience all 10 unhinged drops sequentially through gesture swiping (Right to Keep, Left to Skip, Up to Vault) or arrow keys.
-  - Upon completing all 10 swipes, the deck transitions cleanly into an authentic Neo-Brutalist "All 10 Memes Dropped" completion state with direct Google Play install CTA.
-- **Concurrent Batch Loading & Pre-Warmed Queue Architecture:**
-  - Initializes the 10-meme preview stack with pre-warmed fallback memes so the queue is never undefined across any of the 4 deck positions.
-  - Concurrently batch-fetches all 10 live candidate memes via `Promise.all` on component mount and warms the browser image cache upfront.
-  - Completely eliminated the sequential prefetch loop, eager loading shimmers, and the "PREFETCHING DROP..." placeholder card.
-  - Primary CTA ("HIT ME") click mounts the 4-card 3D perspective spring stack instantly with zero network delay.
+### 4.2 Dedicated `/live-drop` Interactive App Demo, 4-Card 3D Spring Stack & Sandbox Quotas
+Located in `src/pages/LiveDropPage.tsx`, `src/components/demo/DemoAppShell.tsx`, `src/components/demo/DemoModals.tsx`, `src/constants/demoConfig.ts`, `src/components/MemeStack.tsx`, `src/components/MemeCard.tsx`, and `src/components/GestureTeachingHand.tsx` (`src/components/MemePreview.tsx` remains preserved in codebase; decoupled from `Home.tsx`):
+- **Dedicated Route & Homepage Entry:**
+  - Removed `<MemePreview />` (`#see-it-in-action`) from `Home.tsx`, `ScrollRail.tsx`, and `useNavbarScroll.ts`.
+  - Updated Hero `SEE IT IN ACTION` CTA (`src/components/Hero.tsx`) to `<Link to="/live-drop">`, sending visitors directly to the dedicated demo experience.
+- **Full 4-Tab Interactive App Sandbox (`DemoAppShell.tsx`) & Enforced Limits (`DEMO_LIMITS`):**
+  - Replicates the core Android app (`com.meme.capsule`) inside a Neo-Brutalist web frame: `Home` (`HIT ME` capsule waiting screen, 1-time `+2 BONUS DROP`, locked `TRIPLE` prompt, 4-card swipe deck with `SKIP` / `VAULT & NEXT` / `NEXT DROP` + 4-column `LIKE` [double-tap stamp + 12-reaction dock] / `VAULT` / `PIN` / `MORE` [`SHARE`, `DOWNLOAD`, `REPORT`] bar), `Vault` (search, `All`/`Liked` filters, `2x`/`3x` grid toggle, full lightbox, item actions), `Mood Boards` (`Main Vault` + custom board creation and meme pinning), and `Settings` (`Experience` FX/toggle preferences, `Membership` store pack previews, `Privacy` data reset).
+  - Enforces web demo quotas in memory: **10** base drops (**+2** optional 1-time Bonus Drop = 12 max pool via fixed `maxPoolSize = 12` in `MemeStack.tsx`), **5** Vault saves (`maxVaultSaves`), **2** Mood Boards (`maxMoodBoards`), and **2** downloads (`maxDownloads`) with `DemoLimitModal` prompting Google Play install upon reaching any cap.
+  - Live telemetry bar (`LiveDropPage.tsx`) tracks drops left, Vault saves (`0/5`), Mood Boards (`1/2`), and downloads (`0/2`) alongside a Sandbox Guide and Web Demo vs. Full Android App comparison table.
 - **Streamlined App Highlights & Primary CTA:**
   - Inscribed primary CTA button with "HIT ME" replacing "OPEN CAPSULE" for direct arcade-action consistency with the mobile application.
   - Streamlined App Highlights in footer to four focused truths: Android Only, Free to use, No Sign up required, and Occasional Ads.
@@ -645,8 +643,9 @@ Located in `src/components/MemePreview.tsx`, `src/components/MemeStack.tsx`, `sr
 - **Dedicated Deep-Dive (`src/pages/HowItWorksPage.tsx` & `src/components/HowItWorksDetail.tsx`):** Detailed breakdown covering the curated catalog, edge delivery, Reddit auxiliary feed SFW filtering, and the zero-account, in-app privacy erasure architecture.
 
 ### 4.7 Multi-Page Web Routing & Dedicated Pages
-The platform implements full client-side routing and static build prerendering across 9 distinct pages, organized across `Navbar.tsx` (desktop dropdowns & mobile accordions) and `Footer.tsx` under a 5-group hierarchy: **1. Home** (`/` in `Navbar.tsx` and brand title in `Footer.tsx`), **2. For Nerds** (`Features` `/#features`, `How It Works` `/how-it-works`), **3. About** (`About Us` `/about`, `Team` `/team`), **4. Support** (`FAQ` `/faq`, `Contact` `/#contact`), and **5. Policies** (`Terms of Service` `/terms`, `Privacy Policy` `/privacy`, `Content Guidelines` `/guidelines`):
-- **Home (`/`):** Full interactive landing experience featuring hero, live drop simulator, 3D screenshots, features grid, How It Works summary, and download CTAs.
+The platform implements full client-side routing and static build prerendering across 9 distinct pages, organized across `Navbar.tsx` (desktop dropdowns `lg:flex` & mobile/tablet accordions `lg:hidden`) and `Footer.tsx`: top-level **1. Home** (`/` in `Navbar.tsx` and brand title in `Footer.tsx`), top-level **2. Live Drop** (`/live-drop` in `Navbar.tsx` desktop/drawer and under `For Nerds` in `Footer.tsx`), **3. For Nerds** (`Features` `/#features`, `How It Works` `/how-it-works`, plus `Live Drop` in `Footer.tsx`), **4. About** (`About Us` `/about`, `Team` `/team`), **5. Support** (`FAQ` `/faq`, `Contact` `/#contact`), and **6. Policies** (`Terms of Service` `/terms`, `Privacy Policy` `/privacy`, `Content Guidelines` `/guidelines`):
+- **Home (`/`):** Streamlined landing experience featuring hero (with Hero CTA `SEE IT IN ACTION` linking to `/live-drop`), 3D screenshots, features grid, How It Works summary, changelog, FAQ preview, contact form, and download CTAs.
+- **Live Meme Drop (`/live-drop`):** Dedicated interactive sandbox (`LiveDropPage.tsx` + `DemoAppShell.tsx`) mirroring all core mobile app views (`Home`, `Vault`, `Mood Boards`, `Settings`) with live quota telemetry (`10 drops + 2 bonus`, `5 Vault saves`, `2 Mood Boards`, `2 downloads`), sandbox controls guide, and Android comparison table.
 - **Meme Culture & Editorial Hub (`/editorial` — DRAFT STATUS):** 
   > **STATUS: DRAFT / INACTIVE (Preserved in Codebase, Decoupled from Live Site)**  
   > *Context & Decision:* Implemented in commit `e1293fe` to satisfy AdSense publisher depth standards with 4 long-form cultural essays. However, because core team consensus was not established prior to live deployment, the feature has been placed into **Draft Status**. The source component (`src/pages/Editorial.tsx`), essays, and styling are 100% preserved in the codebase, but the public route, navigation tabs (Desktop & Mobile Navbar, Footer), sitemap entry, and prerendering are deactivated.  

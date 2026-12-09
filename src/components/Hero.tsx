@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { Sparkles, ChevronDown } from 'lucide-react'
 import { CONFIG, trackInstallClick } from '../constants/config'
 // [DRAFT FEATURE] HeroPhoneMockup is preserved in codebase but deactivated from live hero.
@@ -98,9 +99,9 @@ export function Hero() {
           >
             <img src="/google-play-badge.svg" alt="Get it on Google Play" className="h-[64px] md:h-[72px] w-auto" width="200" height="60" />
           </a>
-          <button onClick={() => handleScroll('see-it-in-action')} className="neo-button-secondary px-8 py-4 text-lg" data-cursor>
+          <Link to="/live-drop" className="neo-button-secondary px-8 py-4 text-lg inline-block" data-cursor>
             See it in Action
-          </button>
+          </Link>
         </div>
 
         {/* [DRAFT FEATURE] Flagship Phone Mockup (deactivated; see HeroPhoneMockup.tsx to reactivate):
@@ -113,9 +114,9 @@ export function Hero() {
       {/* Subtle Scroll Down Arrow */}
       <div 
         className="mt-12 text-gold/80 hover:text-gold cursor-pointer transition-colors animate-bounce flex items-center justify-center" 
-        onClick={() => handleScroll('see-it-in-action')}
+        onClick={() => handleScroll('features')}
         data-cursor
-        aria-label="Scroll to see it in action"
+        aria-label="Scroll to features"
       >
         <ChevronDown size={36} strokeWidth={2.5} />
       </div>

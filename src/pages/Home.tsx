@@ -2,7 +2,6 @@ import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 import { Navbar } from '../components/Navbar'
 import { Hero } from '../components/Hero'
-import { MemePreview } from '../components/MemePreview'
 import { Features } from '../components/Features'
 import { Screenshots } from '../components/Screenshots'
 import { HowItWorks } from '../components/HowItWorks'
@@ -65,7 +64,6 @@ export default function Home() {
         <div id="hero">
           <Hero />
         </div>
-        <MemePreview />
         <Features />
         <Screenshots />
         <HowItWorks />

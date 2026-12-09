@@ -56,6 +56,7 @@ export function Footer() {
             <div className="flex flex-col">
               <span className="font-anton text-lg text-text mb-3 uppercase">For Nerds</span>
               <div className="flex flex-col gap-2 font-oswald text-sm">
+                <Link to="/live-drop" className="text-muted hover:text-gold uppercase w-fit" data-cursor>Live Drop</Link>
                 <a href="/#features" onClick={(e) => { e.preventDefault(); handleScroll('features') }} className="text-muted hover:text-gold uppercase w-fit" data-cursor>Features</a>
                 <Link to="/how-it-works" className="text-muted hover:text-gold uppercase w-fit" data-cursor>How It Works</Link>
               </div>

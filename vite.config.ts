@@ -44,6 +44,11 @@ const ROUTE_SEO: Record<string, { title: string; description: string }> = {
     title: 'Content Guidelines & Curation Standards — Meme Capsule',
     description: 'Public curation standards, anti-toxicity policies, humor taxonomy, and safety protocols for Meme Capsule.',
   },
+  '/live-drop': {
+    title: 'Live Meme Drop Interactive App Demo — Meme Capsule',
+    description:
+      'Try Meme Capsule live in your browser: Hit Me drops, 12 reactions, Meme Vault saves, Mood Boards, Downloads, and App Settings with demo limits.',
+  },
 }
 
 class ReactSSRRenderer {
@@ -113,7 +118,7 @@ export default defineConfig({
     vitePrerender({
       staticDir: path.join(process.cwd(), 'dist'),
       // [DRAFT FEATURE] '/editorial' is drafted; to reactivate prerendering, add '/editorial' back to routes:
-      routes: ['/', '/privacy', '/terms', '/about', '/guidelines', '/faq', '/how-it-works', '/team'],
+      routes: ['/', '/live-drop', '/privacy', '/terms', '/about', '/guidelines', '/faq', '/how-it-works', '/team'],
       renderer: new ReactSSRRenderer(),
     })
   ],

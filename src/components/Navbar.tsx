@@ -269,7 +269,7 @@ export function Navbar({ isHidden = false, isStuck = false }: NavbarProps) {
             </Link>
 
             {/* Desktop Navigation Links */}
-            <div className="hidden md:flex items-center space-x-3.5 lg:space-x-7">
+            <div className="hidden lg:flex items-center space-x-5 xl:space-x-7">
               {/* 1. Home */}
               <a
                 href="/"
@@ -285,6 +285,19 @@ export function Navbar({ isHidden = false, isStuck = false }: NavbarProps) {
                 <span>Home</span>
                 <span className="alt">Home</span>
               </a>
+
+              {/* 2. Live Drop */}
+              <Link
+                to="/live-drop"
+                onClick={() => setOpenDropdown(null)}
+                className={`nav-link-anim whitespace-nowrap font-oswald text-sm lg:text-base uppercase font-semibold transition-colors ${
+                  location.pathname === '/live-drop' ? 'text-gold' : 'text-text hover:text-gold'
+                }`}
+                data-cursor
+              >
+                <span>Live Drop</span>
+                <span className="alt">Live Drop</span>
+              </Link>
 
               {/* 2-5. Product, About, Support, Policies */}
               {navGroups.map((group) => {
@@ -389,7 +402,7 @@ export function Navbar({ isHidden = false, isStuck = false }: NavbarProps) {
             </div>
 
             {/* Mobile Actions */}
-            <div className="md:hidden flex items-center">
+            <div className="lg:hidden flex items-center">
               <button
                 type="button"
                 onClick={() => setIsOpen(!isOpen)}
@@ -406,7 +419,7 @@ export function Navbar({ isHidden = false, isStuck = false }: NavbarProps) {
 
         {/* Mobile Menu Dropdown Drawer */}
         {isOpen && (
-          <div className="md:hidden bg-[#131313] border-t-2 border-b-4 border-purple shadow-2xl animate-fadeIn max-h-[calc(100dvh-4rem)] overflow-y-auto">
+          <div className="lg:hidden bg-[#131313] border-t-2 border-b-4 border-purple shadow-2xl animate-fadeIn max-h-[calc(100dvh-4rem)] overflow-y-auto">
             <div className="flex flex-col p-4 space-y-1">
               {/* 1. Home */}
               <a
@@ -421,6 +434,20 @@ export function Navbar({ isHidden = false, isStuck = false }: NavbarProps) {
               >
                 Home
               </a>
+
+              {/* 2. Live Drop */}
+              <Link
+                to="/live-drop"
+                onClick={() => setIsOpen(false)}
+                className={`font-oswald text-left uppercase font-bold text-lg p-3 border-b border-purple/30 hover:bg-surface hover:text-gold transition-colors flex items-center justify-between ${
+                  location.pathname === '/live-drop' ? 'text-gold' : 'text-text'
+                }`}
+              >
+                <span>Live Drop</span>
+                <span className="text-[10px] font-bold px-1.5 py-0.5 border border-gold text-gold bg-surface tracking-widest">
+                  DEMO
+                </span>
+              </Link>
 
               {/* 2-5. Accordion Navigation Groups */}
               {navGroups.map((group) => {

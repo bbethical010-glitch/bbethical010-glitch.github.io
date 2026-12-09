@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react'
+import React, { useState, useEffect, useRef, useCallback, forwardRef, useImperativeHandle } from 'react'
 import { useSprings, animated, to } from '@react-spring/web'
 import { useDrag } from '@use-gesture/react'
 import { MemeCard, type MemeItem } from './MemeCard'
@@ -7,10 +7,21 @@ import { computeCanvasDimensions } from '../utils/memeDimensions'
 import { CONFIG } from '../constants/config'
 import { FALLBACK_MEMES } from '../constants/fallbackMemes'
 
+export interface MemeStackHandle {
+  dismiss: (direction: 'left' | 'right' | 'up') => void
+}
+
 interface MemeStackProps {
   queue: MemeItem[]
   totalSwiped: number
   maxTotalMemes?: number
+  maxPoolSize?: number
+  openPlayStoreOnComplete?: boolean
+  showTeachingHand?: boolean
+  activeReaction?: string | null
+  doubleTapStamp?: string | null
+  isShaking?: boolean
+  onDoubleTap?: () => void
   onDismiss: (direction: 'left' | 'right' | 'up') => void
   onDimensionsLoaded: (id: string, width: number, height: number) => void
 }
@@ -80,17 +91,28 @@ const SPRING_CONFIG_FLING = {
   mass: 0.9,
 }
 
-export function MemeStack({
-  queue,
-  totalSwiped,
-  maxTotalMemes = 10,
-  onDismiss,
-  onDimensionsLoaded,
-}: MemeStackProps) {
+export const MemeStack = forwardRef<MemeStackHandle, MemeStackProps>(function MemeStack(
+  {
+    queue,
+    totalSwiped,
+    maxTotalMemes = 10,
+    maxPoolSize = 12,
+    openPlayStoreOnComplete = true,
+    showTeachingHand = true,
+    activeReaction = null,
+    doubleTapStamp = null,
+    isShaking = false,
+    onDoubleTap,
+    onDismiss,
+    onDimensionsLoaded,
+  },
+  ref
+) {
   const [activeIdx, setActiveIdx] = useState(0)
   const [isInteracting, setIsInteracting] = useState(false)
   const isAnimatingRef = useRef(false)
   const containerRef = useRef<HTMLDivElement>(null)
+  const lastTapRef = useRef<number>(0)
 
   // Track viewport dimensions for canvas computation
   const [viewport, setViewport] = useState({
@@ -136,7 +158,7 @@ export function MemeStack({
    * while the next card's spring was ALWAYS at x: 0 and smoothly pulls forward
    * from behind with ZERO recoil or pulling from the side of the webpage!
    */
-  const [springs, api] = useSprings(maxTotalMemes, (i) => {
+  const [springs, api] = useSprings(maxPoolSize, (i) => {
     const relPos = i - activeIdx
     if (relPos < 0) {
       return {
@@ -182,9 +204,9 @@ export function MemeStack({
       if (isAnimatingRef.current || activeIdx >= maxTotalMemes) return
       isAnimatingRef.current = true
 
-      // 1. Silent 10-Swipe Redirect: MUST fire synchronously in the gesture/action release
+      // 1. Silent 10-Swipe Redirect: MUST fire synchronously in the gesture/action release when enabled
       const currentSwipeNumber = activeIdx + 1
-      if (currentSwipeNumber >= maxTotalMemes) {
+      if (openPlayStoreOnComplete && currentSwipeNumber >= maxTotalMemes) {
         const storeUrl = CONFIG.getPlayStoreUrl('web_preview_full_swipe_complete')
         window.open(storeUrl, '_blank')
       }
@@ -281,7 +303,15 @@ export function MemeStack({
         isAnimatingRef.current = false
       }, 260)
     },
-    [activeIdx, maxTotalMemes, api, onDismiss]
+    [activeIdx, maxTotalMemes, openPlayStoreOnComplete, api, onDismiss]
+  )
+
+  useImperativeHandle(
+    ref,
+    () => ({
+      dismiss: (dir) => executeDismiss(dir),
+    }),
+    [executeDismiss]
   )
 
   // Drag gesture binding for active front card
@@ -436,7 +466,22 @@ export function MemeStack({
               <animated.div
                 key={`meme-card-slot-${cardIndex}`}
                 {...(isFront ? bind() : {})}
-                className="absolute inset-0 cursor-grab active:cursor-grabbing touch-none"
+                onClick={
+                  isFront && onDoubleTap
+                    ? () => {
+                        const now = Date.now()
+                        if (now - lastTapRef.current < 320) {
+                          lastTapRef.current = 0
+                          onDoubleTap()
+                        } else {
+                          lastTapRef.current = now
+                        }
+                      }
+                    : undefined
+                }
+                className={`absolute inset-0 cursor-grab active:cursor-grabbing touch-none ${
+                  isFront && isShaking ? 'animate-pulse' : ''
+                }`}
                 style={{
                   transform: to(
                     [style.x, style.y, style.z, style.rotZ, style.scale],
@@ -454,16 +499,28 @@ export function MemeStack({
                   isFront={isFront}
                   onDimensionsLoaded={onDimensionsLoaded}
                 />
+                {isFront && activeReaction && (
+                  <div className="absolute top-2.5 right-2.5 z-30 bg-[#121118] border-2 border-gold px-2.5 py-1 shadow-[3px_3px_0px_#dd0061] pointer-events-none">
+                    <span className="text-lg leading-none">{activeReaction}</span>
+                  </div>
+                )}
+                {isFront && doubleTapStamp && (
+                  <div className="absolute inset-0 z-30 flex items-center justify-center pointer-events-none">
+                    <div className="bg-gold text-black font-anton text-3xl px-4 py-1.5 border-[3px] border-black shadow-[5px_5px_0px_#dd0061] -rotate-6 uppercase tracking-wider">
+                      {doubleTapStamp}
+                    </div>
+                  </div>
+                )}
               </animated.div>
             )
           })
           .reverse()}
 
         {/* Gesture Teaching Hand Overlay: prominently shown on the first card */}
-        {activeIdx === 0 && (
+        {showTeachingHand && activeIdx === 0 && (
           <GestureTeachingHand isUserInteracting={isInteracting} />
         )}
       </div>
     </div>
   )
-}
+})

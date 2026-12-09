@@ -1,5 +1,6 @@
 import { Routes, Route } from 'react-router-dom'
 import Home from './pages/Home'
+import LiveDropPage from './pages/LiveDropPage'
 import Privacy from './pages/Privacy'
 import Terms from './pages/Terms'
 import About from './pages/About'
@@ -14,6 +15,7 @@ function App() {
   return (
     <Routes>
       <Route path="/" element={<Home />} />
+      <Route path="/live-drop" element={<LiveDropPage />} />
       <Route path="/how-it-works" element={<HowItWorksPage />} />
       {/* [DRAFT FEATURE] Editorial Hub is preserved in codebase but deactivated from public routing.
           To reactivate, uncomment the line below: */}
