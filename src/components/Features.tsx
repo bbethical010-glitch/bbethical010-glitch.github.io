@@ -1,9 +1,9 @@
 import React from 'react'
 import { FEATURES } from '../constants/features'
-import { Zap, Shuffle, Share2, Download, Heart, Sparkles, Vault } from 'lucide-react'
+import { Zap, Shuffle, Share2, Download, Heart, Sparkles, Bookmark } from 'lucide-react'
 
 const iconMap: Record<string, React.ElementType> = {
-  Zap, Shuffle, Share2, Download, Heart, Sparkles, Vault,
+  Zap, Shuffle, Share2, Download, Heart, Sparkles, Bookmark,
 }
 
 export function Features() {

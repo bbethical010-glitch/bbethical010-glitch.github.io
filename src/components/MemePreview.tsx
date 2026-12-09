@@ -244,7 +244,7 @@ export function MemePreview() {
 
                 {/* Subtitle Description */}
                 <p className="font-oswald text-[#888888] text-xs sm:text-sm text-center max-w-[260px] leading-relaxed mb-6">
-                  10 unhinged memes primed in memory. Tap below to dispense your first drop.
+                  Unhinged memes primed in memory. Tap below to dispense your first drop.
                 </p>
 
                 {/* Internal Action Button */}

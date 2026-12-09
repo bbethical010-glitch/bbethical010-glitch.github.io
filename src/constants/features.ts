@@ -24,7 +24,7 @@ export const FEATURES = [
     color: 'gold',
   },
   {
-    icon: 'Vault',
+    icon: 'Bookmark',
     title: 'MEME VAULT',
     description: 'Save memes into Vault: Your personal offline Kuber ka Khazana.',
     color: 'purple',

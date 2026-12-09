@@ -600,7 +600,8 @@ Located in `src/components/MemePreview.tsx`, `src/components/MemeStack.tsx`, `sr
   - Streamlined App Highlights in footer to four focused truths: Android Only, Free to use, No Sign up required, and Occasional Ads.
 - **Copy Refresh & Sectional Microcopy Alignment:**
   - Hero Subtitle: "Experience the internet the way it was supposed to be: Chaotic, Fun & random. No AI. No algorithm. Just pure memes and the people who actually get them."
-  - Feature Cards: ONE BUTTON ("Just one button. One tap. Teleports you into internet chaos."), CURATED CHAOS ("Handpicked memes served with pinch of randomness."), MEME VAULT with Lucide `Vault` icon ("Save memes into Vault: Your personal offline Kuber ka Khazana."), and ZERO SIGN-UP REQUIRED ("No sign-up required to start. Open the app and dive straight into the drops.").
+  - Preview Sealed Capsule Copy (`MemePreview.tsx`): "Unhinged memes primed in memory. Tap below to dispense your first drop." (omits numeric batch count).
+  - Feature Cards: ONE BUTTON ("Just one button. One tap. Teleports you into internet chaos."), CURATED CHAOS ("Handpicked memes served with pinch of randomness."), MEME VAULT with Lucide `Bookmark` icon matching the Android app ("Save memes into Vault: Your personal offline Kuber ka Khazana."), and ZERO SIGN-UP REQUIRED ("No sign-up required to start. Open the app and dive straight into the drops.").
   - Section 03 Screenshots Subtext: Updated to "Peek-a-boo!".
 - **Rolling Updates Timeline (`src/constants/changelog.ts`):**
   - Updated with official v3.8 (Build 30) milestones: "PHONE GALLERY & DOCKED REACTIONS" (Vault photo gallery overhaul, docked reaction picker above action bar, Reddit community attribution) and "ZERO-REPEAT ENGINE & PUSH DROPS" (dual-registry deduplication engine, FCM push notification deep-linking, resilient sharing lifecycle retention), alongside v3.6 – v3.7 ratings and prior releases.
@@ -644,7 +645,7 @@ Located in `src/components/MemePreview.tsx`, `src/components/MemeStack.tsx`, `sr
 - **Dedicated Deep-Dive (`src/pages/HowItWorksPage.tsx` & `src/components/HowItWorksDetail.tsx`):** Detailed breakdown covering the curated catalog, edge delivery, Reddit auxiliary feed SFW filtering, and the zero-account, in-app privacy erasure architecture.
 
 ### 4.7 Multi-Page Web Routing & Dedicated Pages
-The platform implements full client-side routing and static build prerendering across 9 distinct pages, organized across `Navbar.tsx` (desktop dropdowns & mobile accordions) and `Footer.tsx` under a 5-group hierarchy: **1. Home** (`/`), **2. For Nerds** (`Features` `/#features`, `How It Works` `/how-it-works`), **3. About** (`About Us` `/about`, `Team` `/team`), **4. Support** (`FAQ` `/faq`, `Contact` `/#contact`), and **5. Policies** (`Terms of Service` `/terms`, `Privacy Policy` `/privacy`, `Content Guidelines` `/guidelines`):
+The platform implements full client-side routing and static build prerendering across 9 distinct pages, organized across `Navbar.tsx` (desktop dropdowns & mobile accordions) and `Footer.tsx` under a 5-group hierarchy: **1. Home** (`/` in `Navbar.tsx` and brand title in `Footer.tsx`), **2. For Nerds** (`Features` `/#features`, `How It Works` `/how-it-works`), **3. About** (`About Us` `/about`, `Team` `/team`), **4. Support** (`FAQ` `/faq`, `Contact` `/#contact`), and **5. Policies** (`Terms of Service` `/terms`, `Privacy Policy` `/privacy`, `Content Guidelines` `/guidelines`):
 - **Home (`/`):** Full interactive landing experience featuring hero, live drop simulator, 3D screenshots, features grid, How It Works summary, and download CTAs.
 - **Meme Culture & Editorial Hub (`/editorial` — DRAFT STATUS):** 
   > **STATUS: DRAFT / INACTIVE (Preserved in Codebase, Decoupled from Live Site)**  
