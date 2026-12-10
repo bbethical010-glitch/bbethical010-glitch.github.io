@@ -3,9 +3,6 @@ import { Link } from 'react-router-dom'
 import {
   Settings,
   Crown,
-  Sparkles,
-  Layers,
-  Lock,
   Heart,
   Bookmark,
   MapPin,
@@ -50,7 +47,6 @@ export type DemoTab = 'home' | 'favorites' | 'boards' | 'settings'
 export interface DemoUsageStats {
   dropsUsed: number
   dropsLimit: number
-  bonusUsed: boolean
   vaultCount: number
   boardsCount: number
   downloadsUsed: number
@@ -61,7 +57,7 @@ interface DemoAppShellProps {
   onStatsChange?: (stats: DemoUsageStats) => void
 }
 
-const TOTAL_POOL_SIZE = DEMO_LIMITS.maxDrops + DEMO_LIMITS.bonusDropsReward
+const TOTAL_POOL_SIZE = DEMO_LIMITS.maxDrops
 
 const INITIAL_FALLBACK_QUEUE: MemeItem[] = Array.from({ length: TOTAL_POOL_SIZE }, (_, idx) => {
   const fb = FALLBACK_MEMES[idx % FALLBACK_MEMES.length]
@@ -78,8 +74,7 @@ export function DemoAppShell({ onStatsChange }: DemoAppShellProps) {
   const [isStarted, setIsStarted] = useState(false)
   const [queue, setQueue] = useState<MemeItem[]>(INITIAL_FALLBACK_QUEUE)
   const [totalSwiped, setTotalSwiped] = useState(0)
-  const [dropLimit, setDropLimit] = useState<number>(DEMO_LIMITS.maxDrops)
-  const [bonusUsed, setBonusUsed] = useState(false)
+  const dropLimit = DEMO_LIMITS.maxDrops
 
   // User interaction state (in-memory for demo session)
   const [likedIds, setLikedIds] = useState<Set<string>>(new Set())
@@ -140,7 +135,6 @@ export function DemoAppShell({ onStatsChange }: DemoAppShellProps) {
     onStatsChange?.({
       dropsUsed: Math.min(totalSwiped, dropLimit),
       dropsLimit: dropLimit,
-      bonusUsed,
       vaultCount: savedMemes.length,
       boardsCount: boards.length,
       downloadsUsed,
@@ -149,7 +143,6 @@ export function DemoAppShell({ onStatsChange }: DemoAppShellProps) {
   }, [
     totalSwiped,
     dropLimit,
-    bonusUsed,
     savedMemes.length,
     boards.length,
     downloadsUsed,
@@ -234,22 +227,6 @@ export function DemoAppShell({ onStatsChange }: DemoAppShellProps) {
         event_label: 'live_drop_demo_start',
       })
     }
-  }
-
-  const handleBonusDrop = () => {
-    if (bonusUsed) {
-      setLimitPrompt({
-        title: 'BONUS DROP CLAIMED',
-        message:
-          'You already claimed your bonus demo drops. Download Meme Capsule on Android for unlimited drops and rewarded bonus capsules.',
-        source: 'bonus_used',
-      })
-      return
-    }
-    setBonusUsed(true)
-    setDropLimit(DEMO_LIMITS.maxDrops + DEMO_LIMITS.bonusDropsReward)
-    showToast(`+${DEMO_LIMITS.bonusDropsReward} BONUS DROPS UNLOCKED!`)
-    if (!isStarted) setIsStarted(true)
   }
 
   const handleSaveToVault = useCallback(
@@ -517,7 +494,7 @@ export function DemoAppShell({ onStatsChange }: DemoAppShellProps) {
                 <button
                   type="button"
                   onClick={handleStart}
-                  className="relative w-full bg-purple text-white border-[3px] border-gold shadow-[6px_6px_0px_#f4c300] py-8 px-4 flex items-center justify-center active:translate-x-1 active:translate-y-1 active:shadow-none transition-all group hover:brightness-110 cursor-pointer mb-5"
+                  className="relative w-full bg-purple text-white border-[3px] border-gold shadow-[6px_6px_0px_#f4c300] py-8 px-4 flex items-center justify-center active:translate-x-1 active:translate-y-1 active:shadow-none transition-all group hover:brightness-110 cursor-pointer"
                   data-cursor
                 >
                   <span
@@ -527,36 +504,6 @@ export function DemoAppShell({ onStatsChange }: DemoAppShellProps) {
                     HIT ME
                   </span>
                 </button>
-
-                {/* Secondary Row: BONUS DROP & TRIPLE LOCK */}
-                <div className="grid grid-cols-2 gap-3 w-full">
-                  <button
-                    type="button"
-                    onClick={handleBonusDrop}
-                    className="bg-pinkLight text-black border-2 border-black py-3 px-3 font-anton text-sm uppercase tracking-wider flex items-center justify-center gap-1.5 shadow-[3px_3px_0px_#9b30ff] hover:-translate-y-0.5 transition-transform"
-                    data-cursor
-                  >
-                    <Sparkles size={15} />
-                    {bonusUsed ? 'BONUS USED' : 'BONUS DROP'}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setLimitPrompt({
-                        title: 'TRIPLE DROP LOCKED',
-                        message:
-                          'Triple Drop spawns 3 memes at once! Available exclusively in the full Android app on Google Play.',
-                        source: 'triple_lock',
-                      })
-                    }
-                    className="bg-surface border-2 border-gold/60 text-text py-3 px-3 font-anton text-sm uppercase tracking-wider flex items-center justify-center gap-1.5 shadow-[3px_3px_0px_#dd0061] hover:border-gold transition-colors"
-                    data-cursor
-                  >
-                    <Layers size={15} className="text-muted" />
-                    <Lock size={13} className="text-gold" />
-                    TRIPLE
-                  </button>
-                </div>
               </div>
             ) : totalSwiped >= dropLimit ? (
               /* Demo Quota Complete Screen */
@@ -588,15 +535,6 @@ export function DemoAppShell({ onStatsChange }: DemoAppShellProps) {
                 </div>
 
                 <div className="space-y-2.5">
-                  {!bonusUsed && (
-                    <button
-                      type="button"
-                      onClick={handleBonusDrop}
-                      className="w-full bg-pink text-white border-2 border-black py-2.5 font-anton text-sm uppercase tracking-wider shadow-[3px_3px_0px_#f4c300]"
-                    >
-                      CLAIM +{DEMO_LIMITS.bonusDropsReward} BONUS DEMO DROPS
-                    </button>
-                  )}
                   <a
                     href={CONFIG.getPlayStoreUrl('live_drop_quota_complete')}
                     target="_blank"

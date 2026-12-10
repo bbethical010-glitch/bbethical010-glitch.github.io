@@ -1,6 +1,5 @@
 export const DEMO_LIMITS = {
   maxDrops: 10,
-  bonusDropsReward: 2,
   maxVaultSaves: 5,
   maxMoodBoards: 2,
   maxDownloads: 2,

@@ -426,7 +426,7 @@ export function DemoLimitModal({ title, message, sourceLabel, onClose }: LimitMo
         onClick={(e) => e.stopPropagation()}
       >
         <div className="w-12 h-12 bg-bg border-2 border-gold mx-auto mb-4 flex items-center justify-center shadow-[3px_3px_0px_#dd0061]">
-          {title.includes('PRO') || title.includes('TRIPLE') ? (
+          {title.includes('PRO') ? (
             <Crown size={24} className="text-gold" />
           ) : (
             <Lock size={24} className="text-pink" />
