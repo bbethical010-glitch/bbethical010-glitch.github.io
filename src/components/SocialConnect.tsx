@@ -59,7 +59,7 @@ export function FooterSocialStrip() {
   return (
     <div className="connect-strip">
       <div className="connect-label">
-        <h4 className="font-anton uppercase tracking-wide">FOLLOW THE CHAOS</h4>
+        <p className="font-anton uppercase tracking-wide">FOLLOW THE CHAOS</p>
         <span className="font-oswald uppercase">✓ OFFICIAL, VERIFIED ACCOUNTS ONLY</span>
       </div>
       <div className="chaos-row">

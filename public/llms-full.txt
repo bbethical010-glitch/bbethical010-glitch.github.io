@@ -61,3 +61,7 @@ A: Yes. Explicit NSFW and harmful content is filtered out to ensure the humor re
 - **Compliance:** Built to comply with Indian privacy and data protection regulations (including the Digital Personal Data Protection Act, 2023 - DPDP Act, and Information Technology Act, 2000).
 - **Data Minimization:** No accounts, passwords, or personal profiles are collected. All vaults and mood boards remain locally on your device.
 - **Grievance Officer:** Designation: Grievance Officer (support@memecapsule.wtf).
+
+## Team
+- Team profiles are published at https://memecapsule.wtf/team once approved by each member.
+- Contact: support@memecapsule.wtf
