@@ -39,3 +39,7 @@ Traditional social platforms lock users into algorithmic feedback loops and enga
 - [Terms of Service](https://memecapsule.wtf/terms): Terms of service, user conduct, intellectual property, and disclaimers.
 - [Privacy Policy](https://memecapsule.wtf/privacy): In-app data erasure, Google AdSense disclosures, and global privacy compliance details.
 - [Sitemap](https://memecapsule.wtf/sitemap.xml): Complete URL index.
+
+## Team
+- Team profiles are published at https://memecapsule.wtf/team once approved by each member.
+- Contact: support@memecapsule.wtf
