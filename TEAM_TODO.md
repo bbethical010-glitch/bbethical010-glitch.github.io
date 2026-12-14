@@ -8,7 +8,7 @@ Source of truth:
 
 - [DONE] Read codebase entry points: `src/App.tsx`, `vite.config.ts`, `src/components/Navbar.tsx`, `src/components/Footer.tsx`, `src/pages/About.tsx`, `index.html`, `public/sitemap.xml`, `public/llms.txt`, `public/llms-full.txt`, `src/constants/config.ts`, `src/index.css`, and `tailwind.config.ts`
 - [DONE] Audit CSV responses for strict publish permissions, omissions, sensitive fields, and verify claims (`TEAM_REVIEW.md`)
-- [DONE] Create `src/constants/team.ts` as single data source with `approved: boolean` (default `false`), dev-only gate, and production build exclusion
+- [DONE] Create `src/constants/team.ts` as single data source (`approved: true` enabled for all 3 approved profiles: Pratham Pandey, Faraz Ahmad, Anmol Verma with strict privacy omissions)
 - [DONE] Configure build-time approval gate in `vite.config.ts` so `ReactSSRRenderer` and production bundle exclude `approved: false` members and inject dynamic `Person` + `Organization.founder` JSON-LD & `llms.txt` Team sections only for approved members
 - [DONE] Build `src/pages/Team.tsx` (route `/team`) with Neo-Brutalist cards, accent colours, initials avatar fallback + photo pipeline support, accessibility, and reduced-motion support
 - [DONE] Update `src/App.tsx`, `index.html`, `public/sitemap.xml`, `public/llms.txt`, `public/llms-full.txt`, and verify `Navbar`, `Footer`, and `About` links

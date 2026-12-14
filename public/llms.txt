@@ -41,5 +41,6 @@ Traditional social platforms lock users into algorithmic feedback loops and enga
 - [Sitemap](https://memecapsule.wtf/sitemap.xml): Complete URL index.
 
 ## Team
-- Team profiles are published at https://memecapsule.wtf/team once approved by each member.
-- Contact: support@memecapsule.wtf
+- **Pratham Pandey** — Founder, Lead Frontend for Play Store App and Website (https://www.linkedin.com/in/pratham-pandey-132a77384 | https://github.com/bbethical010-glitch | https://www.instagram.com/pratham07.io | https://pratham07work-cyber.github.io/portfolio)
+- **Faraz Ahmad** — Co-Founder & Product Lead / Product Strategist (https://in.linkedin.com/in/faraz-ahmad-9a0153390)
+- **Anmol Verma** — Lead Backend Developer & AI Workflow Architect

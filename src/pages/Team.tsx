@@ -385,7 +385,13 @@ function FounderProfileCard({
           <div className="flex items-start gap-3">
             <Quote size={20} className={`${palette.labelText} shrink-0 mt-1`} aria-hidden="true" />
             <p className="font-oswald text-text text-base sm:text-lg italic leading-relaxed">
-              &ldquo;{member.quote}&rdquo;
+              {member.quote.startsWith('“') ? (
+                member.quote
+              ) : (
+                <>
+                  &ldquo;{member.quote}&rdquo;
+                </>
+              )}
             </p>
           </div>
         </blockquote>
@@ -584,7 +590,13 @@ function ContributorCard({
         {member.quote && (
           <blockquote className={`mt-4 border-l-4 ${palette.leftBar} bg-bg p-3 rounded-none`}>
             <p className="font-oswald text-text text-sm italic leading-relaxed">
-              &ldquo;{member.quote}&rdquo;
+              {member.quote.startsWith('“') ? (
+                member.quote
+              ) : (
+                <>
+                  &ldquo;{member.quote}&rdquo;
+                </>
+              )}
             </p>
           </blockquote>
         )}
@@ -900,7 +912,13 @@ export default function Team() {
                 How Meme Capsule started
               </h2>
 
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div
+                className={`grid grid-cols-1 gap-6 ${
+                  originBeats.length === 4 || originBeats.length === 2
+                    ? 'md:grid-cols-2'
+                    : 'md:grid-cols-3'
+                }`}
+              >
                 {originBeats.map((beat, idx) => {
                   const accentKey: TeamAccentColor = (['gold', 'purple', 'pink'] as const)[idx % 3]
                   const palette = ACCENT_STYLES[accentKey]

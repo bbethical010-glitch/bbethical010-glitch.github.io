@@ -83,17 +83,11 @@ export function resolveAccentColor(preference: string | undefined, index: number
 /**
  * Single source of truth for team members derived strictly from
  * `team/Meme Capsule - Team Page Profile (Responses) - Form Responses 1.csv`.
- *
- * Omitted member:
- * - Anmol Verma left "What may we publish on the public website?" completely blank
- *   and stated "Do not publish my education details, photo, or personal information
- *   beyond the fields I have explicitly approved." Per strict publish rules, all
- *   fields from his row are omitted here and logged in TEAM_REVIEW.md.
  */
 export const TEAM_MEMBERS: TeamMember[] = [
   {
     id: 'pratham-pandey',
-    approved: false,
+    approved: true,
     tier: 'founder',
     status: 'Founder',
     name: 'Pratham Pandey',
@@ -161,7 +155,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
   },
   {
     id: 'faraz-ahmad',
-    approved: false,
+    approved: true,
     tier: 'founder',
     status: 'Co-founder',
     name: 'Faraz Ahmad',
@@ -216,6 +210,64 @@ export const TEAM_MEMBERS: TeamMember[] = [
     accentColor: resolveAccentColor('Purple', 1),
     initials: 'FA',
   },
+  {
+    id: 'anmol-verma',
+    approved: true,
+    tier: 'founder',
+    status: 'Co-founder',
+    name: 'Anmol Verma',
+    pronouns: 'He/Him',
+    title: 'Lead Backend Developer & AI Workflow Architect',
+    started: 'Late April – early May 2026',
+    oneLineRole:
+      'Builds the engine behind every drop — and personally tests it, down to the APK, before launch.',
+    shortBio:
+      'Anmol Verma joined Meme Capsule in late April to early May 2026 as Co-Founder, Lead Backend Developer, and AI Workflow Architect. Curious, creative, and resourceful, he builds the serverless drop engine, Cloudflare D1 and R2 ingestion pipeline, multi-judge consensus workbenches, and AI-assisted curation tools. He focuses on combining fast background delivery with reliable human-reviewed quality—without relying on endless, algorithm-driven feeds.',
+    longStory:
+      'Anmol was drawn to Meme Capsule by the challenge of building something genuinely different from typical social media—replacing endless, algorithm-driven feeds with a spontaneous, fun experience while solving real technical problems with AI and automation.\n\nHe is proudest of making drops feel effortless through background prefetching and building the AI-assisted curation tools that help human judges compare decisions and maintain collection quality without repetitive manual work. One of his hardest engineering challenges was eliminating conflicting status and active flags across the database so newly ingested memes, unreviewed backlogs, AI or human evaluations, and explicitly excluded items stay cleanly separated—ensuring public delivery APIs serve only memes with a confirmed keep decision.\n\nAnmol enjoys exploring new tools, debugging until ideas become real, and blending creative production with backend engineering. He wants Meme Capsule to grow into a reliable, polished home for spontaneous memes without ever losing the simplicity that makes it different.',
+    responsibilities: [
+      'Building and maintaining the core drop engine and backend logic while preserving Meme Capsule’s anti-doomscrolling philosophy',
+      'Developing the curation workbenches and multi-judge consensus system for human review and conflict handling',
+      'Building and improving AI-judging tools and automated workflows with safe review controls',
+      'Managing the meme ingestion and curation pipeline across Cloudflare R2 media and D1 review status',
+      'Implementing backend features, refining admin and moderation tools, and running end-to-end testing—including the Android APK—before release',
+    ],
+    built:
+      'Built the core internal workbenches (/admin, /curate, and /ai-judge) and improved /superadmin and /reports. Engineered the multi-judge consensus workflow, separated excluded memes from the unreviewed backlog, proposed instant background delivery with FIFO prefetching in the web preview, and designed the swipe-card, CTA interaction mockup, and custom share-sheet concept implemented by Pratham on Android.',
+    skills: [
+      'Cloudflare Pages Functions',
+      'Cloudflare D1 (SQLite)',
+      'Cloudflare R2',
+      'TypeScript',
+      'JavaScript',
+      'React',
+      'SQL',
+      'Serverless Architecture',
+      'Database Design & Integrity',
+      'Multi-Judge Consensus Systems',
+      'AI-Assisted Curation',
+      'Gemini Vision',
+      'NVIDIA NIM Vision Models',
+      'FIFO Prefetching',
+      'End-to-End Testing',
+      'Prompt & Context Engineering',
+      'AI Automation & Workflows',
+      'Video Editing',
+      'Cinematography',
+      'Scriptwriting',
+      'Git & GitHub',
+    ],
+    favouriteMeme: {
+      name: '“Ohh hell nawhhh…”',
+      reason:
+        'An old-man reaction meme that is ridiculously relatable and one of his most-used group chat stickers—fitting any situation too absurd, cursed, or unbelievable for a proper response. Sometimes "hell nah" is genuinely all you need to say.',
+    },
+    quote:
+      '“Maybe the things we build are only elaborate ways of asking existence to make sense.”〜 ChatGPT (by my prompt) 🥀',
+    socialLinks: {},
+    accentColor: resolveAccentColor('Purple', 2),
+    initials: 'AV',
+  },
 ]
 
 /**
@@ -236,6 +288,13 @@ export const TEAM_ORIGIN_BEATS: TeamOriginBeat[] = [
     heading: 'Shaping the curation-first direction',
     body: 'Faraz Ahmad joined in April 2026—drawn in because the idea felt fun, slightly absurd, and worth pushing beyond what he already knew. Building on Pratham’s initial concept and prototype, he helped refine the product vision, reduce browsing friction around capsules, and establish the brand, editorial, and social strategy.',
     requiresMembers: ['pratham-pandey', 'faraz-ahmad'],
+  },
+  {
+    id: 'backend-curation-engine',
+    period: 'Late April – early May 2026',
+    heading: 'Engineering instant drops & curation integrity',
+    body: 'Anmol Verma joined to build the serverless backend on Cloudflare Pages, D1, and R2—creating the /admin, /curate, and /ai-judge workbenches, multi-judge consensus resolution, and background FIFO prefetching so public drops stay instant and curated.',
+    requiresMembers: ['anmol-verma'],
   },
   {
     id: 'three-person-project',
