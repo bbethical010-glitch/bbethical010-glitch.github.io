@@ -1,7 +1,9 @@
 import { useEffect, useMemo } from 'react'
 import { Link } from 'react-router-dom'
+import { MotionConfig, motion } from 'motion/react'
 import {
   ArrowLeft,
+  ChevronDown,
   ExternalLink,
   Globe,
   Mail,
@@ -71,7 +73,9 @@ const ACCENT_STYLES: Record<TeamAccentColor, AccentPalette> = {
   },
 }
 
-function XIcon({ size = 18 }: { size?: number }) {
+const TEMPLATE_EASE: [number, number, number, number] = [0.21, 0.47, 0.32, 0.98]
+
+function XIcon({ size = 16 }: { size?: number }) {
   return (
     <svg
       width={size}
@@ -88,27 +92,25 @@ function XIcon({ size = 18 }: { size?: number }) {
   )
 }
 
-function LinkedInIcon({ size = 18 }: { size?: number }) {
+function LinkedInIcon({ size = 16 }: { size?: number }) {
   return (
     <svg
       width={size}
       height={size}
-      viewBox="0 0 24 24"
+      viewBox="0 0 16 16"
       fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
+      xmlns="http://www.w3.org/2000/svg"
       aria-hidden="true"
     >
-      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" />
-      <rect width="4" height="12" x="2" y="9" />
-      <circle cx="4" cy="4" r="2" />
+      <path
+        d="M13.633 13.633h-2.37V9.92c0-.885-.017-2.025-1.234-2.025-1.235 0-1.424.965-1.424 1.96v3.778h-2.37V5.998H8.51v1.043h.031a2.5 2.5 0 0 1 2.246-1.233c2.403 0 2.846 1.58 2.846 3.637zM3.56 4.954a1.376 1.376 0 1 1 0-2.751 1.376 1.376 0 0 1 0 2.751m1.185 8.679H2.372V5.998h2.373zM14.815.001H1.18A1.17 1.17 0 0 0 0 1.154v13.691A1.17 1.17 0 0 0 1.18 16h13.635A1.17 1.17 0 0 0 16 14.845V1.153A1.17 1.17 0 0 0 14.815 0"
+        fill="currentColor"
+      />
     </svg>
   )
 }
 
-function GitHubIcon({ size = 18 }: { size?: number }) {
+function GitHubIcon({ size = 16 }: { size?: number }) {
   return (
     <svg
       width={size}
@@ -127,7 +129,7 @@ function GitHubIcon({ size = 18 }: { size?: number }) {
   )
 }
 
-function InstagramIcon({ size = 18 }: { size?: number }) {
+function InstagramIcon({ size = 16 }: { size?: number }) {
   return (
     <svg
       width={size}
@@ -158,12 +160,20 @@ function getMemberSocialEntries(member: TeamMember): SocialLinkEntry[] {
   const entries: SocialLinkEntry[] = []
   const { socialLinks } = member
 
+  if (socialLinks.website) {
+    entries.push({
+      key: 'website',
+      label: 'Portfolio',
+      url: socialLinks.website,
+      renderIcon: () => <Globe size={16} strokeWidth={2.2} aria-hidden="true" />,
+    })
+  }
   if (socialLinks.linkedin) {
     entries.push({
       key: 'linkedin',
       label: 'LinkedIn',
       url: socialLinks.linkedin,
-      renderIcon: () => <LinkedInIcon size={18} />,
+      renderIcon: () => <LinkedInIcon size={16} />,
     })
   }
   if (socialLinks.github) {
@@ -171,7 +181,7 @@ function getMemberSocialEntries(member: TeamMember): SocialLinkEntry[] {
       key: 'github',
       label: 'GitHub',
       url: socialLinks.github,
-      renderIcon: () => <GitHubIcon size={18} />,
+      renderIcon: () => <GitHubIcon size={16} />,
     })
   }
   if (socialLinks.instagram) {
@@ -179,7 +189,7 @@ function getMemberSocialEntries(member: TeamMember): SocialLinkEntry[] {
       key: 'instagram',
       label: 'Instagram',
       url: socialLinks.instagram,
-      renderIcon: () => <InstagramIcon size={18} />,
+      renderIcon: () => <InstagramIcon size={16} />,
     })
   }
   if (socialLinks.x) {
@@ -187,15 +197,7 @@ function getMemberSocialEntries(member: TeamMember): SocialLinkEntry[] {
       key: 'x',
       label: 'X',
       url: socialLinks.x,
-      renderIcon: () => <XIcon size={18} />,
-    })
-  }
-  if (socialLinks.website) {
-    entries.push({
-      key: 'website',
-      label: 'Portfolio',
-      url: socialLinks.website,
-      renderIcon: () => <Globe size={18} strokeWidth={2.2} aria-hidden="true" />,
+      renderIcon: () => <XIcon size={16} />,
     })
   }
   if (socialLinks.other) {
@@ -203,43 +205,38 @@ function getMemberSocialEntries(member: TeamMember): SocialLinkEntry[] {
       key: 'other',
       label: 'Website',
       url: socialLinks.other,
-      renderIcon: () => <ExternalLink size={18} strokeWidth={2.2} aria-hidden="true" />,
+      renderIcon: () => <ExternalLink size={16} strokeWidth={2.2} aria-hidden="true" />,
     })
   }
 
   return entries
 }
 
-function MemberAvatar({
+function MemberPortraitFrame({
   member,
   palette,
   isFirst,
-  compact = false,
 }: {
   member: TeamMember
   palette: AccentPalette
   isFirst: boolean
-  compact?: boolean
 }) {
-  const sizeClass = compact ? 'w-24 h-24 sm:w-28 sm:h-28' : 'w-36 h-36 sm:w-44 sm:h-44'
-  const initialsTextClass = compact ? 'text-3xl sm:text-4xl' : 'text-5xl sm:text-6xl'
-
   if (member.photo) {
     return (
       <div
-        className={`${sizeClass} shrink-0 rounded-none border-2 border-black bg-surfaceHigh overflow-hidden`}
-        style={{ boxShadow: `4px 4px 0px ${palette.shadowHex}` }}
+        className={`w-full aspect-square rounded-none border-2 ${palette.border} bg-surfaceHigh overflow-hidden`}
+        style={{ boxShadow: `6px 6px 0px ${palette.shadowHex}` }}
       >
         <img
           src={member.photo.webp800}
           srcSet={`${member.photo.webp400} 400w, ${member.photo.webp800} 800w`}
-          sizes={compact ? '112px' : '(max-width: 640px) 144px, 176px'}
+          sizes="(max-width: 640px) 92vw, (max-width: 1024px) 44vw, 360px"
           alt={`Portrait of ${member.name}, ${member.title} at Meme Capsule`}
           width={800}
           height={800}
           loading={isFirst ? undefined : 'lazy'}
           decoding="async"
-          className="w-full h-full object-cover rounded-none block"
+          className="w-full h-full object-cover rounded-none block group-hover:grayscale transition-all duration-300 motion-reduce:transition-none"
         />
       </div>
     )
@@ -249,17 +246,29 @@ function MemberAvatar({
     <div
       role="img"
       aria-label={`Initials avatar for ${member.name}, ${member.title} at Meme Capsule`}
-      className={`${sizeClass} shrink-0 rounded-none border-2 border-black ${palette.avatarBg} flex items-center justify-center select-none`}
-      style={{ boxShadow: '4px 4px 0px #000000' }}
+      className={`w-full aspect-square rounded-none border-2 border-black ${palette.avatarBg} flex flex-col items-center justify-center relative select-none overflow-hidden transition-all duration-300 group-hover:grayscale-[35%] motion-reduce:transition-none`}
+      style={{ boxShadow: `6px 6px 0px ${palette.shadowHex}` }}
     >
-      <span className={`font-anton ${initialsTextClass} tracking-wider uppercase`}>
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 opacity-15 pointer-events-none"
+        style={{
+          backgroundImage:
+            'linear-gradient(currentColor 1px, transparent 1px), linear-gradient(90deg, currentColor 1px, transparent 1px)',
+          backgroundSize: '28px 28px',
+        }}
+      />
+      <span className="font-anton text-7xl sm:text-8xl tracking-wider uppercase relative z-10 leading-none">
         {member.initials}
+      </span>
+      <span className="font-oswald text-xs font-bold uppercase tracking-[0.22em] mt-3 px-2.5 py-0.5 border border-current relative z-10">
+        {member.status}
       </span>
     </div>
   )
 }
 
-function MemberLinksBar({
+function MemberIconStrip({
   member,
   palette,
 }: {
@@ -268,11 +277,10 @@ function MemberLinksBar({
 }) {
   const socialEntries = getMemberSocialEntries(member)
   const contactAddress = member.email || CONFIG.contactEmail
-  const contactHref = `mailto:${contactAddress}`
 
   return (
-    <div className="pt-5 mt-6 border-t border-surfaceHigh flex flex-wrap items-center justify-between gap-4">
-      <div className="flex flex-wrap items-center gap-3">
+    <div className="flex flex-col items-center gap-2.5 w-full">
+      <div className="flex flex-wrap items-center justify-center gap-2.5">
         {socialEntries.map((entry) => (
           <a
             key={entry.key}
@@ -281,410 +289,283 @@ function MemberLinksBar({
             rel="noopener noreferrer"
             aria-label={`${member.name} on ${entry.label}`}
             title={entry.label}
-            className={`min-w-[44px] min-h-[44px] px-3 inline-flex items-center justify-center gap-2 bg-bg border-2 ${palette.border} text-text hover:text-gold rounded-none transition-transform duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:transform-none focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-gold focus-visible:outline-offset-[3px]`}
+            className={`w-11 h-11 inline-flex items-center justify-center bg-bg border-2 ${palette.border} text-text hover:text-gold hover:bg-surfaceHigh rounded-none transition-transform duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:transform-none focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-gold focus-visible:outline-offset-[3px]`}
             style={{ boxShadow: `3px 3px 0px ${palette.shadowHex}` }}
             data-cursor
           >
             {entry.renderIcon()}
-            <span className="font-oswald text-xs uppercase tracking-wider font-semibold">
-              {entry.label}
-            </span>
           </a>
         ))}
+
+        <a
+          href={`mailto:${contactAddress}`}
+          aria-label={`Email ${member.name} at ${contactAddress}`}
+          title={`Email ${contactAddress}`}
+          className={`w-11 h-11 inline-flex items-center justify-center bg-bg border-2 ${palette.border} text-text hover:text-gold hover:bg-surfaceHigh rounded-none transition-transform duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:transform-none focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-gold focus-visible:outline-offset-[3px]`}
+          style={{ boxShadow: `3px 3px 0px ${palette.shadowHex}` }}
+          data-cursor
+        >
+          <Mail size={16} strokeWidth={2.2} aria-hidden="true" />
+        </a>
       </div>
 
       <a
-        href={contactHref}
-        aria-label={`Email ${member.name} at ${contactAddress}`}
-        className="min-h-[44px] px-4 py-2 inline-flex items-center gap-2 bg-surfaceHigh border-2 border-black text-text hover:text-gold rounded-none font-oswald text-sm tracking-wide transition-transform duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:transform-none focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-gold focus-visible:outline-offset-[3px]"
-        style={{ boxShadow: `3px 3px 0px ${palette.shadowHex}` }}
+        href={`mailto:${contactAddress}`}
+        className="font-oswald text-xs text-text/80 hover:text-gold transition-colors tracking-wide underline decoration-surfaceHigh underline-offset-4 py-1 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-gold focus-visible:outline-offset-[3px]"
         data-cursor
       >
-        <Mail size={16} strokeWidth={2.2} aria-hidden="true" />
-        <span>{contactAddress}</span>
+        {contactAddress}
       </a>
     </div>
   )
 }
 
-function FounderProfileCard({
+function MemberDossierDetails({
   member,
-  isFirst,
+  palette,
 }: {
   member: TeamMember
-  isFirst: boolean
+  palette: AccentPalette
 }) {
-  const palette = ACCENT_STYLES[member.accentColor]
   const storyParagraphs = member.longStory.split('\n\n').filter(Boolean)
 
   return (
-    <article
+    <details className="group/details w-full text-left border-t border-surfaceHigh pt-4 mt-2">
+      <summary
+        className={`list-none cursor-pointer min-h-[44px] px-4 py-2.5 bg-bg border-2 ${palette.border} flex items-center justify-between gap-2 font-oswald text-xs font-bold uppercase tracking-[0.18em] text-text hover:text-gold rounded-none transition-colors focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-gold focus-visible:outline-offset-[3px]`}
+        style={{ boxShadow: `3px 3px 0px ${palette.shadowHex}` }}
+        data-cursor
+      >
+        <span>Full Bio, Built &amp; Skills</span>
+        <ChevronDown
+          size={16}
+          strokeWidth={2.5}
+          aria-hidden="true"
+          className="transition-transform duration-200 group-open/details:rotate-180 motion-reduce:transition-none"
+        />
+      </summary>
+
+      <div className="pt-5 space-y-5">
+        {member.quote && (
+          <blockquote className={`border-l-4 ${palette.leftBar} bg-bg p-4 rounded-none`}>
+            <div className="flex items-start gap-2.5">
+              <Quote size={18} className={`${palette.labelText} shrink-0 mt-1`} aria-hidden="true" />
+              <p className="font-oswald text-text text-sm sm:text-base italic leading-relaxed">
+                {member.quote.startsWith('“') ? member.quote : <>&ldquo;{member.quote}&rdquo;</>}
+              </p>
+            </div>
+          </blockquote>
+        )}
+
+        {member.responsibilities.length > 0 && (
+          <section aria-label={`What ${member.name} does`} className="bg-bg border border-surfaceHigh p-4 rounded-none">
+            <h4 className={`font-anton text-base uppercase tracking-wider mb-2.5 ${palette.labelText}`}>
+              WHAT I DO
+            </h4>
+            <ul className="space-y-2 font-oswald text-text/90 text-sm leading-snug">
+              {member.responsibilities.map((item) => (
+                <li key={item} className="flex items-start gap-2.5">
+                  <span
+                    className={`w-2 h-2 mt-1.5 shrink-0 rounded-none ${palette.bulletBg}`}
+                    aria-hidden="true"
+                  />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {member.built && (
+          <section aria-label={`What ${member.name} has built`} className="bg-bg border border-surfaceHigh p-4 rounded-none">
+            <h4 className={`font-anton text-base uppercase tracking-wider mb-2 ${palette.labelText}`}>
+              WHAT I&apos;VE BUILT
+            </h4>
+            <p className="font-oswald text-text/90 text-sm leading-relaxed">{member.built}</p>
+          </section>
+        )}
+
+        {storyParagraphs.length > 0 && (
+          <section aria-label={`${member.name} story`} className="bg-bg border border-surfaceHigh p-4 rounded-none">
+            <h4 className={`font-anton text-base uppercase tracking-wider mb-2 ${palette.labelText}`}>
+              THE STORY
+            </h4>
+            <div className="space-y-2.5 font-oswald text-text/90 text-sm leading-relaxed">
+              {storyParagraphs.map((paragraph, idx) => (
+                <p key={idx}>{paragraph}</p>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {member.background && member.background.length > 0 && (
+          <section aria-label={`${member.name} background`} className="bg-bg border border-surfaceHigh p-4 rounded-none">
+            <h4 className={`font-anton text-base uppercase tracking-wider mb-3 ${palette.labelText}`}>
+              BACKGROUND
+            </h4>
+            <ol className={`space-y-3 border-l-2 ${palette.leftBar} pl-3.5`}>
+              {member.background.map((entry) => (
+                <li key={`${entry.period}-${entry.title}`} className="relative">
+                  <span
+                    className={`absolute -left-[19px] top-1.5 w-2 h-2 border border-black rounded-none ${palette.bulletBg}`}
+                    aria-hidden="true"
+                  />
+                  <span className={`font-oswald text-[11px] uppercase tracking-[0.16em] font-semibold block ${palette.labelText}`}>
+                    {entry.period}
+                  </span>
+                  <p className="font-oswald text-text font-semibold text-sm mt-0.5">
+                    {entry.title}
+                  </p>
+                  {entry.detail && (
+                    <p className="font-oswald text-text/85 text-xs leading-relaxed mt-0.5">
+                      {entry.detail}
+                    </p>
+                  )}
+                </li>
+              ))}
+            </ol>
+          </section>
+        )}
+
+        {member.skills.length > 0 && (
+          <section aria-label={`${member.name} skills`} className="bg-bg border border-surfaceHigh p-4 rounded-none">
+            <h4 className={`font-anton text-base uppercase tracking-wider mb-2.5 ${palette.labelText}`}>
+              SKILLS
+            </h4>
+            <ul className="flex flex-wrap gap-1.5">
+              {member.skills.map((skill) => (
+                <li
+                  key={skill}
+                  className={`font-oswald text-xs uppercase tracking-wider px-2 py-0.5 border rounded-none ${palette.chipClass}`}
+                >
+                  {skill}
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {((member.funFacts && member.funFacts.length > 0) || member.favouriteMeme) && (
+          <section
+            aria-label={`${member.name} fun facts and favourite meme`}
+            className="bg-bg border border-surfaceHigh p-4 rounded-none space-y-3.5"
+          >
+            {member.funFacts && member.funFacts.length > 0 && (
+              <div>
+                <h4 className={`font-anton text-base uppercase tracking-wider mb-2 ${palette.labelText}`}>
+                  FUN FACTS
+                </h4>
+                <ul className="space-y-1.5 font-oswald text-text/90 text-sm leading-snug">
+                  {member.funFacts.map((fact) => (
+                    <li key={fact} className="flex items-start gap-2.5">
+                      <span
+                        className={`w-1.5 h-1.5 mt-2 shrink-0 rounded-none ${palette.bulletBg}`}
+                        aria-hidden="true"
+                      />
+                      <span>{fact}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {member.favouriteMeme && (
+              <div className={member.funFacts && member.funFacts.length > 0 ? 'pt-3 border-t border-surfaceHigh' : ''}>
+                <h4 className={`font-anton text-base uppercase tracking-wider mb-1.5 ${palette.labelText}`}>
+                  FAVOURITE MEME — {member.favouriteMeme.name}
+                </h4>
+                <p className="font-oswald text-text/90 text-sm leading-relaxed">
+                  {member.favouriteMeme.reason}
+                </p>
+              </div>
+            )}
+          </section>
+        )}
+      </div>
+    </details>
+  )
+}
+
+function TemplateTeamCard({
+  member,
+  index,
+  isFirst,
+  compact = false,
+}: {
+  member: TeamMember
+  index: number
+  isFirst: boolean
+  compact?: boolean
+}) {
+  const palette = ACCENT_STYLES[member.accentColor]
+
+  return (
+    <motion.article
       id={member.id}
       aria-labelledby={`${member.id}-name`}
-      className={`border-2 ${palette.border} bg-surface rounded-none p-6 sm:p-8 lg:p-10`}
-      style={{ boxShadow: `6px 6px 0px ${palette.shadowHex}` }}
+      initial={{ y: 24 }}
+      whileInView={{ y: 0 }}
+      viewport={{ once: true, amount: 0.1 }}
+      transition={{
+        duration: 0.65,
+        delay: index * 0.08,
+        ease: TEMPLATE_EASE,
+      }}
+      className={`group flex flex-col items-center gap-6 bg-surface border-2 ${palette.border} rounded-none ${
+        compact ? 'p-4 sm:p-5' : 'p-5 sm:p-6'
+      }`}
+      style={{ boxShadow: `${compact ? '4px 4px' : '6px 6px'} 0px ${palette.shadowHex}` }}
     >
-      {/* Card Header: Photo/Avatar + Identity */}
-      <div className="flex flex-col md:flex-row gap-6 md:gap-8 items-start pb-6 border-b border-surfaceHigh">
-        <MemberAvatar member={member} palette={palette} isFirst={isFirst} />
+      <MemberPortraitFrame member={member} palette={palette} isFirst={isFirst} />
 
-        <div className="flex-1 min-w-0">
-          <div className="flex flex-wrap items-center gap-2.5 mb-3">
-            <span
-              className={`inline-block font-oswald text-xs font-bold uppercase tracking-[0.18em] px-2.5 py-1 border-2 rounded-none ${palette.badgeClass}`}
-              style={{ boxShadow: '2px 2px 0px #000000' }}
-            >
-              {member.status}
-            </span>
-
+      <div className="w-full flex flex-col gap-4 items-center text-center">
+        <div className="flex flex-col items-center gap-2">
+          <div className="flex flex-wrap items-center justify-center gap-2">
             {member.started && (
-              <span className="inline-block font-oswald text-xs uppercase tracking-[0.14em] px-2.5 py-1 border border-surfaceHigh bg-bg text-text/90 rounded-none">
+              <span className="font-oswald text-[11px] uppercase tracking-[0.14em] px-2 py-0.5 border border-surfaceHigh bg-bg text-text/85 rounded-none">
                 Since {member.started}
               </span>
             )}
-
             {member.cityCountry && (
-              <span className="inline-flex items-center gap-1.5 font-oswald text-xs uppercase tracking-[0.14em] px-2.5 py-1 border border-surfaceHigh bg-bg text-text/90 rounded-none">
-                <MapPin size={13} aria-hidden="true" />
+              <span className="inline-flex items-center gap-1 font-oswald text-[11px] uppercase tracking-[0.14em] px-2 py-0.5 border border-surfaceHigh bg-bg text-text/85 rounded-none">
+                <MapPin size={11} aria-hidden="true" />
                 {member.cityCountry}
               </span>
             )}
-
             {!member.approved && import.meta.env.DEV && (
-              <span className="inline-block font-oswald text-xs font-bold uppercase tracking-[0.14em] px-2.5 py-1 border-2 border-pink bg-bg text-pinkLight rounded-none">
-                DEV ONLY · UNAPPROVED
+              <span className="font-oswald text-[11px] font-bold uppercase tracking-[0.14em] px-2 py-0.5 border border-pink bg-bg text-pinkLight rounded-none">
+                DEV ONLY
               </span>
             )}
           </div>
 
           <h3
             id={`${member.id}-name`}
-            className="font-anton text-3xl sm:text-4xl md:text-5xl text-text uppercase tracking-wide leading-none"
+            className={`${
+              compact ? 'text-2xl' : 'text-2xl sm:text-3xl'
+            } font-anton uppercase tracking-wide text-text leading-tight`}
           >
             {member.name}
           </h3>
 
-          <p className={`font-oswald font-semibold text-base sm:text-lg uppercase tracking-wider mt-2 ${palette.labelText}`}>
+          <p className={`font-oswald font-semibold text-sm uppercase tracking-wider ${palette.labelText}`}>
             {member.title}
           </p>
 
-          <p className="font-oswald text-text text-base sm:text-lg leading-snug mt-3">
+          <p className="font-oswald text-sm text-text/90 leading-snug max-w-sm mt-1">
             {member.oneLineRole}
           </p>
-
-          <p className="font-oswald text-text/90 text-base leading-relaxed mt-4">
-            {member.shortBio}
-          </p>
-        </div>
-      </div>
-
-      {/* Optional Verbatim Quote */}
-      {member.quote && (
-        <blockquote
-          className={`mt-6 border-l-4 ${palette.leftBar} bg-bg p-4 sm:p-5 rounded-none`}
-        >
-          <div className="flex items-start gap-3">
-            <Quote size={20} className={`${palette.labelText} shrink-0 mt-1`} aria-hidden="true" />
-            <p className="font-oswald text-text text-base sm:text-lg italic leading-relaxed">
-              {member.quote.startsWith('“') ? (
-                member.quote
-              ) : (
-                <>
-                  &ldquo;{member.quote}&rdquo;
-                </>
-              )}
-            </p>
-          </div>
-        </blockquote>
-      )}
-
-      {/* Main Details Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-6">
-        {/* Left Column: What I Do + What I've Built + Background */}
-        <div className="lg:col-span-6 space-y-6">
-          {member.responsibilities.length > 0 && (
-            <section aria-label={`What ${member.name} does`} className="bg-bg border border-surfaceHigh p-5 rounded-none">
-              <h4 className={`font-anton text-lg uppercase tracking-wider mb-3 ${palette.labelText}`}>
-                WHAT I DO
-              </h4>
-              <ul className="space-y-2.5 font-oswald text-text/95 text-base leading-snug">
-                {member.responsibilities.map((item) => (
-                  <li key={item} className="flex items-start gap-3">
-                    <span
-                      className={`w-2 h-2 mt-2 shrink-0 rounded-none ${palette.bulletBg}`}
-                      aria-hidden="true"
-                    />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )}
-
-          {member.built && (
-            <section aria-label={`What ${member.name} has built`} className="bg-bg border border-surfaceHigh p-5 rounded-none">
-              <h4 className={`font-anton text-lg uppercase tracking-wider mb-3 ${palette.labelText}`}>
-                WHAT I&apos;VE BUILT
-              </h4>
-              <p className="font-oswald text-text/90 text-base leading-relaxed">
-                {member.built}
-              </p>
-            </section>
-          )}
-
-          {member.background && member.background.length > 0 && (
-            <section aria-label={`${member.name} background`} className="bg-bg border border-surfaceHigh p-5 rounded-none">
-              <h4 className={`font-anton text-lg uppercase tracking-wider mb-4 ${palette.labelText}`}>
-                BACKGROUND
-              </h4>
-              <ol className={`space-y-4 border-l-2 ${palette.leftBar} pl-4`}>
-                {member.background.map((entry) => (
-                  <li key={`${entry.period}-${entry.title}`} className="relative">
-                    <span
-                      className={`absolute -left-[21px] top-1.5 w-2.5 h-2.5 border border-black rounded-none ${palette.bulletBg}`}
-                      aria-hidden="true"
-                    />
-                    <span className={`font-oswald text-xs uppercase tracking-[0.16em] font-semibold block ${palette.labelText}`}>
-                      {entry.period}
-                    </span>
-                    <p className="font-oswald text-text font-semibold text-base mt-0.5">
-                      {entry.title}
-                    </p>
-                    {entry.detail && (
-                      <p className="font-oswald text-text/85 text-sm leading-relaxed mt-1">
-                        {entry.detail}
-                      </p>
-                    )}
-                  </li>
-                ))}
-              </ol>
-            </section>
-          )}
         </div>
 
-        {/* Right Column: Longer Story + Skills + Fun Facts & Favourite Meme */}
-        <div className="lg:col-span-6 space-y-6">
-          {storyParagraphs.length > 0 && (
-            <section aria-label={`${member.name} story`} className="bg-bg border border-surfaceHigh p-5 rounded-none">
-              <h4 className={`font-anton text-lg uppercase tracking-wider mb-3 ${palette.labelText}`}>
-                THE STORY
-              </h4>
-              <div className="space-y-3 font-oswald text-text/90 text-base leading-relaxed">
-                {storyParagraphs.map((paragraph, idx) => (
-                  <p key={idx}>{paragraph}</p>
-                ))}
-              </div>
-            </section>
-          )}
+        <MemberIconStrip member={member} palette={palette} />
 
-          {member.skills.length > 0 && (
-            <section aria-label={`${member.name} skills`} className="bg-bg border border-surfaceHigh p-5 rounded-none">
-              <h4 className={`font-anton text-lg uppercase tracking-wider mb-3 ${palette.labelText}`}>
-                SKILLS
-              </h4>
-              <ul className="flex flex-wrap gap-2">
-                {member.skills.map((skill) => (
-                  <li
-                    key={skill}
-                    className={`font-oswald text-xs sm:text-sm uppercase tracking-wider px-2.5 py-1 border rounded-none ${palette.chipClass}`}
-                  >
-                    {skill}
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )}
-
-          {((member.funFacts && member.funFacts.length > 0) || member.favouriteMeme) && (
-            <section aria-label={`${member.name} fun facts and favourite meme`} className="bg-bg border border-surfaceHigh p-5 rounded-none space-y-4">
-              {member.funFacts && member.funFacts.length > 0 && (
-                <div>
-                  <h4 className={`font-anton text-lg uppercase tracking-wider mb-3 ${palette.labelText}`}>
-                    FUN FACTS
-                  </h4>
-                  <ul className="space-y-2 font-oswald text-text/90 text-base leading-snug">
-                    {member.funFacts.map((fact) => (
-                      <li key={fact} className="flex items-start gap-3">
-                        <span
-                          className={`w-2 h-2 mt-2 shrink-0 rounded-none ${palette.bulletBg}`}
-                          aria-hidden="true"
-                        />
-                        <span>{fact}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-
-              {member.favouriteMeme && (
-                <div className={member.funFacts && member.funFacts.length > 0 ? 'pt-4 border-t border-surfaceHigh' : ''}>
-                  <h4 className={`font-anton text-lg uppercase tracking-wider mb-2 ${palette.labelText}`}>
-                    FAVOURITE MEME — {member.favouriteMeme.name}
-                  </h4>
-                  <p className="font-oswald text-text/90 text-base leading-relaxed">
-                    {member.favouriteMeme.reason}
-                  </p>
-                </div>
-              )}
-            </section>
-          )}
-        </div>
-      </div>
-
-      {/* Links & Contact Footer */}
-      <MemberLinksBar member={member} palette={palette} />
-    </article>
-  )
-}
-
-function ContributorCard({
-  member,
-  isFirst,
-}: {
-  member: TeamMember
-  isFirst: boolean
-}) {
-  const palette = ACCENT_STYLES[member.accentColor]
-
-  return (
-    <article
-      id={member.id}
-      aria-labelledby={`${member.id}-name`}
-      className={`border-2 ${palette.border} bg-surface rounded-none p-5 sm:p-6 flex flex-col justify-between`}
-      style={{ boxShadow: `4px 4px 0px ${palette.shadowHex}` }}
-    >
-      <div>
-        <div className="flex items-start gap-4 pb-4 border-b border-surfaceHigh">
-          <MemberAvatar member={member} palette={palette} isFirst={isFirst} compact />
-          <div className="min-w-0 flex-1">
-            <span
-              className={`inline-block font-oswald text-[11px] font-bold uppercase tracking-[0.16em] px-2 py-0.5 border rounded-none mb-2 ${palette.badgeClass}`}
-            >
-              {member.status}
-            </span>
-            <h3
-              id={`${member.id}-name`}
-              className="font-anton text-2xl text-text uppercase tracking-wide leading-tight"
-            >
-              {member.name}
-            </h3>
-            <p className={`font-oswald font-semibold text-sm uppercase tracking-wider mt-1 ${palette.labelText}`}>
-              {member.title}
-            </p>
-            {member.cityCountry && (
-              <p className="font-oswald text-xs text-text/80 uppercase tracking-wider mt-1 inline-flex items-center gap-1">
-                <MapPin size={12} aria-hidden="true" />
-                {member.cityCountry}
-              </p>
-            )}
-          </div>
-        </div>
-
-        <p className="font-oswald text-text text-sm sm:text-base leading-snug mt-4">
-          {member.oneLineRole}
-        </p>
-
-        <p className="font-oswald text-text/90 text-sm leading-relaxed mt-3">
+        <p className="font-oswald text-sm text-text/85 leading-relaxed text-left border-t border-surfaceHigh pt-4 w-full">
           {member.shortBio}
         </p>
 
-        {member.quote && (
-          <blockquote className={`mt-4 border-l-4 ${palette.leftBar} bg-bg p-3 rounded-none`}>
-            <p className="font-oswald text-text text-sm italic leading-relaxed">
-              {member.quote.startsWith('“') ? (
-                member.quote
-              ) : (
-                <>
-                  &ldquo;{member.quote}&rdquo;
-                </>
-              )}
-            </p>
-          </blockquote>
-        )}
-
-        {member.responsibilities.length > 0 && (
-          <div className="mt-4">
-            <h4 className={`font-anton text-sm uppercase tracking-wider mb-2 ${palette.labelText}`}>
-              WHAT I DO
-            </h4>
-            <ul className="space-y-1.5 font-oswald text-text/90 text-sm">
-              {member.responsibilities.map((item) => (
-                <li key={item} className="flex items-start gap-2">
-                  <span className={`w-1.5 h-1.5 mt-2 shrink-0 rounded-none ${palette.bulletBg}`} aria-hidden="true" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
-
-        {member.built && (
-          <div className="mt-4">
-            <h4 className={`font-anton text-sm uppercase tracking-wider mb-1.5 ${palette.labelText}`}>
-              WHAT I&apos;VE BUILT
-            </h4>
-            <p className="font-oswald text-text/90 text-sm leading-relaxed">{member.built}</p>
-          </div>
-        )}
-
-        {member.background && member.background.length > 0 && (
-          <div className="mt-4">
-            <h4 className={`font-anton text-sm uppercase tracking-wider mb-2 ${palette.labelText}`}>
-              BACKGROUND
-            </h4>
-            <ul className={`space-y-2 border-l-2 ${palette.leftBar} pl-3 font-oswald text-sm`}>
-              {member.background.map((entry) => (
-                <li key={`${entry.period}-${entry.title}`}>
-                  <span className={`text-xs uppercase tracking-wider block ${palette.labelText}`}>
-                    {entry.period}
-                  </span>
-                  <span className="text-text font-medium">{entry.title}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
-
-        {member.skills.length > 0 && (
-          <ul className="flex flex-wrap gap-1.5 mt-4">
-            {member.skills.map((skill) => (
-              <li
-                key={skill}
-                className={`font-oswald text-xs uppercase tracking-wider px-2 py-0.5 border rounded-none ${palette.chipClass}`}
-              >
-                {skill}
-              </li>
-            ))}
-          </ul>
-        )}
-
-        {member.funFacts && member.funFacts.length > 0 && (
-          <div className="mt-4">
-            <h4 className={`font-anton text-sm uppercase tracking-wider mb-1.5 ${palette.labelText}`}>
-              FUN FACTS
-            </h4>
-            <ul className="space-y-1 font-oswald text-text/85 text-sm">
-              {member.funFacts.map((fact) => (
-                <li key={fact}>• {fact}</li>
-              ))}
-            </ul>
-          </div>
-        )}
-
-        {member.favouriteMeme && (
-          <div className="mt-4">
-            <h4 className={`font-anton text-sm uppercase tracking-wider mb-1 ${palette.labelText}`}>
-              FAVOURITE MEME — {member.favouriteMeme.name}
-            </h4>
-            <p className="font-oswald text-text/85 text-sm leading-relaxed">
-              {member.favouriteMeme.reason}
-            </p>
-          </div>
-        )}
+        <MemberDossierDetails member={member} palette={palette} />
       </div>
-
-      <MemberLinksBar member={member} palette={palette} />
-    </article>
+    </motion.article>
   )
 }
 
@@ -756,281 +637,299 @@ export default function Team() {
   }, [visibleMembers])
 
   return (
-    <div className="min-h-screen bg-bg flex flex-col relative">
-      <CustomCursor />
-      <GrainOverlay />
-      <Vignette />
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-screen bg-bg flex flex-col relative">
+        <CustomCursor />
+        <GrainOverlay />
+        <Vignette />
 
-      <Navbar isHidden={isHidden} isStuck={isStuck} />
+        <Navbar isHidden={isHidden} isStuck={isStuck} />
 
-      <main id="main-content" role="main" className="flex-1 w-full">
-        {/* ─── Hero Page Header ─── */}
-        <section className="pt-24 sm:pt-32 pb-10 sm:pb-14 px-4 bg-[#131313]">
-          <div className="max-w-5xl mx-auto">
-            <div className="sec-marker">
-              <b className="!text-purpleLight">01</b> — THE PEOPLE<span className="rule"></span>
-            </div>
+        <main id="main-content" role="main" className="flex-1 w-full">
+          {/* ─── Centered Template Header ─── */}
+          <section className="pt-28 sm:pt-32 pb-8 sm:pb-12 px-4 sm:px-6 lg:px-16 bg-[#131313]">
+            <div className="mx-auto max-w-7xl flex flex-col items-center">
+              <div className="w-full sec-marker">
+                <b className="!text-purpleLight">01</b> — THE PEOPLE<span className="rule"></span>
+              </div>
 
-            <div className="text-center max-w-3xl mx-auto">
-              <h1
-                className="font-anton text-5xl sm:text-6xl md:text-7xl uppercase text-purple tracking-wide"
-                style={{
-                  textShadow: '4px 4px 0px #f4c300',
-                }}
+              <motion.div
+                initial={{ y: -24 }}
+                whileInView={{ y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.65, ease: TEMPLATE_EASE }}
+                className="max-w-2xl mx-auto flex flex-col items-center justify-center text-center gap-4"
               >
-                MEET THE TEAM
-              </h1>
-              <p className="font-oswald font-bold text-gold text-base sm:text-xl md:text-2xl uppercase tracking-[0.18em] mt-4">
-                The People Behind Meme Capsule
-              </p>
-
-              {import.meta.env.DEV && visibleMembers.some((m) => !m.approved) && (
-                <div
-                  role="status"
-                  className="mt-6 inline-block border-2 border-gold bg-surface px-4 py-2 font-oswald text-xs uppercase tracking-[0.16em] text-gold rounded-none"
-                  style={{ boxShadow: '4px 4px 0px #9b30ff' }}
+                <span
+                  className="inline-block px-3.5 py-1 border-2 border-purple bg-surface text-gold font-oswald text-xs font-bold uppercase tracking-[0.2em] rounded-none"
+                  style={{ boxShadow: '3px 3px 0px #f4c300' }}
                 >
-                  Dev Preview: showing unapproved member profiles (excluded from production builds)
-                </div>
-              )}
-            </div>
+                  Team
+                </span>
 
-            <div className="h-1 w-full bg-gradient-to-r from-purple via-gold to-pink mt-8 sm:mt-10" />
-          </div>
-        </section>
-
-        {/* ─── Founders & Co-Founders Section ─── */}
-        {founders.length > 0 && (
-          <section aria-labelledby="founders-heading" className="py-10 sm:py-14 px-4 bg-[#131313]">
-            <div className="max-w-5xl mx-auto">
-              <div className="flex items-center gap-3 mb-8">
-                <div className="w-10 h-10 bg-surface border-2 border-gold flex items-center justify-center text-gold shrink-0 rounded-none">
-                  <Users size={20} strokeWidth={2.4} aria-hidden="true" />
-                </div>
-                <h2
-                  id="founders-heading"
-                  className="font-anton text-3xl sm:text-4xl text-text uppercase tracking-wide"
+                <h1
+                  className="font-anton text-5xl sm:text-6xl md:text-7xl uppercase text-purple tracking-wide leading-none"
+                  style={{ textShadow: '4px 4px 0px #f4c300' }}
                 >
-                  Founders &amp; Co-Founders
-                </h2>
-              </div>
+                  MEET THE TEAM
+                </h1>
 
-              <div className="space-y-8">
-                {founders.map((member, index) => (
-                  <FounderProfileCard
-                    key={member.id}
-                    member={member}
-                    isFirst={index === 0}
-                  />
-                ))}
-              </div>
-            </div>
-          </section>
-        )}
-
-        {/* ─── Core Team & Contributors Section ─── */}
-        {coreAndContributors.length > 0 && (
-          <section
-            aria-labelledby="contributors-heading"
-            className="py-10 sm:py-14 px-4 bg-[#131313] border-t border-purple/20"
-          >
-            <div className="max-w-5xl mx-auto">
-              <div className="flex items-center gap-3 mb-8">
-                <div className="w-10 h-10 bg-surface border-2 border-purple flex items-center justify-center text-purpleLight shrink-0 rounded-none">
-                  <Sparkles size={20} strokeWidth={2.4} aria-hidden="true" />
-                </div>
-                <h2
-                  id="contributors-heading"
-                  className="font-anton text-3xl sm:text-4xl text-text uppercase tracking-wide"
-                >
-                  Core Team &amp; Contributors
-                </h2>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {coreAndContributors.map((member, index) => (
-                  <ContributorCard
-                    key={member.id}
-                    member={member}
-                    isFirst={firstContributorIsFirstImage && index === 0}
-                  />
-                ))}
-              </div>
-            </div>
-          </section>
-        )}
-
-        {/* ─── Production Gate Placeholder (only when 0 approved profiles exist) ─── */}
-        {visibleMembers.length === 0 && (
-          <section aria-labelledby="directory-status-heading" className="py-12 sm:py-16 px-4 bg-[#131313]">
-            <div className="max-w-3xl mx-auto">
-              <div
-                className="border-2 border-purple bg-surface p-8 sm:p-10 rounded-none"
-                style={{ boxShadow: '6px 6px 0px #f4c300' }}
-              >
-                <div className="flex items-center gap-3 mb-5 pb-4 border-b border-purple/30">
-                  <div className="w-11 h-11 bg-surfaceHigh border-2 border-purple flex items-center justify-center text-purpleLight rounded-none">
-                    <Users size={22} aria-hidden="true" />
-                  </div>
-                  <div>
-                    <span className="font-oswald text-xs font-semibold uppercase tracking-[0.2em] text-gold block">
-                      TEAM DIRECTORY
-                    </span>
-                    <h2
-                      id="directory-status-heading"
-                      className="font-anton text-2xl sm:text-3xl text-text uppercase"
-                    >
-                      Team Profiles Coming Soon
-                    </h2>
-                  </div>
-                </div>
-
-                <p className="font-oswald text-text text-base sm:text-lg leading-relaxed">
-                  Individual team member profiles, roles, and stories are currently being reviewed by each contributor prior to publication.
+                <p className="font-oswald font-bold text-gold text-base sm:text-xl uppercase tracking-[0.16em]">
+                  The Creative Minds Behind Meme Capsule
                 </p>
 
-                <div className="mt-6 pt-5 border-t border-surfaceHigh flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                  <span className="font-oswald text-sm uppercase tracking-wider text-text/85">
-                    Press, collaborations, or team enquiries:
-                  </span>
-                  <a
-                    href={`mailto:${CONFIG.contactEmail}`}
-                    className="neo-button-primary min-h-[44px] px-5 py-2.5 text-sm font-oswald uppercase tracking-wider inline-flex items-center justify-center gap-2"
-                    data-cursor
+                {import.meta.env.DEV && visibleMembers.some((m) => !m.approved) && (
+                  <div
+                    role="status"
+                    className="mt-2 inline-block border-2 border-gold bg-surface px-4 py-2 font-oswald text-xs uppercase tracking-[0.16em] text-gold rounded-none"
+                    style={{ boxShadow: '4px 4px 0px #9b30ff' }}
                   >
-                    <Mail size={16} aria-hidden="true" />
-                    {CONFIG.contactEmail}
-                  </a>
+                    Dev Preview: showing unapproved member profiles (excluded from production builds)
+                  </div>
+                )}
+              </motion.div>
+            </div>
+          </section>
+
+          {/* ─── Founders & Co-Founders Portrait Grid ─── */}
+          {founders.length > 0 && (
+            <section
+              aria-labelledby="founders-heading"
+              className="py-8 sm:py-14 px-4 sm:px-6 lg:px-16 bg-[#131313]"
+            >
+              <div className="mx-auto max-w-7xl">
+                <div className="flex items-center justify-center gap-3 mb-10">
+                  <div className="w-10 h-10 bg-surface border-2 border-gold flex items-center justify-center text-gold shrink-0 rounded-none">
+                    <Users size={20} strokeWidth={2.4} aria-hidden="true" />
+                  </div>
+                  <h2
+                    id="founders-heading"
+                    className="font-anton text-3xl sm:text-4xl text-text uppercase tracking-wide"
+                  >
+                    Founders &amp; Co-Founders
+                  </h2>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-start">
+                  {founders.map((member, index) => (
+                    <TemplateTeamCard
+                      key={member.id}
+                      member={member}
+                      index={index}
+                      isFirst={index === 0}
+                    />
+                  ))}
                 </div>
               </div>
-            </div>
-          </section>
-        )}
+            </section>
+          )}
 
-        {/* ─── How Meme Capsule Started ─── */}
-        {originBeats.length > 0 && (
-          <section
-            aria-labelledby="origin-heading"
-            className="py-12 sm:py-16 px-4 bg-[#131313] border-t border-purple/20"
-          >
-            <div className="max-w-5xl mx-auto">
-              <div className="sec-marker">
-                <b className="!text-purpleLight">02</b> — ORIGIN STORY<span className="rule"></span>
-              </div>
-
-              <h2
-                id="origin-heading"
-                className="font-anton text-3xl sm:text-4xl text-gold uppercase tracking-wide mb-8"
-              >
-                How Meme Capsule started
-              </h2>
-
-              <div
-                className={`grid grid-cols-1 gap-6 ${
-                  originBeats.length === 4 || originBeats.length === 2
-                    ? 'md:grid-cols-2'
-                    : 'md:grid-cols-3'
-                }`}
-              >
-                {originBeats.map((beat, idx) => {
-                  const accentKey: TeamAccentColor = (['gold', 'purple', 'pink'] as const)[idx % 3]
-                  const palette = ACCENT_STYLES[accentKey]
-                  return (
-                    <div
-                      key={beat.id}
-                      className={`border-2 ${palette.border} bg-surface p-6 rounded-none flex flex-col`}
-                      style={{ boxShadow: `4px 4px 0px ${palette.shadowHex}` }}
-                    >
-                      <span
-                        className={`font-oswald text-xs font-bold uppercase tracking-[0.18em] mb-2 ${palette.labelText}`}
-                      >
-                        {beat.period}
-                      </span>
-                      <p className="font-anton text-xl sm:text-2xl text-text uppercase leading-snug mb-3">
-                        {beat.heading}
-                      </p>
-                      <p className="font-oswald text-text/90 text-base leading-relaxed">
-                        {beat.body}
-                      </p>
-                    </div>
-                  )
-                })}
-              </div>
-            </div>
-          </section>
-        )}
-
-        {/* ─── Download CTA & Contact Link ─── */}
-        <section
-          aria-labelledby="get-app-heading"
-          className="py-12 sm:py-16 px-4 bg-[#131313] border-t border-purple/20 text-center"
-        >
-          <div
-            className="max-w-lg mx-auto border-2 border-purple bg-surface p-6 sm:p-10 rounded-none"
-            style={{ boxShadow: '6px 6px 0px #f4c300' }}
-          >
-            <h2 id="get-app-heading" className="font-anton text-3xl sm:text-4xl text-text uppercase mb-2">
-              Get the App
-            </h2>
-            <p className="font-oswald text-text/85 text-base mb-6 sm:mb-8">
-              Free on Android. No account required.
-            </p>
-            <a
-              href={CONFIG.getPlayStoreUrl('team_page')}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => trackInstallClick('team_page')}
-              className="google-play-badge-btn inline-block"
-              data-cursor
+          {/* ─── Core Team & Contributors Grid ─── */}
+          {coreAndContributors.length > 0 && (
+            <section
+              aria-labelledby="contributors-heading"
+              className="py-10 sm:py-16 px-4 sm:px-6 lg:px-16 bg-[#131313] border-t border-purple/20"
             >
-              <img
-                src="/google-play-badge.svg"
-                alt="Get it on Google Play"
-                className="h-[58px] sm:h-[68px] w-auto mx-auto"
-                width="200"
-                height="60"
-              />
-            </a>
+              <div className="mx-auto max-w-7xl">
+                <div className="flex items-center justify-center gap-3 mb-10">
+                  <div className="w-10 h-10 bg-surface border-2 border-purple flex items-center justify-center text-purpleLight shrink-0 rounded-none">
+                    <Sparkles size={20} strokeWidth={2.4} aria-hidden="true" />
+                  </div>
+                  <h2
+                    id="contributors-heading"
+                    className="font-anton text-3xl sm:text-4xl text-text uppercase tracking-wide"
+                  >
+                    Core Team &amp; Contributors
+                  </h2>
+                </div>
 
-            <div className="mt-8 pt-6 border-t border-purple/25">
-              <p className="font-oswald text-sm text-text/85 mb-3">
-                Questions, press enquiries, or collaborations?
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-start">
+                  {coreAndContributors.map((member, index) => (
+                    <TemplateTeamCard
+                      key={member.id}
+                      member={member}
+                      index={index}
+                      isFirst={firstContributorIsFirstImage && index === 0}
+                      compact
+                    />
+                  ))}
+                </div>
+              </div>
+            </section>
+          )}
+
+          {/* ─── Production Gate Placeholder (only when 0 approved profiles exist) ─── */}
+          {visibleMembers.length === 0 && (
+            <section aria-labelledby="directory-status-heading" className="py-12 sm:py-16 px-4 bg-[#131313]">
+              <div className="max-w-3xl mx-auto">
+                <div
+                  className="border-2 border-purple bg-surface p-8 sm:p-10 rounded-none"
+                  style={{ boxShadow: '6px 6px 0px #f4c300' }}
+                >
+                  <div className="flex items-center gap-3 mb-5 pb-4 border-b border-purple/30">
+                    <div className="w-11 h-11 bg-surfaceHigh border-2 border-purple flex items-center justify-center text-purpleLight rounded-none">
+                      <Users size={22} aria-hidden="true" />
+                    </div>
+                    <div>
+                      <span className="font-oswald text-xs font-semibold uppercase tracking-[0.2em] text-gold block">
+                        TEAM DIRECTORY
+                      </span>
+                      <h2
+                        id="directory-status-heading"
+                        className="font-anton text-2xl sm:text-3xl text-text uppercase"
+                      >
+                        Team Profiles Coming Soon
+                      </h2>
+                    </div>
+                  </div>
+
+                  <p className="font-oswald text-text text-base sm:text-lg leading-relaxed">
+                    Individual team member profiles, roles, and stories are currently being reviewed by each contributor prior to publication.
+                  </p>
+
+                  <div className="mt-6 pt-5 border-t border-surfaceHigh flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <span className="font-oswald text-sm uppercase tracking-wider text-text/85">
+                      Press, collaborations, or team enquiries:
+                    </span>
+                    <a
+                      href={`mailto:${CONFIG.contactEmail}`}
+                      className="neo-button-primary min-h-[44px] px-5 py-2.5 text-sm font-oswald uppercase tracking-wider inline-flex items-center justify-center gap-2"
+                      data-cursor
+                    >
+                      <Mail size={16} aria-hidden="true" />
+                      {CONFIG.contactEmail}
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </section>
+          )}
+
+          {/* ─── How Meme Capsule Started ─── */}
+          {originBeats.length > 0 && (
+            <section
+              aria-labelledby="origin-heading"
+              className="py-12 sm:py-16 px-4 sm:px-6 lg:px-16 bg-[#131313] border-t border-purple/20"
+            >
+              <div className="mx-auto max-w-7xl">
+                <div className="sec-marker">
+                  <b className="!text-purpleLight">02</b> — ORIGIN STORY<span className="rule"></span>
+                </div>
+
+                <h2
+                  id="origin-heading"
+                  className="font-anton text-3xl sm:text-4xl text-gold uppercase tracking-wide mb-8 text-center"
+                >
+                  How Meme Capsule started
+                </h2>
+
+                <div
+                  className={`grid grid-cols-1 gap-6 ${
+                    originBeats.length === 4 || originBeats.length === 2
+                      ? 'md:grid-cols-2'
+                      : 'md:grid-cols-3'
+                  }`}
+                >
+                  {originBeats.map((beat, idx) => {
+                    const accentKey: TeamAccentColor = (['gold', 'purple', 'pink'] as const)[idx % 3]
+                    const palette = ACCENT_STYLES[accentKey]
+                    return (
+                      <div
+                        key={beat.id}
+                        className={`border-2 ${palette.border} bg-surface p-6 rounded-none flex flex-col`}
+                        style={{ boxShadow: `4px 4px 0px ${palette.shadowHex}` }}
+                      >
+                        <span
+                          className={`font-oswald text-xs font-bold uppercase tracking-[0.18em] mb-2 ${palette.labelText}`}
+                        >
+                          {beat.period}
+                        </span>
+                        <p className="font-anton text-xl sm:text-2xl text-text uppercase leading-snug mb-3">
+                          {beat.heading}
+                        </p>
+                        <p className="font-oswald text-text/90 text-base leading-relaxed">
+                          {beat.body}
+                        </p>
+                      </div>
+                    )
+                  })}
+                </div>
+              </div>
+            </section>
+          )}
+
+          {/* ─── Download CTA & Contact Link ─── */}
+          <section
+            aria-labelledby="get-app-heading"
+            className="py-12 sm:py-16 px-4 bg-[#131313] border-t border-purple/20 text-center"
+          >
+            <div
+              className="max-w-lg mx-auto border-2 border-purple bg-surface p-6 sm:p-10 rounded-none"
+              style={{ boxShadow: '6px 6px 0px #f4c300' }}
+            >
+              <h2 id="get-app-heading" className="font-anton text-3xl sm:text-4xl text-text uppercase mb-2">
+                Get the App
+              </h2>
+              <p className="font-oswald text-text/85 text-base mb-6 sm:mb-8">
+                Free on Android. No account required.
               </p>
               <a
-                href={`mailto:${CONFIG.contactEmail}`}
-                className="inline-flex min-h-[44px] items-center justify-center gap-2 font-oswald font-semibold text-base text-gold hover:text-purpleLight underline underline-offset-4 px-3 py-2 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-gold focus-visible:outline-offset-[3px]"
+                href={CONFIG.getPlayStoreUrl('team_page')}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackInstallClick('team_page')}
+                className="google-play-badge-btn inline-block"
                 data-cursor
               >
-                <Mail size={16} aria-hidden="true" />
-                {CONFIG.contactEmail}
+                <img
+                  src="/google-play-badge.svg"
+                  alt="Get it on Google Play"
+                  className="h-[58px] sm:h-[68px] w-auto mx-auto"
+                  width="200"
+                  height="60"
+                />
               </a>
+
+              <div className="mt-8 pt-6 border-t border-purple/25">
+                <p className="font-oswald text-sm text-text/85 mb-3">
+                  Questions, press enquiries, or collaborations?
+                </p>
+                <a
+                  href={`mailto:${CONFIG.contactEmail}`}
+                  className="inline-flex min-h-[44px] items-center justify-center gap-2 font-oswald font-semibold text-base text-gold hover:text-purpleLight underline underline-offset-4 px-3 py-2 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-gold focus-visible:outline-offset-[3px]"
+                  data-cursor
+                >
+                  <Mail size={16} aria-hidden="true" />
+                  {CONFIG.contactEmail}
+                </a>
+              </div>
             </div>
-          </div>
-        </section>
+          </section>
 
-        {/* ─── Bottom Navigation ─── */}
-        <section className="py-8 px-4 bg-[#131313] border-t border-purple/20">
-          <div className="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-4">
-            <Link
-              to="/about"
-              className="min-h-[44px] inline-flex items-center gap-2 font-oswald font-semibold uppercase text-purpleLight hover:text-gold transition-colors tracking-wider text-sm sm:text-base focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-gold focus-visible:outline-offset-[3px]"
-              data-cursor
-            >
-              <ArrowLeft size={18} aria-hidden="true" />
-              BACK TO ABOUT
-            </Link>
-            <Link
-              to="/"
-              className="min-h-[44px] inline-flex items-center font-oswald font-semibold uppercase text-text/85 hover:text-gold transition-colors tracking-widest text-sm focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-gold focus-visible:outline-offset-[3px]"
-              data-cursor
-            >
-              HOME →
-            </Link>
-          </div>
-        </section>
-      </main>
+          {/* ─── Bottom Navigation ─── */}
+          <section className="py-8 px-4 sm:px-6 lg:px-16 bg-[#131313] border-t border-purple/20">
+            <div className="mx-auto max-w-7xl flex flex-wrap items-center justify-between gap-4">
+              <Link
+                to="/about"
+                className="min-h-[44px] inline-flex items-center gap-2 font-oswald font-semibold uppercase text-purpleLight hover:text-gold transition-colors tracking-wider text-sm sm:text-base focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-gold focus-visible:outline-offset-[3px]"
+                data-cursor
+              >
+                <ArrowLeft size={18} aria-hidden="true" />
+                BACK TO ABOUT
+              </Link>
+              <Link
+                to="/"
+                className="min-h-[44px] inline-flex items-center font-oswald font-semibold uppercase text-text/85 hover:text-gold transition-colors tracking-widest text-sm focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-gold focus-visible:outline-offset-[3px]"
+                data-cursor
+              >
+                HOME →
+              </Link>
+            </div>
+          </section>
+        </main>
 
-      <Footer />
-    </div>
+        <Footer />
+      </div>
+    </MotionConfig>
   )
 }
