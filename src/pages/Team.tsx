@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import {
   ArrowLeft,
@@ -15,6 +15,7 @@ import { Footer } from '../components/Footer'
 import { CustomCursor } from '../components/CustomCursor'
 import { GrainOverlay } from '../components/GrainOverlay'
 import { Vignette } from '../components/Vignette'
+import { useScrollReveal } from '../hooks/useScrollReveal'
 import { useNavbarScroll } from '../hooks/useNavbarScroll'
 import { CONFIG, trackInstallClick } from '../constants/config'
 import {
@@ -688,17 +689,29 @@ function ContributorCard({
 }
 
 export default function Team() {
+  useScrollReveal()
   const { isHidden, isStuck } = useNavbarScroll()
 
-  const visibleMembers = getVisibleTeamMembers()
-  const founders = visibleMembers.filter((member) => member.tier === 'founder')
-  const coreAndContributors = visibleMembers.filter((member) => member.tier !== 'founder')
-  const originBeats = getVisibleOriginBeats(visibleMembers)
+  const visibleMembers = useMemo(() => getVisibleTeamMembers(), [])
+  const founders = useMemo(
+    () => visibleMembers.filter((member) => member.tier === 'founder'),
+    [visibleMembers]
+  )
+  const coreAndContributors = useMemo(
+    () => visibleMembers.filter((member) => member.tier !== 'founder'),
+    [visibleMembers]
+  )
+  const originBeats = useMemo(
+    () => getVisibleOriginBeats(visibleMembers),
+    [visibleMembers]
+  )
   const firstContributorIsFirstImage = founders.length === 0
 
   useEffect(() => {
     window.scrollTo(0, 0)
+  }, [])
 
+  useEffect(() => {
     const pageTitle = 'Meet the Team — Meme Capsule'
     const pageDescription =
       'Meet the founders and team behind Meme Capsule, the hand-curated random meme discovery app on Android.'
