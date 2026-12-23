@@ -108,38 +108,42 @@ function PhoneMockup({ item, onClick, delay }: { item: ScreenshotItem, onClick: 
         {/* Realistic Android Phone Frame */}
         <div 
           ref={ref}
-          className="relative w-[240px] md:w-[280px] aspect-[1080/2220] rounded-[2.5rem] border-[10px] border-[#18181b] bg-[#09090b] transition-transform duration-150 ease-out preserve-3d"
+          className="relative w-[240px] md:w-[280px] rounded-[2.5rem] border-[10px] border-[#18181b] bg-[#09090b] transition-transform duration-150 ease-out preserve-3d"
           style={{ 
             boxShadow: isHovered 
               ? '25px 25px 0px -10px #f4c300, 0 0 0 2px rgba(155,48,255,0.8)' // Neo-brutalist harsh shadow on hover
               : '10px 10px 30px -10px rgba(0,0,0,0.8)' 
           }}
         >
-          {/* Top Camera Punch-hole */}
-          <div className="absolute top-3 left-1/2 -translate-x-1/2 w-4 h-4 bg-[#09090b] rounded-full z-20 border border-[#27272a] shadow-inner flex items-center justify-center">
-            <div className="w-1.5 h-1.5 bg-[#18181b] rounded-full"></div>
-          </div>
-          
           {/* Phone Screen */}
-          <div className="w-full h-full bg-[#1c1b1b] relative rounded-[1.75rem] overflow-hidden">
-            <picture>
-              <source srcSet={item.webpUrl} type="image/webp" />
-              <img 
-                src={item.url} 
-                alt={`${item.title} — Meme Capsule Android App Screenshot`} 
-                className="w-full h-full object-cover select-none pointer-events-none"
-                loading="lazy"
-                width="1080"
-                height="2220"
-              />
-            </picture>
-            
-            {/* Hover Action Overlay */}
-            <div 
-              className={`absolute inset-0 bg-purple/30 backdrop-blur-[2px] flex items-center justify-center transition-opacity duration-300 ${isHovered ? 'opacity-100' : 'opacity-0'}`}
-            >
-              <div className="bg-gold text-bg p-4 rounded-none border-2 border-purple shadow-[4px_4px_0px_#dd0061] transform transition-transform duration-300 translate-z-10 group-hover:scale-110">
-                <ZoomIn size={28} strokeWidth={2.5} />
+          <div className="w-full bg-[#131313] relative rounded-[1.75rem] overflow-hidden flex flex-col">
+            {/* Top Camera Punch-hole Bezel Strip */}
+            <div className="w-full h-6 bg-[#131313] flex items-center justify-center shrink-0 z-20">
+              <div className="w-3.5 h-3.5 bg-[#09090b] rounded-full border border-[#27272a] shadow-inner flex items-center justify-center">
+                <div className="w-1.5 h-1.5 bg-[#18181b] rounded-full"></div>
+              </div>
+            </div>
+
+            <div className="w-full aspect-[1080/2220] bg-[#1c1b1b] relative overflow-hidden">
+              <picture>
+                <source srcSet={item.webpUrl} type="image/webp" />
+                <img 
+                  src={item.url} 
+                  alt={`${item.title} — Meme Capsule Android App Screenshot`} 
+                  className="w-full h-full object-cover select-none pointer-events-none"
+                  loading="lazy"
+                  width="1080"
+                  height="2220"
+                />
+              </picture>
+              
+              {/* Hover Action Overlay */}
+              <div 
+                className={`absolute inset-0 bg-purple/30 backdrop-blur-[2px] flex items-center justify-center transition-opacity duration-300 ${isHovered ? 'opacity-100' : 'opacity-0'}`}
+              >
+                <div className="bg-gold text-bg p-4 rounded-none border-2 border-purple shadow-[4px_4px_0px_#dd0061] transform transition-transform duration-300 translate-z-10 group-hover:scale-110">
+                  <ZoomIn size={28} strokeWidth={2.5} />
+                </div>
               </div>
             </div>
           </div>
