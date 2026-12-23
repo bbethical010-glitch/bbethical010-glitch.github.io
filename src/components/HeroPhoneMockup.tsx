@@ -197,7 +197,7 @@ export function HeroPhoneMockup() {
         data-rv="fade"
       >
         <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-        <span className="text-gold font-bold">Android v3.8</span>
+        <span className="text-gold font-bold">Android v3.9</span>
         <span className="text-muted">•</span>
         <span className="text-text">{SCREENS[activeIdx].badge}</span>
       </div>
@@ -211,7 +211,7 @@ export function HeroPhoneMockup() {
 
         <div
           ref={mockupRef}
-          className="relative w-[280px] sm:w-[320px] md:w-[340px] aspect-[9/19.5] rounded-[48px] sm:rounded-[52px] bg-[#1a1922] p-[9px] sm:p-[10px] ring-1 ring-white/15 transition-transform duration-100 ease-out preserve-3d"
+          className="relative w-[280px] sm:w-[320px] md:w-[340px] aspect-[1080/2220] rounded-[48px] sm:rounded-[52px] bg-[#1a1922] p-[9px] sm:p-[10px] ring-1 ring-white/15 transition-transform duration-100 ease-out preserve-3d"
           style={{
             boxShadow: '0 25px 70px -15px rgba(0, 0, 0, 0.9), 0 9px 46px 0px rgba(155, 48, 255, 0.32), inset 0 0 0 1px rgba(255, 255, 255, 0.1)',
             willChange: 'transform',
@@ -259,7 +259,7 @@ export function HeroPhoneMockup() {
                         className="w-full h-full object-cover select-none pointer-events-none"
                         loading={idx === 0 ? 'eager' : 'lazy'}
                         width="1080"
-                        height="2310"
+                        height="2220"
                         decoding="async"
                       />
                     </picture>

@@ -34,14 +34,14 @@ const SCREENSHOTS: ScreenshotItem[] = [
   { 
     id: 4, 
     title: 'Meme Liked', 
-    subtitle: 'Instant Reaction Toast', 
+    subtitle: 'Instant Reaction Stamp', 
     url: '/screenshots/page_05_liked.jpg', 
     webpUrl: '/screenshots/page_05_liked.webp' 
   },
   { 
     id: 5, 
     title: 'Secured In Vault', 
-    subtitle: 'Permanent Archive (1/20)', 
+    subtitle: 'Offline Vault Archive', 
     url: '/screenshots/page_06_vault_saved.jpg', 
     webpUrl: '/screenshots/page_06_vault_saved.webp' 
   },
@@ -61,17 +61,45 @@ const SCREENSHOTS: ScreenshotItem[] = [
   },
   { 
     id: 8, 
+    title: 'Pin to Mood Board', 
+    subtitle: 'One-Tap Custom Board Pinning', 
+    url: '/screenshots/page_11_pin_sheet.jpg', 
+    webpUrl: '/screenshots/page_11_pin_sheet.webp' 
+  },
+  { 
+    id: 9, 
     title: 'Meme Vault', 
-    subtitle: 'Search & Lifetime Stats', 
+    subtitle: 'Phone Gallery Grid & Filters', 
     url: '/screenshots/page_09_vault_tab.jpg', 
     webpUrl: '/screenshots/page_09_vault_tab.webp' 
   },
   { 
-    id: 9, 
+    id: 10, 
+    title: 'Vault Gallery Viewer', 
+    subtitle: 'Swipe Pager & Filmstrip', 
+    url: '/screenshots/page_12_vault_preview.jpg', 
+    webpUrl: '/screenshots/page_12_vault_preview.webp' 
+  },
+  { 
+    id: 11, 
     title: 'Mood Boards', 
     subtitle: 'Personal Archive & Pinboards', 
     url: '/screenshots/page_10_moodboards.jpg', 
     webpUrl: '/screenshots/page_10_moodboards.webp' 
+  },
+  { 
+    id: 12, 
+    title: 'App Settings', 
+    subtitle: 'Experience, Membership & Privacy', 
+    url: '/screenshots/page_13_settings.jpg', 
+    webpUrl: '/screenshots/page_13_settings.webp' 
+  },
+  { 
+    id: 13, 
+    title: 'Capsule Store', 
+    subtitle: 'Combo Pack & One-Time Unlocks', 
+    url: '/screenshots/page_14_store.jpg', 
+    webpUrl: '/screenshots/page_14_store.webp' 
   },
 ]
 
@@ -122,7 +150,7 @@ function PhoneMockup({ item, onClick, delay }: { item: ScreenshotItem, onClick: 
         {/* Realistic Android Phone Frame */}
         <div 
           ref={ref}
-          className="relative w-[240px] md:w-[280px] aspect-[9/19.5] rounded-[2.5rem] border-[10px] border-[#18181b] bg-[#09090b] transition-transform duration-150 ease-out preserve-3d"
+          className="relative w-[240px] md:w-[280px] aspect-[1080/2220] rounded-[2.5rem] border-[10px] border-[#18181b] bg-[#09090b] transition-transform duration-150 ease-out preserve-3d"
           style={{ 
             boxShadow: isHovered 
               ? '25px 25px 0px -10px #f4c300, 0 0 0 2px rgba(155,48,255,0.8)' // Neo-brutalist harsh shadow on hover
@@ -144,7 +172,7 @@ function PhoneMockup({ item, onClick, delay }: { item: ScreenshotItem, onClick: 
                 className="w-full h-full object-cover select-none pointer-events-none"
                 loading="lazy"
                 width="1080"
-                height="2310"
+                height="2220"
               />
             </picture>
             
@@ -346,7 +374,7 @@ export function Screenshots() {
 
           {/* Large Image Container */}
           <div 
-            className="relative h-full max-h-[90vh] aspect-[9/19.5] rounded-[2rem] border-[6px] border-purple overflow-hidden shadow-[0_0_80px_rgba(155,48,255,0.4)]"
+            className="relative h-full max-h-[90vh] aspect-[1080/2220] rounded-[2rem] border-[6px] border-purple overflow-hidden shadow-[0_0_80px_rgba(155,48,255,0.4)]"
             onClick={(e) => e.stopPropagation()} // Prevent close when clicking image
           >
             <picture>
@@ -357,7 +385,7 @@ export function Screenshots() {
                 className="w-full h-full object-cover"
                 loading="lazy"
                 width="1080"
-                height="2310"
+                height="2220"
               />
             </picture>
             {/* Title Bar at bottom */}
