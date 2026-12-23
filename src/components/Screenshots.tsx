@@ -19,87 +19,45 @@ const SCREENSHOTS: ScreenshotItem[] = [
   },
   { 
     id: 2, 
-    title: 'Loading Screen', 
-    subtitle: 'Stand By • Decrypting Comedy Core', 
-    url: '/screenshots/page_03_standby.jpg', 
-    webpUrl: '/screenshots/page_03_standby.webp' 
-  },
-  { 
-    id: 3, 
     title: 'Meme Loaded', 
     subtitle: 'Default Drop View', 
     url: '/screenshots/page_04_default.jpg', 
     webpUrl: '/screenshots/page_04_default.webp' 
   },
   { 
-    id: 4, 
-    title: 'Meme Liked', 
-    subtitle: 'Instant Reaction Stamp', 
-    url: '/screenshots/page_05_liked.jpg', 
-    webpUrl: '/screenshots/page_05_liked.webp' 
-  },
-  { 
-    id: 5, 
-    title: 'Secured In Vault', 
-    subtitle: 'Offline Vault Archive', 
-    url: '/screenshots/page_06_vault_saved.jpg', 
-    webpUrl: '/screenshots/page_06_vault_saved.webp' 
-  },
-  { 
-    id: 6, 
-    title: 'More Options Menu', 
-    subtitle: 'Share, Download & Report Sheet', 
-    url: '/screenshots/page_07_more_menu.jpg', 
-    webpUrl: '/screenshots/page_07_more_menu.webp' 
-  },
-  { 
-    id: 7, 
+    id: 3, 
     title: 'Share Meme', 
     subtitle: 'Multi-App Quick Share Sheet', 
     url: '/screenshots/page_08_share.jpg', 
     webpUrl: '/screenshots/page_08_share.webp' 
   },
   { 
-    id: 8, 
+    id: 4, 
     title: 'Pin to Mood Board', 
     subtitle: 'One-Tap Custom Board Pinning', 
     url: '/screenshots/page_11_pin_sheet.jpg', 
     webpUrl: '/screenshots/page_11_pin_sheet.webp' 
   },
   { 
-    id: 9, 
+    id: 5, 
     title: 'Meme Vault', 
     subtitle: 'Phone Gallery Grid & Filters', 
     url: '/screenshots/page_09_vault_tab.jpg', 
     webpUrl: '/screenshots/page_09_vault_tab.webp' 
   },
   { 
-    id: 10, 
+    id: 6, 
     title: 'Vault Gallery Viewer', 
     subtitle: 'Swipe Pager & Filmstrip', 
     url: '/screenshots/page_12_vault_preview.jpg', 
     webpUrl: '/screenshots/page_12_vault_preview.webp' 
   },
   { 
-    id: 11, 
+    id: 7, 
     title: 'Mood Boards', 
     subtitle: 'Personal Archive & Pinboards', 
     url: '/screenshots/page_10_moodboards.jpg', 
     webpUrl: '/screenshots/page_10_moodboards.webp' 
-  },
-  { 
-    id: 12, 
-    title: 'App Settings', 
-    subtitle: 'Experience, Membership & Privacy', 
-    url: '/screenshots/page_13_settings.jpg', 
-    webpUrl: '/screenshots/page_13_settings.webp' 
-  },
-  { 
-    id: 13, 
-    title: 'Capsule Store', 
-    subtitle: 'Combo Pack & One-Time Unlocks', 
-    url: '/screenshots/page_14_store.jpg', 
-    webpUrl: '/screenshots/page_14_store.webp' 
   },
 ]
 

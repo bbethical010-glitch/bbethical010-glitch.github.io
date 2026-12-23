@@ -914,7 +914,7 @@ Located in `src/pages/LiveDropPage.tsx`, `src/components/demo/DemoAppShell.tsx`,
     - **Authentic App Screen Carousel:** Auto-cycling showcase cycling through authentic WebP captures (Home Drop, Meme Loaded, Liked Reaction, Offline Vault, Mood Boards) with pause-on-hover, direct switcher chips (`01` through `05`), and play/pause controls.
     - **Zero-Lag RAF Parallax Tilt:** Compositor-driven `requestAnimationFrame` lerp loop manipulating `mockupRef.current.style.transform` directly, generating buttery smooth 60fps/120fps 3D mouse parallax with zero React re-renders on mousemove.
 - **Screenshot Carousel & Lightbox (`src/components/Screenshots.tsx`):**
-  - **13 Authentic v3.9 Android App Screenshots (`public/screenshots/`):** High-density `1080x2220` WebP + JPEG captures (`aspect-[1080/2220]`, EXIF/XMP/ICC metadata stripped via `cwebp -metadata none`) cropped from live ADB device captures of `com.meme.capsule` v3.9 (raw captures staged locally in gitignored `uploads/v3.9-captures/`), covering Home Drop, Meme Vault, Mood Boards, Reactions, Pin/Save to Vault, More Menu, Share Sheet, Vault Gallery & Fullscreen Preview, Settings, and Store.
+  - **7 Authentic v3.9 Android App Screenshots (`public/screenshots/`):** Curated `1080x2220` WebP + JPEG captures (`aspect-[1080/2220]`, EXIF/XMP/ICC metadata stripped via `cwebp -metadata none`) cropped from live ADB device captures of `com.meme.capsule` v3.9 (raw captures staged locally in gitignored `uploads/v3.9-captures/`), showcasing Home Screen, Meme Loaded, Share Meme, Pin to Mood Board, Meme Vault, Vault Gallery Viewer, and Mood Boards (Loading Screen, Meme Liked, Secured In Vault, More Options Menu, App Settings, and Capsule Store removed from the public site per user direction).
   - **Zero-Lag Direct DOM Tilt:** Optimized `PhoneMockup` to update transform via DOM ref directly rather than triggering component state updates on every mousemove, ensuring zero lag, zero frame drops, and rapid responsiveness across all devices.
   - **Fullscreen Lightbox Zoom:** Clicking any mockup opens a fullscreen lightbox zoom modal with keyboard arrow navigation, escape-key dismiss, and backdrop blur.
 
@@ -970,7 +970,7 @@ Located in `functions/api/contact.ts` and `src/components/ContactForm.tsx`:
    - `WebSite` (`@id: #website`): Canonical entity definition and site search actions.
    - `Organization` (`@id: #organization`): Canonical organization entity linking dynamically to approved founders (`founder`) when published.
    - `Person` (`/team#<member-id>`): Emitted dynamically on `/team` for approved members (`name`, `jobTitle`, `description`, `sameAs`, `worksFor -> #organization`; never includes emails).
-   - `MobileApplication` (`@id: #app`): Directly linked to Google Play package `com.meme.capsule`, `softwareVersion: "3.9"`, free price rating ($0), Android OS, and all 13 v3.9 `screenshot` URLs (`https://memecapsule.wtf/screenshots/page_*.jpg`).
+   - `MobileApplication` (`@id: #app`): Directly linked to Google Play package `com.meme.capsule`, `softwareVersion: "3.9"`, free price rating ($0), Android OS, and the 7 public v3.9 `screenshot` URLs (`https://memecapsule.wtf/screenshots/page_*.jpg`).
    - `FAQPage`: Formats all 15 FAQ questions into Google SERP rich snippet expandable accordions.
 2. **Generative Engine Optimization (GEO):**
    - `public/llms.txt`: Concise executive summary, manifest, and dynamically synced `## Team` section for AI engines.
