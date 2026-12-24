@@ -23,27 +23,34 @@ export async function onRequestGet(context: { env: Env; request: Request }): Pro
   try {
     const r = Math.random()
 
-    let row = await env.DB.prepare(
+    // Single round-trip indexed seek with wrap-around fallback (replaces 2 sequential D1 queries).
+    // Requires composite index in D1 schema (Meme-Capsule backend repo):
+    //   CREATE INDEX IF NOT EXISTS idx_memes_active_status_random_key
+    //   ON memes (is_active, status, random_key);
+    const row = await env.DB.prepare(
       `SELECT id, title, image_url, storage_path, category, rarity, share_text
-       FROM memes
-       WHERE is_active = 1 AND status = 'active' AND random_key >= ?
-       ORDER BY random_key ASC
+       FROM (
+         SELECT * FROM (
+           SELECT id, title, image_url, storage_path, category, rarity, share_text, 0 AS _branch
+           FROM memes
+           WHERE is_active = 1 AND status = 'active' AND random_key >= ?1
+           ORDER BY random_key ASC
+           LIMIT 1
+         )
+         UNION ALL
+         SELECT * FROM (
+           SELECT id, title, image_url, storage_path, category, rarity, share_text, 1 AS _branch
+           FROM memes
+           WHERE is_active = 1 AND status = 'active' AND random_key < ?1
+           ORDER BY random_key ASC
+           LIMIT 1
+         )
+       )
+       ORDER BY _branch ASC
        LIMIT 1`
     )
       .bind(r)
       .first()
-
-    if (!row) {
-      row = await env.DB.prepare(
-        `SELECT id, title, image_url, storage_path, category, rarity, share_text
-         FROM memes
-         WHERE is_active = 1 AND status = 'active' AND random_key < ?
-         ORDER BY random_key ASC
-         LIMIT 1`
-      )
-        .bind(r)
-        .first()
-    }
 
     if (!row) {
       return new Response(JSON.stringify({ error: 'No active memes found' }), {

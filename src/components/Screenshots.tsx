@@ -7,6 +7,9 @@ interface ScreenshotItem {
   subtitle: string
   url: string
   webpUrl: string
+  webpCardUrl: string
+  avifUrl: string
+  avifCardUrl: string
 }
 
 const SCREENSHOTS: ScreenshotItem[] = [
@@ -15,49 +18,70 @@ const SCREENSHOTS: ScreenshotItem[] = [
     title: 'Home Screen', 
     subtitle: 'Take The Risk • One Tap Drop', 
     url: '/screenshots/page_02_home.jpg', 
-    webpUrl: '/screenshots/page_02_home.webp' 
+    webpUrl: '/screenshots/page_02_home.webp',
+    webpCardUrl: '/screenshots/page_02_home-560.webp',
+    avifUrl: '/screenshots/page_02_home.avif',
+    avifCardUrl: '/screenshots/page_02_home-560.avif',
   },
   { 
     id: 2, 
     title: 'Meme Loaded', 
     subtitle: 'Default Drop View', 
     url: '/screenshots/page_04_default.jpg', 
-    webpUrl: '/screenshots/page_04_default.webp' 
+    webpUrl: '/screenshots/page_04_default.webp',
+    webpCardUrl: '/screenshots/page_04_default-560.webp',
+    avifUrl: '/screenshots/page_04_default.avif',
+    avifCardUrl: '/screenshots/page_04_default-560.avif',
   },
   { 
     id: 3, 
     title: 'Share Meme', 
     subtitle: 'Multi-App Quick Share Sheet', 
     url: '/screenshots/page_08_share.jpg', 
-    webpUrl: '/screenshots/page_08_share.webp' 
+    webpUrl: '/screenshots/page_08_share.webp',
+    webpCardUrl: '/screenshots/page_08_share-560.webp',
+    avifUrl: '/screenshots/page_08_share.avif',
+    avifCardUrl: '/screenshots/page_08_share-560.avif',
   },
   { 
     id: 4, 
     title: 'Pin to Mood Board', 
     subtitle: 'One-Tap Custom Board Pinning', 
     url: '/screenshots/page_11_pin_sheet.jpg', 
-    webpUrl: '/screenshots/page_11_pin_sheet.webp' 
+    webpUrl: '/screenshots/page_11_pin_sheet.webp',
+    webpCardUrl: '/screenshots/page_11_pin_sheet-560.webp',
+    avifUrl: '/screenshots/page_11_pin_sheet.avif',
+    avifCardUrl: '/screenshots/page_11_pin_sheet-560.avif',
   },
   { 
     id: 5, 
     title: 'Meme Vault', 
     subtitle: 'Phone Gallery Grid & Filters', 
     url: '/screenshots/page_09_vault_tab.jpg', 
-    webpUrl: '/screenshots/page_09_vault_tab.webp' 
+    webpUrl: '/screenshots/page_09_vault_tab.webp',
+    webpCardUrl: '/screenshots/page_09_vault_tab-560.webp',
+    avifUrl: '/screenshots/page_09_vault_tab.avif',
+    avifCardUrl: '/screenshots/page_09_vault_tab-560.avif',
   },
   { 
     id: 6, 
     title: 'Vault Gallery Viewer', 
     subtitle: 'Swipe Pager & Filmstrip', 
     url: '/screenshots/page_12_vault_preview.jpg', 
-    webpUrl: '/screenshots/page_12_vault_preview.webp' 
+    webpUrl: '/screenshots/page_12_vault_preview.webp',
+    webpCardUrl: '/screenshots/page_12_vault_preview-560.webp',
+    avifUrl: '/screenshots/page_12_vault_preview.avif',
+    avifCardUrl: '/screenshots/page_12_vault_preview-560.avif',
   },
   { 
     id: 7, 
     title: 'Mood Boards', 
     subtitle: 'Personal Archive & Pinboards', 
     url: '/screenshots/page_10_moodboards.jpg', 
-    webpUrl: '/screenshots/page_10_moodboards.webp' 
+    webpUrl: '/screenshots/page_10_moodboards.webp',
+    webpCardUrl: '/screenshots/page_10_moodboards-560.webp',
+    avifUrl: '/screenshots/page_10_moodboards.avif',
+    avifCardUrl: '/screenshots/page_10_moodboards-560.avif',
   },
 ]
 
@@ -126,14 +150,24 @@ function PhoneMockup({ item, onClick, delay }: { item: ScreenshotItem, onClick: 
 
             <div className="w-full aspect-[1080/2220] bg-[#1c1b1b] relative overflow-hidden">
               <picture>
-                <source srcSet={item.webpUrl} type="image/webp" />
+                <source
+                  srcSet={`${item.avifCardUrl} 560w, ${item.avifUrl} 1080w`}
+                  sizes="(min-width: 768px) 280px, 240px"
+                  type="image/avif"
+                />
+                <source
+                  srcSet={`${item.webpCardUrl} 560w, ${item.webpUrl} 1080w`}
+                  sizes="(min-width: 768px) 280px, 240px"
+                  type="image/webp"
+                />
                 <img 
-                  src={item.url} 
+                  src={item.webpCardUrl} 
                   alt={`${item.title} — Meme Capsule Android App Screenshot`} 
                   className="w-full h-full object-cover select-none pointer-events-none"
                   loading="lazy"
-                  width="1080"
-                  height="2220"
+                  decoding="async"
+                  width="560"
+                  height="1152"
                 />
               </picture>
               
@@ -340,12 +374,14 @@ export function Screenshots() {
             onClick={(e) => e.stopPropagation()} // Prevent close when clicking image
           >
             <picture>
+              <source srcSet={selectedItem.avifUrl} type="image/avif" />
               <source srcSet={selectedItem.webpUrl} type="image/webp" />
               <img 
                 src={selectedItem.url} 
                 alt={`${selectedItem.title} — Meme Capsule Android App Screenshot`} 
                 className="w-full h-full object-cover"
                 loading="lazy"
+                decoding="async"
                 width="1080"
                 height="2220"
               />

@@ -281,6 +281,13 @@ class ReactSSRRenderer {
           .replace(/<meta name="twitter:description" content=".*?" \/>/, `<meta name="twitter:description" content="${seo.description}" />`)
       }
 
+      if (route !== '/') {
+        html = html.replace(
+          /<link rel="preload" as="image" type="image\/avif" href="\/logo-288\.avif"[^>]*>/,
+          '<link rel="preload" as="image" type="image/avif" href="/logo-128.avif">'
+        )
+      }
+
       if (route === '/team' && teamJsonLd && teamJsonLd.length > 0) {
         const jsonLdTag = `  <script id="team-jsonld" type="application/ld+json">${JSON.stringify(teamJsonLd)}</script>\n</head>`
         html = html.replace('</head>', jsonLdTag)
@@ -304,6 +311,23 @@ class ReactSSRRenderer {
 export default defineConfig({
   build: {
     target: 'es2019',
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (!id.includes('node_modules')) return undefined
+          if (id.includes('react-router-dom') || id.includes('react-dom') || id.includes('/react/')) {
+            return 'vendor-react'
+          }
+          if (id.includes('@react-spring') || id.includes('@use-gesture') || id.includes('motion')) {
+            return 'vendor-motion'
+          }
+          if (id.includes('lucide-react')) {
+            return 'vendor-icons'
+          }
+          return undefined
+        },
+      },
+    },
   },
   plugins: [
     teamApprovalGatePlugin(),

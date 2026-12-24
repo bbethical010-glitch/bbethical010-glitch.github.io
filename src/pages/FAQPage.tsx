@@ -69,8 +69,10 @@ export default function FAQPage() {
                 src="/google-play-badge.svg"
                 alt="Get it on Google Play"
                 className="h-[64px] md:h-[72px] w-auto mx-auto"
-                width="200"
-                height="60"
+                width="180"
+                height="53"
+                loading="lazy"
+                decoding="async"
               />
             </a>
           </div>

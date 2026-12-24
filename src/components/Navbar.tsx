@@ -256,8 +256,9 @@ export function Navbar({ isHidden = false, isStuck = false }: NavbarProps) {
             >
               <div className="w-8 h-8 sm:w-10 sm:h-10 bg-surface border-2 border-purple p-1 flex items-center justify-center group-hover:rotate-6 transition-transform shadow-[2px_2px_0px_#f4c300]">
                 <picture>
-                  <source srcSet="/logo.webp" type="image/webp" />
-                  <img src="/logo.webp" alt="Meme Capsule Icon" className="w-full h-full object-contain" width="128" height="128" />
+                  <source srcSet="/logo-128.avif" type="image/avif" />
+                  <source srcSet="/logo-128.webp" type="image/webp" />
+                  <img src="/logo-128.webp" alt="Meme Capsule Icon" className="w-full h-full object-contain" width="128" height="128" decoding="async" />
                 </picture>
               </div>
               <span className="font-anton text-xl sm:text-2xl lg:text-3xl text-purple uppercase tracking-wider">

@@ -892,7 +892,7 @@ export function DemoAppShell({ onStatsChange }: DemoAppShellProps) {
                       onClick={() => setLightboxMeme(m)}
                       className="aspect-square bg-black overflow-hidden block w-full"
                     >
-                      <img src={m.url} alt={m.title || 'Saved meme'} className="w-full h-full object-cover" />
+                      <img src={m.url} alt={m.title || 'Saved meme'} loading="lazy" decoding="async" className="w-full h-full object-cover" />
                     </button>
                     <div className="flex items-center justify-between p-1.5 border-t border-purple/30">
                       <button
@@ -1070,7 +1070,7 @@ export function DemoAppShell({ onStatsChange }: DemoAppShellProps) {
                       onClick={() => setLightboxMeme(meme)}
                       className="aspect-square bg-black overflow-hidden block w-full"
                     >
-                      <img src={meme.url} alt={meme.title || 'Pinned meme'} className="w-full h-full object-cover" />
+                      <img src={meme.url} alt={meme.title || 'Pinned meme'} loading="lazy" decoding="async" className="w-full h-full object-cover" />
                     </button>
                     <div className="p-2 flex items-center justify-between border-t border-gold/25">
                       <span className="font-oswald text-[10px] text-gold uppercase truncate">
@@ -1354,6 +1354,8 @@ export function DemoAppShell({ onStatsChange }: DemoAppShellProps) {
             <img
               src={lightboxMeme.url}
               alt={lightboxMeme.title || 'Saved meme preview'}
+              loading="lazy"
+              decoding="async"
               className="w-full max-h-[65vh] object-contain bg-black"
             />
           </div>

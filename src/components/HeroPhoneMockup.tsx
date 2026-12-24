@@ -252,14 +252,23 @@ export function HeroPhoneMockup() {
                     }`}
                   >
                     <picture>
-                      <source srcSet={screen.webp} type="image/webp" />
+                      <source
+                        srcSet={`${screen.webp.replace('.webp', '-560.avif')} 560w, ${screen.webp.replace('.webp', '.avif')} 1080w`}
+                        sizes="(min-width: 768px) 340px, (min-width: 640px) 320px, 280px"
+                        type="image/avif"
+                      />
+                      <source
+                        srcSet={`${screen.webp.replace('.webp', '-560.webp')} 560w, ${screen.webp} 1080w`}
+                        sizes="(min-width: 768px) 340px, (min-width: 640px) 320px, 280px"
+                        type="image/webp"
+                      />
                       <img
-                        src={screen.jpg}
+                        src={screen.webp.replace('.webp', '-560.webp')}
                         alt={screen.alt}
                         className="w-full h-full object-cover select-none pointer-events-none"
                         loading={idx === 0 ? 'eager' : 'lazy'}
-                        width="1080"
-                        height="2220"
+                        width="560"
+                        height="1152"
                         decoding="async"
                       />
                     </picture>

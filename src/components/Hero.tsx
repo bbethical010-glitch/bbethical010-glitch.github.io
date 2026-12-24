@@ -28,17 +28,16 @@ export function Hero() {
       <div className="flex flex-col items-center z-10 px-4 text-center max-w-4xl mx-auto w-full">
         {/* Play Store Tag */}
         <div 
-          className="border border-gold text-gold text-xs uppercase tracking-widest py-1.5 px-4 rounded-full mb-6 font-oswald font-bold flex items-center gap-2 bg-surface/90 shadow-sm" 
-          data-rv="fade"
+          className="border border-gold text-gold text-xs uppercase tracking-widest py-1.5 px-4 rounded-full mb-6 font-oswald font-bold flex items-center gap-2 bg-surface/90 shadow-sm"
         >
           <Sparkles size={14} className="text-gold animate-pulse" />
           Now on Google Play
         </div>
         
-        {/* App Logo */}
-        <div className="mb-6 flex items-center justify-center" data-rv="up">
+        {/* App Logo (Critical LCP element: rendered immediately with explicit box & priority) */}
+        <div className="mb-6 flex items-center justify-center">
           <div 
-            className="relative w-28 h-28 md:w-36 md:h-36 bg-surface border-4 border-purple p-2 flex items-center justify-center transform hover:rotate-3 hover:scale-105 transition-all duration-300 group cursor-pointer" 
+            className="relative w-28 h-28 md:w-36 md:h-36 aspect-square bg-surface border-4 border-purple p-2 flex items-center justify-center transform hover:rotate-3 hover:scale-105 transition-all duration-300 group cursor-pointer" 
             style={{ boxShadow: '8px 8px 0px #f4c300' }}
             data-cursor
             onClick={() => {
@@ -46,14 +45,26 @@ export function Hero() {
               window.open(CONFIG.getPlayStoreUrl('hero_logo'), '_blank')
             }}
           >
-            <picture>
-              <source srcSet="/logo.webp" type="image/webp" />
+            <picture className="w-full h-full block">
+              <source
+                srcSet="/logo-288.avif 288w, /logo.avif 512w"
+                sizes="(min-width: 768px) 144px, 112px"
+                type="image/avif"
+              />
+              <source
+                srcSet="/logo-288.webp 288w, /logo.webp 512w"
+                sizes="(min-width: 768px) 144px, 112px"
+                type="image/webp"
+              />
               <img 
-                src="/logo.webp" 
+                src="/logo-288.webp" 
                 alt="Meme Capsule Official Logo" 
                 className="w-full h-full object-contain filter drop-shadow-md select-none pointer-events-none" 
-                width="512"
-                height="512"
+                width="288"
+                height="288"
+                loading="eager"
+                decoding="sync"
+                fetchPriority="high"
               />
             </picture>
             <div className="absolute -bottom-3 -right-3 bg-gold text-bg font-anton text-xs px-2.5 py-0.5 border-2 border-purple shadow-sm">
@@ -62,33 +73,32 @@ export function Hero() {
           </div>
         </div>
         
-        {/* Main Logo / Title Headline */}
+        {/* Main Logo / Title Headline (visible immediately on first paint) */}
         <h1 
-          className="word-reveal font-anton text-6xl sm:text-7xl md:text-8xl lg:text-9xl uppercase flex flex-col items-center leading-none tracking-tight select-none my-2"
-          data-rv="fade"
+          className="font-anton text-6xl sm:text-7xl md:text-8xl lg:text-9xl uppercase flex flex-col items-center leading-none tracking-tight select-none my-2"
         >
-          <span className="text-text word-mask">
-            <span className="word" style={{ '--word-delay': '0ms' } as any}>MEME</span>
+          <span className="text-text">
+            MEME
           </span>
           <span 
-            className="text-purple word-mask" 
+            className="text-purple" 
             style={{ 
               textShadow: '4px 4px 0px #f4c300, -1px -1px 0px #f4c300, 1px -1px 0px #f4c300, -1px 1px 0px #f4c300, 1px 1px 0px #f4c300' 
             }}
           >
-            <span className="word" style={{ '--word-delay': '120ms' } as any}>CAPSULE</span>
+            CAPSULE
           </span>
         </h1>
         
-        <h2 className="font-oswald text-gold text-xl md:text-2xl tracking-wide mt-6 font-semibold uppercase" data-rv="up" style={{ transitionDelay: '200ms' }}>
+        <h2 className="font-oswald text-gold text-xl md:text-2xl tracking-wide mt-6 font-semibold uppercase">
           One Tap. One Meme. Pure Chaos.
         </h2>
         
-        <p className="font-oswald text-muted text-base md:text-lg max-w-[600px] mt-4" data-rv="up" style={{ transitionDelay: '300ms' }}>
+        <p className="font-oswald text-muted text-base md:text-lg max-w-[600px] mt-4">
           {CONFIG.description}
         </p>
         
-        <div className="flex flex-col sm:flex-row gap-6 mt-10 items-center justify-center" data-rv="up" style={{ transitionDelay: '400ms' }}>
+        <div className="flex flex-col sm:flex-row gap-6 mt-10 items-center justify-center">
           <a
             href={CONFIG.getPlayStoreUrl('hero_badge')}
             target="_blank"
@@ -97,7 +107,7 @@ export function Hero() {
             className="google-play-badge-btn inline-block"
             data-cursor
           >
-            <img src="/google-play-badge.svg" alt="Get it on Google Play" className="h-[64px] md:h-[72px] w-auto" width="200" height="60" />
+            <img src="/google-play-badge.svg" alt="Get it on Google Play" className="h-[64px] md:h-[72px] w-auto" width="180" height="53" />
           </a>
           <Link to="/live-drop" className="neo-button-secondary px-8 py-4 text-lg inline-block" data-cursor>
             See it in Action

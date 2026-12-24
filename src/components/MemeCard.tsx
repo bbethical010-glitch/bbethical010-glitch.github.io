@@ -70,6 +70,7 @@ export function MemeCard({ meme, isFront = false, onDimensionsLoaded }: MemeCard
         alt={meme.title || 'Meme Capsule Drop'}
         loading={isFront ? 'eager' : 'lazy'}
         decoding="async"
+        fetchPriority={isFront ? 'high' : 'low'}
         draggable={false}
         className={`w-full h-full object-contain transition-opacity duration-200 select-none pointer-events-none ${
           loaded ? 'opacity-100' : 'opacity-0'
