@@ -5,17 +5,68 @@
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
 
+# HTML documents: always revalidate on client, cache at edge for 1h with SWR
+/
+  Cache-Control: public, max-age=0, s-maxage=3600, stale-while-revalidate=86400
+  Link: <https://fonts.gstatic.com/s/anton/v27/1Ptgg87LROyAm3Kz-C8CSKlv.woff2>; rel=preload; as=font; type=font/woff2; crossorigin
+  Link: </logo-288.avif>; rel=preload; as=image; type=image/avif
+  Link: <https://media.memecapsule.wtf>; rel=preconnect; crossorigin
+
+/*.html
+  Cache-Control: public, max-age=0, s-maxage=3600, stale-while-revalidate=86400
+
+/*/index.html
+  Cache-Control: public, max-age=0, s-maxage=3600, stale-while-revalidate=86400
+
+/live-drop
+  Cache-Control: public, max-age=0, s-maxage=3600, stale-while-revalidate=86400
+  Link: <https://media.memecapsule.wtf>; rel=preconnect; crossorigin
+  Link: <https://meme-capsule-eww.pages.dev>; rel=preconnect; crossorigin
+
+# Hashed Vite build assets: 1 year immutable cache
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
 
+# Static raster & vector media: 30 days + 1 day SWR
 /*.png
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+
+/*.jpg
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+
+/*.jpeg
   Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
 
 /*.webp
   Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
 
+/*.avif
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+
 /*.svg
   Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
 
+/*.ico
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+
+/*.woff2
+  Cache-Control: public, max-age=31536000, immutable
+
 /screenshots/*
   Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+
+# Crawler & PWA metadata: 1 hour + 1 day SWR
+/manifest.json
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/robots.txt
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/sitemap.xml
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/llms.txt
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/llms-full.txt
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
