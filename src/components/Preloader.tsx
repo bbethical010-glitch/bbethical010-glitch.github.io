@@ -74,7 +74,7 @@ export function Preloader() {
             <img src="/logo-128.webp" alt="Meme Capsule Logo" className="w-full h-full object-contain" width="128" height="128" decoding="async" />
           </picture>
         </div>
-        <h1 className="font-anton text-4xl text-[#e5e2e1] mb-8 tracking-wider">MEME CAPSULE</h1>
+        <p className="font-anton text-4xl text-[#e5e2e1] mb-8 tracking-wider">MEME CAPSULE</p>
         
         <div className="w-full flex justify-between text-[#988ca1] text-xs font-oswald uppercase tracking-widest mb-3">
           <span>Loading capsules...</span>

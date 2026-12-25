@@ -248,10 +248,36 @@ class ReactSSRRenderer {
     const { StaticRouter } = await import('react-router-dom')
     const { default: App } = await this.vite.ssrLoadModule('/src/App.tsx')
     const teamMod = await this.vite.ssrLoadModule('/src/constants/team.ts')
+    const faqMod = await this.vite.ssrLoadModule('/src/constants/faq.ts')
 
     const approvedMembers = (teamMod.getVisibleTeamMembers() as TeamMemberData[]) || []
     const orgFounders = teamMod.buildOrganizationFoundersJsonLd(approvedMembers)
     const teamJsonLd = teamMod.buildTeamJsonLd(approvedMembers)
+    const faqItems = (faqMod.FAQ as Array<{ q: string; a: string }>) || []
+    const faqJsonLd = {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: faqItems.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: item.a,
+        },
+      })),
+    }
+
+    const BREADCRUMB_LABELS: Record<string, string> = {
+      '/live-drop': 'Live Meme Drop',
+      '/how-it-works': 'How It Works',
+      '/faq': 'FAQ',
+      '/about': 'About',
+      '/team': 'Team',
+      '/guidelines': 'Content Guidelines',
+      '/terms': 'Terms of Service',
+      '/privacy': 'Privacy Policy',
+      '/editorial': 'Editorial',
+    }
 
     syncDistLlmsTeamSection(distDir, approvedMembers)
 
@@ -267,9 +293,11 @@ class ReactSSRRenderer {
       let html = template.replace('<div id="root"></div>', `<div id="root">${appHtml}</div>`)
       html = injectOrganizationFounders(html, orgFounders)
 
+      // Trailing slashes match GitHub Pages' HTTP 200 directory serving (avoids 301 canonical mismatch)
+      const canonicalUrl = `https://memecapsule.wtf${route === '/' ? '/' : `${route}/`}`
+
       const seo = ROUTE_SEO[route]
       if (seo) {
-        const canonicalUrl = `https://memecapsule.wtf${route === '/' ? '/' : route}`
         html = html
           .replace(/<title>.*?<\/title>/, `<title>${seo.title}</title>`)
           .replace(/<meta name="description" content=".*?" \/>/, `<meta name="description" content="${seo.description}" />`)
@@ -285,6 +313,39 @@ class ReactSSRRenderer {
         html = html.replace(
           /<link rel="preload" as="image" type="image\/avif" href="\/logo-288\.avif"[^>]*>/,
           '<link rel="preload" as="image" type="image/avif" href="/logo-128.avif">'
+        )
+
+        const label = BREADCRUMB_LABELS[route]
+        if (label) {
+          const breadcrumbJsonLd = {
+            '@context': 'https://schema.org',
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              {
+                '@type': 'ListItem',
+                position: 1,
+                name: 'Home',
+                item: 'https://memecapsule.wtf/',
+              },
+              {
+                '@type': 'ListItem',
+                position: 2,
+                name: label,
+                item: canonicalUrl,
+              },
+            ],
+          }
+          html = html.replace(
+            '</head>',
+            `  <script id="breadcrumb-jsonld" type="application/ld+json">${JSON.stringify(breadcrumbJsonLd)}</script>\n</head>`
+          )
+        }
+      }
+
+      if (route === '/faq' && faqItems.length > 0) {
+        html = html.replace(
+          '</head>',
+          `  <script id="faq-jsonld" type="application/ld+json">${JSON.stringify(faqJsonLd)}</script>\n</head>`
         )
       }
 
