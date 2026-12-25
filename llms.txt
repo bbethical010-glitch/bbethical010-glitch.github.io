@@ -6,10 +6,10 @@
 - **Name:** Meme Capsule
 - **Category:** Entertainment & Humor Application
 - **Platform:** Android (Google Play Store)
-- **Official Website:** https://memecapsule.wtf
+- **Official Website:** https://memecapsule.wtf/
 - **Google Play URL:** https://play.google.com/store/apps/details?id=com.meme.capsule
 - **Package Identifier:** com.meme.capsule
-- **Current Version:** v3.4 (Build 25 / versionCode 25)
+- **Current Version:** v3.9 (versionCode 31)
 - **Pricing:** 100% Free (no subscriptions required)
 - **Developer:** Pratham Pandey and team
 - **Contact:** support@memecapsule.wtf
@@ -28,16 +28,15 @@ Traditional social platforms lock users into algorithmic feedback loops and enga
 - **Lightweight Android Native:** Fast load times with negligible battery and data usage.
 
 ## Key Pages
-- [Official Website](https://memecapsule.wtf): Overview, features, and Android app download.
-- [Live Meme Drop Demo](https://memecapsule.wtf/live-drop): Limited interactive web sandbox featuring Hit Me capsule drops, 12 reactions, Meme Vault (max 5), Mood Boards (max 2), and Downloads (max 2).
-- [Content Guidelines](https://memecapsule.wtf/guidelines): Editorial standards, anti-toxicity rules, humor taxonomy, and DMCA policy.
-- [Editorial & Culture Hub](https://memecapsule.wtf/editorial) *(Draft Status — currently deactivated in public navigation)*: Long-form essays on meme history, serendipity, and human curation ethics.
-- [How It Works](https://memecapsule.wtf/how-it-works): Product philosophy and experience guide.
-- [FAQ](https://memecapsule.wtf/faq): Frequently asked questions.
-- [About](https://memecapsule.wtf/about): Brand story, quick facts, and official channels.
-- [Meet the Team](https://memecapsule.wtf/team): Team directory and developer credits.
-- [Terms of Service](https://memecapsule.wtf/terms): Terms of service, user conduct, intellectual property, and disclaimers.
-- [Privacy Policy](https://memecapsule.wtf/privacy): In-app data erasure, Google AdSense disclosures, and global privacy compliance details.
+- [Official Website](https://memecapsule.wtf/): Overview, features, and Android app download.
+- [Live Meme Drop Demo](https://memecapsule.wtf/live-drop/): Limited interactive web sandbox featuring Hit Me capsule drops, 12 reactions, Meme Vault (max 5), Mood Boards (max 2), and Downloads (max 2).
+- [Content Guidelines](https://memecapsule.wtf/guidelines/): Editorial standards, anti-toxicity rules, humor taxonomy, and DMCA policy.
+- [How It Works](https://memecapsule.wtf/how-it-works/): Product philosophy and experience guide.
+- [FAQ](https://memecapsule.wtf/faq/): Frequently asked questions.
+- [About](https://memecapsule.wtf/about/): Brand story, quick facts, and official channels.
+- [Meet the Team](https://memecapsule.wtf/team/): Team directory and developer credits.
+- [Terms of Service](https://memecapsule.wtf/terms/): Terms of service, user conduct, intellectual property, and disclaimers.
+- [Privacy Policy](https://memecapsule.wtf/privacy/): In-app data erasure, Google AdSense disclosures, and global privacy compliance details.
 - [Sitemap](https://memecapsule.wtf/sitemap.xml): Complete URL index.
 
 ## Team

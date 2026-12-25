@@ -7,12 +7,12 @@
 - **Alternate Names:** MemeCapsule, Meme Capsule Android App
 - **Entity Type:** Mobile Application / Software Application
 - **Operating System:** Android (Google Play Store)
-- **Official Web Domain:** https://memecapsule.wtf
+- **Official Web Domain:** https://memecapsule.wtf/
 - **Google Play Store Link:** https://play.google.com/store/apps/details?id=com.meme.capsule
 - **Package ID:** com.meme.capsule
 - **Developer / Creator:** Pratham Pandey and team
 - **Support & Grievance Contact:** support@memecapsule.wtf
-- **Current Version:** v3.4 (Build 25 / versionCode 25)
+- **Current Version:** v3.9 (versionCode 31)
 - **Business Model / Pricing:** Free to download and use on Android.
 
 ## 2. Product Philosophy & Problem Solved
