@@ -179,7 +179,7 @@ export function ContactForm() {
                 data-cursor
               />
               <label htmlFor="privacy-consent" className="font-oswald text-xs sm:text-sm text-muted leading-relaxed cursor-pointer select-none">
-                I have read the <a href="/privacy" target="_blank" rel="noopener noreferrer" className="text-gold underline hover:text-purple transition-colors">Privacy Policy</a> and consent to the processing of my personal data for the purpose of responding to my enquiry.
+                I have read the <a href="/privacy/" target="_blank" rel="noopener noreferrer" className="text-gold underline hover:text-purple transition-colors">Privacy Policy</a> and consent to the processing of my personal data for the purpose of responding to my enquiry.
               </label>
             </div>
 

@@ -43,7 +43,7 @@ export default function Terms() {
               Welcome to Meme Capsule (&quot;Meme Capsule&quot;, &quot;we&quot;, &quot;us&quot;, or &quot;our&quot;). These Terms of Service (&quot;Terms&quot;) govern your access to and use of the website located at <a href="https://memecapsule.wtf" className="text-gold underline">https://memecapsule.wtf</a> (the &quot;Website&quot;), including any text, media, features, tools, or content made available on or through the Website.
             </p>
             <p>
-              By accessing or using the Website, you agree to be bound by these Terms and our <a href="/privacy" className="text-purple underline">Privacy Policy</a>. If you do not agree to these Terms, you must not access or use the Website.
+              By accessing or using the Website, you agree to be bound by these Terms and our <a href="/privacy/" className="text-purple underline">Privacy Policy</a>. If you do not agree to these Terms, you must not access or use the Website.
             </p>
             <p>
               The Meme Capsule mobile application available on Google Play is subject to its own end-user licensing and terms. These Website Terms apply specifically to your access to and interaction with the web domain and services at memecapsule.wtf.

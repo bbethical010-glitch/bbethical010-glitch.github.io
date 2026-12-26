@@ -141,7 +141,7 @@ const ROUTE_SEO: Record<string, { title: string; description: string }> = {
   },
   '/privacy': {
     title: 'Privacy Policy — Meme Capsule',
-    description: 'Privacy Policy for Meme Capsule. Transparent details on data handling, in-app data erasure, and zero cloud tracking.',
+    description: 'Privacy Policy for Meme Capsule (memecapsule.wtf): GA4 analytics, Google AdSense disclosures, DPDP Act compliance, and in-app local data erasure.',
   },
   '/terms': {
     title: 'Terms of Service — Meme Capsule',

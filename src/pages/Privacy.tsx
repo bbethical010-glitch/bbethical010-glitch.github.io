@@ -1,4 +1,6 @@
 import { useEffect } from 'react'
+import { Link } from 'react-router-dom'
+import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { Navbar } from '../components/Navbar'
 import { Footer } from '../components/Footer'
 import { CustomCursor } from '../components/CustomCursor'
@@ -8,6 +10,25 @@ import { useScrollReveal } from '../hooks/useScrollReveal'
 import { useNavbarScroll } from '../hooks/useNavbarScroll'
 
 const listClassName = 'list-disc pl-6 space-y-1'
+const linkClassName = 'text-gold underline hover:text-purpleLight transition-colors'
+
+const TOC_ITEMS = [
+  { id: 'introduction', label: '1. Introduction' },
+  { id: 'information-we-collect', label: '2. Information We Collect' },
+  { id: 'cookies', label: '5. Cookies' },
+  { id: 'third-party-services', label: '6. GA4 & AdSense' },
+  { id: 'children', label: "7. Children's Privacy" },
+  { id: 'rights', label: '9. Privacy Rights' },
+  { id: 'data-erasure', label: '10. Data Erasure' },
+  { id: 'contact-info', label: '14. Contact' },
+]
+
+const RELATED_LINKS = [
+  { label: 'Terms of Service', to: '/terms/' },
+  { label: 'Content Guidelines', to: '/guidelines/' },
+  { label: 'FAQ', to: '/faq/' },
+  { label: 'About Meme Capsule', to: '/about/' },
+]
 
 export default function Privacy() {
   useScrollReveal()
@@ -28,15 +49,28 @@ export default function Privacy() {
         <div className="font-oswald text-text text-base leading-relaxed space-y-8">
           <div className="space-y-2 text-muted text-sm uppercase tracking-widest">
             <p>Version: 3.5</p>
-            <p>Effective Date: 25 September 2026</p>
-            <p>Last Updated: 13 October 2026</p>
+            <p>Effective Date: <time dateTime="2026-09-25">25 September 2026</time></p>
+            <p>Last Updated: <time dateTime="2026-10-13">13 October 2026</time></p>
             <p>Website: https://memecapsule.wtf</p>
             <p>Website Operator: Meme Capsule</p>
-            <p>Privacy / Grievance Email: support@memecapsule.wtf</p>
+            <p>Privacy / Grievance Email: <a href="mailto:support@memecapsule.wtf" className={linkClassName}>support@memecapsule.wtf</a></p>
             <p>Designation: Grievance Officer</p>
           </div>
 
-          <section className="space-y-4">
+          <nav aria-label="Privacy policy sections" className="border-2 border-purple/60 bg-surface p-4">
+            <p className="font-anton text-sm uppercase tracking-wider text-gold mb-3">Quick Jump</p>
+            <ul className="flex flex-wrap gap-x-4 gap-y-2 text-sm">
+              {TOC_ITEMS.map((item) => (
+                <li key={item.id}>
+                  <a href={`#${item.id}`} className="text-purpleLight hover:text-gold transition-colors">
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <section id="introduction" className="space-y-4 scroll-mt-24">
             <h2 className="font-anton text-2xl text-gold uppercase mb-4">1. Introduction</h2>
             <p>Welcome to Meme Capsule.</p>
             <p>This Privacy Policy explains how Meme Capsule (&quot;Meme Capsule&quot;, &quot;we&quot;, &quot;us&quot;, or &quot;our&quot;), as the operator of memecapsule.wtf (the &quot;Website&quot;), collects, uses, and processes personal data when you visit or interact with the Website.</p>
@@ -45,7 +79,7 @@ export default function Privacy() {
             <p>This Privacy Policy is focused on the Website&apos;s operations in India and is intended to operate consistently with applicable Indian privacy and data-protection law, including the Digital Personal Data Protection Act, 2023 (&quot;DPDP Act&quot;), the Digital Personal Data Protection Rules, 2025 (&quot;DPDP Rules&quot;), and other applicable Indian law, to the extent applicable and in force from time to time.</p>
           </section>
 
-          <section className="space-y-4">
+          <section id="information-we-collect" className="space-y-4 scroll-mt-24">
             <h2 className="font-anton text-2xl text-gold uppercase mb-4">2. Information We Collect</h2>
             <p>We seek to collect only information reasonably necessary for operating the Website, responding to enquiries, and understanding Website usage.</p>
             <h3 className="font-anton text-xl text-gold uppercase">2.1 Contact Form</h3>
@@ -97,13 +131,13 @@ export default function Privacy() {
             <p>&quot;I have read the Privacy Policy and consent to the processing of my personal data for the purpose of responding to my enquiry.&quot;</p>
             <p>The checkbox will be unchecked by default and will require an affirmative action before the form can be submitted.</p>
             <p>The consent is limited to receiving, reviewing, understanding, and responding to your enquiry. It does not constitute consent to unrelated processing, advertising, behavioural profiling, marketing communications, or future uses unrelated to your enquiry.</p>
-            <p>Where applicable law provides a right to withdraw consent, you may contact Meme Capsule at <a href="mailto:support@memecapsule.wtf">support@memecapsule.wtf</a>.</p>
+            <p>Where applicable law provides a right to withdraw consent, you may contact Meme Capsule at <a href="mailto:support@memecapsule.wtf" className={linkClassName}>support@memecapsule.wtf</a>.</p>
             <p>Withdrawal of consent does not affect the lawfulness of processing carried out before withdrawal.</p>
             <p>Meme Capsule will maintain an appropriate record of consent where required or reasonably necessary to demonstrate that consent was obtained.</p>
             <p>The contact-form consent mechanism does not replace any separate consent or verification requirement that may apply to children&apos;s personal data.</p>
           </section>
 
-          <section className="space-y-4">
+          <section id="cookies" className="space-y-4 scroll-mt-24">
             <h2 className="font-anton text-2xl text-gold uppercase mb-4">5. Cookies and Similar Technologies</h2>
             <p>The Website uses cookies and similar technologies, including cookies associated with Google Analytics and third-party advertising networks such as Google AdSense.</p>
             <p>Cookies may be used for:</p>
@@ -118,7 +152,7 @@ export default function Privacy() {
             <p>The Website&apos;s actual cookie configuration may change as its technical implementation changes. This Privacy Policy will be updated where a material change affects the purposes or manner of cookie-based processing.</p>
           </section>
 
-          <section className="space-y-4">
+          <section id="third-party-services" className="space-y-4 scroll-mt-24">
             <h2 className="font-anton text-2xl text-gold uppercase mb-4">6. Third-Party Services, Analytics &amp; Advertising</h2>
             <h3 className="font-anton text-xl text-gold uppercase">6.1 Google Analytics (GA4)</h3>
             <p>Meme Capsule uses Google Analytics 4 (GA4) provided by Google to understand how visitors use the Website.</p>
@@ -141,7 +175,7 @@ export default function Privacy() {
             <p>Meme Capsule does not independently determine the geographic location of Google&apos;s infrastructure used to process the analytics or advertising information.</p>
           </section>
 
-          <section className="space-y-4">
+          <section id="children" className="space-y-4 scroll-mt-24">
             <h2 className="font-anton text-2xl text-gold uppercase mb-4">7. Children&apos;s Privacy</h2>
             <p>The Website is accessible to users of all ages. Meme Capsule does not impose an 18+ restriction on access to the Website.</p>
             <p>We recognise that children may access the Website and may potentially use the contact form or be exposed to Website analytics.</p>
@@ -174,7 +208,7 @@ export default function Privacy() {
             <p>Meme Capsule does not intentionally use contact-form information for unrelated purposes or add individuals to promotional mailing lists solely because they submitted an enquiry.</p>
           </section>
 
-          <section className="space-y-4">
+          <section id="rights" className="space-y-4 scroll-mt-24">
             <h2 className="font-anton text-2xl text-gold uppercase mb-4">9. Privacy Rights and Grievances</h2>
             <p>Subject to applicable Indian law and the provisions in force at the relevant time, individuals may have rights concerning their personal data.</p>
             <p>These may include:</p>
@@ -192,10 +226,10 @@ export default function Privacy() {
             <p>We may request reasonable information necessary to understand and, where appropriate, verify a request before taking action.</p>
             <h3 className="font-anton text-xl text-gold uppercase">Grievance Officer</h3>
             <p>Designation: Grievance Officer</p>
-            <p>Email: <a href="mailto:support@memecapsule.wtf">support@memecapsule.wtf</a></p>
+            <p>Email: <a href="mailto:support@memecapsule.wtf" className={linkClassName}>support@memecapsule.wtf</a></p>
           </section>
 
-          <section className="space-y-4">
+          <section id="data-erasure" className="space-y-4 scroll-mt-24">
             <h2 className="font-anton text-2xl text-gold uppercase mb-4">10. Deletion and Privacy Requests (In-App Self-Serve Erasure)</h2>
             <p>Meme Capsule respects user privacy and self-determination over data. The Meme Capsule Android application (<span className="text-gold font-mono">com.meme.capsule</span>) includes built-in, granular self-serve data erasure controls directly within the app under <strong>Settings → Data &amp; History Erasure</strong>.</p>
             <p>Users can execute self-serve data deletion at any time without submitting an external request:</p>
@@ -206,7 +240,7 @@ export default function Privacy() {
               <li><strong>Unblock Reported Memes:</strong> Restores locally hidden or reported meme IDs to the drop pool.</li>
             </ul>
             <p>Because Meme Capsule does not require user accounts, logins, passwords, phone numbers, or cloud user profiles, executing these controls permanently expunges data directly on your device with zero residual cloud trace.</p>
-            <p>For any privacy-related enquiries, manual assistance, or data deletion verification, users may contact us at <a href="mailto:support@memecapsule.wtf">support@memecapsule.wtf</a>.</p>
+            <p>For any privacy-related enquiries, manual assistance, or data deletion verification, users may contact us at <a href="mailto:support@memecapsule.wtf" className={linkClassName}>support@memecapsule.wtf</a>.</p>
           </section>
 
           <section className="space-y-4">
@@ -235,12 +269,12 @@ export default function Privacy() {
             <p>The latest version will be published on the Website with the revised &quot;Last Updated&quot; date.</p>
           </section>
 
-          <section className="space-y-4">
+          <section id="contact-info" className="space-y-4 scroll-mt-24">
             <h2 className="font-anton text-2xl text-gold uppercase mb-4">14. Contact Information</h2>
             <p>For questions concerning this Privacy Policy, personal-data processing, consent, privacy rights, or privacy grievances:</p>
             <p>Meme Capsule</p>
             <p>Website: https://memecapsule.wtf</p>
-            <p>Privacy / Grievance Email: <a href="mailto:support@memecapsule.wtf">support@memecapsule.wtf</a></p>
+            <p>Privacy / Grievance Email: <a href="mailto:support@memecapsule.wtf" className={linkClassName}>support@memecapsule.wtf</a></p>
             <p>Designation: Grievance Officer</p>
             <p>This email may be used for:</p>
             <ul className={listClassName}>
@@ -250,6 +284,33 @@ export default function Privacy() {
               <li>children&apos;s privacy concerns; and</li>
               <li>privacy grievances.</li>
             </ul>
+          </section>
+
+          <section className="border-t-2 border-purple/40 pt-8 space-y-4">
+            <h2 className="font-anton text-xl text-gold uppercase">Related Policies &amp; Pages</h2>
+            <div className="flex flex-wrap gap-3">
+              {RELATED_LINKS.map((item) => (
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  className="inline-flex items-center gap-1.5 border border-purple/60 bg-surface px-3 py-1.5 text-sm uppercase tracking-wider text-purpleLight hover:border-gold hover:text-gold transition-colors"
+                  data-cursor
+                >
+                  {item.label}
+                  <ArrowRight size={14} aria-hidden="true" />
+                </Link>
+              ))}
+            </div>
+            <div className="pt-4">
+              <Link
+                to="/"
+                className="font-oswald font-semibold uppercase text-purple hover:text-gold transition-colors inline-flex items-center gap-2 tracking-wider"
+                data-cursor
+              >
+                <ArrowLeft size={18} aria-hidden="true" />
+                Back to Home
+              </Link>
+            </div>
           </section>
         </div>
       </main>

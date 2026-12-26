@@ -1274,10 +1274,10 @@ export function DemoAppShell({ onStatsChange }: DemoAppShellProps) {
                 </button>
 
                 <div className="flex items-center justify-between pt-2 border-t border-purple/30 font-oswald text-xs uppercase">
-                  <Link to="/privacy" className="text-gold underline hover:text-purpleLight">
+                  <Link to="/privacy/" className="text-gold underline hover:text-purpleLight">
                     Privacy Policy
                   </Link>
-                  <Link to="/terms" className="text-muted underline hover:text-gold">
+                  <Link to="/terms/" className="text-muted underline hover:text-gold">
                     Terms of Service
                   </Link>
                 </div>
