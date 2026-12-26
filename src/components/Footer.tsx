@@ -56,9 +56,9 @@ export function Footer() {
             <div className="flex flex-col">
               <span className="font-anton text-lg text-text mb-3 uppercase">For Nerds</span>
               <div className="flex flex-col gap-2 font-oswald text-sm">
-                <Link to="/live-drop" className="text-muted hover:text-gold uppercase w-fit" data-cursor>Live Drop</Link>
+                <Link to="/live-drop/" className="text-muted hover:text-gold uppercase w-fit" data-cursor>Live Drop</Link>
                 <a href="/#features" onClick={(e) => { e.preventDefault(); handleScroll('features') }} className="text-muted hover:text-gold uppercase w-fit" data-cursor>Features</a>
-                <Link to="/how-it-works" className="text-muted hover:text-gold uppercase w-fit" data-cursor>How It Works</Link>
+                <Link to="/how-it-works/" className="text-muted hover:text-gold uppercase w-fit" data-cursor>How It Works</Link>
               </div>
             </div>
 
@@ -66,8 +66,8 @@ export function Footer() {
             <div className="flex flex-col">
               <span className="font-anton text-lg text-text mb-3 uppercase">About</span>
               <div className="flex flex-col gap-2 font-oswald text-sm">
-                <Link to="/about" className="text-muted hover:text-gold uppercase w-fit" data-cursor>About Us</Link>
-                <Link to="/team" className="text-muted hover:text-gold uppercase w-fit" data-cursor>Team</Link>
+                <Link to="/about/" className="text-muted hover:text-gold uppercase w-fit" data-cursor>About Us</Link>
+                <Link to="/team/" className="text-muted hover:text-gold uppercase w-fit" data-cursor>Team</Link>
                 {/* [DRAFT FEATURE] Editorial link removed from footer. To reactivate, uncomment below:
                 <Link to="/editorial" className="text-muted hover:text-gold uppercase w-fit" data-cursor>Editorial &amp; Culture</Link>
                 */}
@@ -78,7 +78,7 @@ export function Footer() {
             <div className="flex flex-col">
               <span className="font-anton text-lg text-text mb-3 uppercase">Support</span>
               <div className="flex flex-col gap-2 font-oswald text-sm">
-                <Link to="/faq" className="text-muted hover:text-gold uppercase w-fit" data-cursor>FAQ</Link>
+                <Link to="/faq/" className="text-muted hover:text-gold uppercase w-fit" data-cursor>FAQ</Link>
                 <a href="/#contact" onClick={(e) => { e.preventDefault(); handleScroll('contact') }} className="text-muted hover:text-gold uppercase w-fit" data-cursor>Contact</a>
               </div>
             </div>
@@ -87,9 +87,9 @@ export function Footer() {
             <div className="flex flex-col">
               <span className="font-anton text-lg text-text mb-3 uppercase">Policies</span>
               <div className="flex flex-col gap-2 font-oswald text-sm">
-                <Link to="/terms" className="text-muted hover:text-gold uppercase w-fit" data-cursor>Terms of Service</Link>
-                <Link to="/privacy" className="text-muted hover:text-gold uppercase w-fit font-bold" data-cursor>Privacy Policy</Link>
-                <Link to="/guidelines" className="text-muted hover:text-gold uppercase w-fit" data-cursor>Content Guidelines</Link>
+                <Link to="/terms/" className="text-muted hover:text-gold uppercase w-fit" data-cursor>Terms of Service</Link>
+                <Link to="/privacy/" className="text-muted hover:text-gold uppercase w-fit font-bold" data-cursor>Privacy Policy</Link>
+                <Link to="/guidelines/" className="text-muted hover:text-gold uppercase w-fit" data-cursor>Content Guidelines</Link>
               </div>
             </div>
 

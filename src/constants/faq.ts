@@ -21,7 +21,7 @@ export const FAQ = [
   },
   {
     q: 'How do I report a problem?',
-    a: 'Use the contact form on this page or email us directly at support@memecapsule.wtf. We respond to every message.',
+    a: 'Use the contact form on our homepage or email us directly at support@memecapsule.wtf. We respond to every message.',
   },
   {
     q: 'Is my data collected?',

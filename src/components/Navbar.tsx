@@ -39,6 +39,7 @@ export function Navbar({ isHidden = false, isStuck = false }: NavbarProps) {
   const navRef = useRef<HTMLElement>(null)
   const location = useLocation()
   const navigate = useNavigate()
+  const normalizedPath = location.pathname.replace(/\/+$/, '') || '/'
 
   // Close menus on route change
   useEffect(() => {
@@ -115,11 +116,11 @@ export function Navbar({ isHidden = false, isStuck = false }: NavbarProps) {
       borderAccent: 'border-purple',
       desktopItems: [
         { label: 'Features', href: '/#features', scrollId: 'features' },
-        { label: 'How It Works', to: '/how-it-works', activeMatch: '/how-it-works' },
+        { label: 'How It Works', to: '/how-it-works/', activeMatch: '/how-it-works' },
       ],
       mobileItems: [
         { label: 'Features', href: '/#features', scrollId: 'features' },
-        { label: 'How It Works', to: '/how-it-works', activeMatch: '/how-it-works' },
+        { label: 'How It Works', to: '/how-it-works/', activeMatch: '/how-it-works' },
       ],
     },
     {
@@ -127,12 +128,12 @@ export function Navbar({ isHidden = false, isStuck = false }: NavbarProps) {
       label: 'About',
       borderAccent: 'border-gold',
       desktopItems: [
-        { label: 'About Us', to: '/about', activeMatch: '/about' },
-        { label: 'Team', to: '/team', activeMatch: '/team' },
+        { label: 'About Us', to: '/about/', activeMatch: '/about' },
+        { label: 'Team', to: '/team/', activeMatch: '/team' },
       ],
       mobileItems: [
-        { label: 'About Us', to: '/about', activeMatch: '/about' },
-        { label: 'Team', to: '/team', activeMatch: '/team' },
+        { label: 'About Us', to: '/about/', activeMatch: '/about' },
+        { label: 'Team', to: '/team/', activeMatch: '/team' },
       ],
     },
     {
@@ -140,11 +141,11 @@ export function Navbar({ isHidden = false, isStuck = false }: NavbarProps) {
       label: 'Support',
       borderAccent: 'border-purple',
       desktopItems: [
-        { label: 'FAQ', to: '/faq', activeMatch: '/faq' },
+        { label: 'FAQ', to: '/faq/', activeMatch: '/faq' },
         { label: 'Contact', href: '/#contact', scrollId: 'contact' },
       ],
       mobileItems: [
-        { label: 'FAQ', to: '/faq', activeMatch: '/faq' },
+        { label: 'FAQ', to: '/faq/', activeMatch: '/faq' },
         { label: 'Contact', href: '/#contact', scrollId: 'contact' },
       ],
     },
@@ -154,20 +155,20 @@ export function Navbar({ isHidden = false, isStuck = false }: NavbarProps) {
       borderAccent: 'border-pink',
       alignRight: true,
       desktopItems: [
-        { label: 'Terms of Service', to: '/terms', activeMatch: '/terms' },
-        { label: 'Privacy Policy', to: '/privacy', activeMatch: '/privacy' },
-        { label: 'Content Guidelines', to: '/guidelines', activeMatch: '/guidelines' },
+        { label: 'Terms of Service', to: '/terms/', activeMatch: '/terms' },
+        { label: 'Privacy Policy', to: '/privacy/', activeMatch: '/privacy' },
+        { label: 'Content Guidelines', to: '/guidelines/', activeMatch: '/guidelines' },
       ],
       mobileItems: [
-        { label: 'Terms of Service', to: '/terms', activeMatch: '/terms' },
-        { label: 'Privacy Policy', to: '/privacy', activeMatch: '/privacy' },
-        { label: 'Content Guidelines', to: '/guidelines', activeMatch: '/guidelines' },
+        { label: 'Terms of Service', to: '/terms/', activeMatch: '/terms' },
+        { label: 'Privacy Policy', to: '/privacy/', activeMatch: '/privacy' },
+        { label: 'Content Guidelines', to: '/guidelines/', activeMatch: '/guidelines' },
       ],
     },
   ]
 
   const isGroupActive = (group: NavGroup) =>
-    group.desktopItems.some((item) => item.activeMatch && location.pathname === item.activeMatch)
+    group.desktopItems.some((item) => item.activeMatch && normalizedPath === item.activeMatch)
 
   const renderDesktopMenuLink = (item: NavLinkItem, isLast: boolean) => {
     const borderClass = isLast ? '' : 'border-b border-purple/15'
@@ -187,7 +188,7 @@ export function Navbar({ isHidden = false, isStuck = false }: NavbarProps) {
         </a>
       )
     }
-    const isActive = item.activeMatch === location.pathname
+    const isActive = item.activeMatch === normalizedPath
     return (
       <Link
         key={item.label}
@@ -219,7 +220,7 @@ export function Navbar({ isHidden = false, isStuck = false }: NavbarProps) {
         </a>
       )
     }
-    const isActive = item.activeMatch === location.pathname
+    const isActive = item.activeMatch === normalizedPath
     return (
       <Link
         key={item.label}
@@ -289,10 +290,10 @@ export function Navbar({ isHidden = false, isStuck = false }: NavbarProps) {
 
               {/* 2. Live Drop */}
               <Link
-                to="/live-drop"
+                to="/live-drop/"
                 onClick={() => setOpenDropdown(null)}
                 className={`nav-link-anim whitespace-nowrap font-oswald text-sm lg:text-base uppercase font-semibold transition-colors ${
-                  location.pathname === '/live-drop' ? 'text-gold' : 'text-text hover:text-gold'
+                  normalizedPath === '/live-drop' ? 'text-gold' : 'text-text hover:text-gold'
                 }`}
                 data-cursor
               >
@@ -314,7 +315,7 @@ export function Navbar({ isHidden = false, isStuck = false }: NavbarProps) {
                     {group.key === 'about' ? (
                       <div className="inline-flex items-center">
                         <Link
-                          to="/about"
+                          to="/about/"
                           onClick={() => setOpenDropdown(null)}
                           className={`nav-link-anim font-oswald text-sm lg:text-base uppercase font-semibold transition-colors ${
                             active ? 'text-gold' : 'text-text hover:text-gold'
@@ -438,10 +439,10 @@ export function Navbar({ isHidden = false, isStuck = false }: NavbarProps) {
 
               {/* 2. Live Drop */}
               <Link
-                to="/live-drop"
+                to="/live-drop/"
                 onClick={() => setIsOpen(false)}
                 className={`font-oswald text-left uppercase font-bold text-lg p-3 border-b border-purple/30 hover:bg-surface hover:text-gold transition-colors flex items-center justify-between ${
-                  location.pathname === '/live-drop' ? 'text-gold' : 'text-text'
+                  normalizedPath === '/live-drop' ? 'text-gold' : 'text-text'
                 }`}
               >
                 <span>Live Drop</span>

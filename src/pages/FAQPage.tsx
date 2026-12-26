@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowLeft } from 'lucide-react'
+import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { Navbar } from '../components/Navbar'
 import { FAQ } from '../components/FAQ'
 import { Footer } from '../components/Footer'
@@ -10,6 +10,39 @@ import { Vignette } from '../components/Vignette'
 import { useScrollReveal } from '../hooks/useScrollReveal'
 import { useNavbarScroll } from '../hooks/useNavbarScroll'
 import { CONFIG, trackInstallClick } from '../constants/config'
+
+const EXPLORE_LINKS = [
+  {
+    title: 'How It Works',
+    desc: 'Zero-algorithm delivery and the 12-meme rolling prefetch engine.',
+    to: '/how-it-works/',
+  },
+  {
+    title: 'Live Meme Drop',
+    desc: 'Try random drops, reactions, and Meme Vault right in your browser.',
+    to: '/live-drop/',
+  },
+  {
+    title: 'Content Guidelines',
+    desc: 'NSFW filtering, moderation standards, and DMCA policy.',
+    to: '/guidelines/',
+  },
+  {
+    title: 'Privacy Policy',
+    desc: 'In-app data erasure, analytics, and DPDP compliance details.',
+    to: '/privacy/',
+  },
+  {
+    title: 'About Meme Capsule',
+    desc: 'The origin story, quick specs, and official verified channels.',
+    to: '/about/',
+  },
+  {
+    title: 'Meet the Team',
+    desc: 'The independent creators building Meme Capsule.',
+    to: '/team/',
+  },
+]
 
 export default function FAQPage() {
   useScrollReveal()
@@ -40,15 +73,53 @@ export default function FAQPage() {
             >
               Frequently Asked Questions
             </h1>
-            <h2 className="font-oswald font-bold text-gold text-lg uppercase tracking-wider mt-4">
+            <p className="font-oswald font-bold text-gold text-lg uppercase tracking-wider mt-4">
               Everything You Need to Know About Meme Capsule.
-            </h2>
+            </p>
+            <p className="font-oswald text-muted text-base max-w-2xl mx-auto mt-3">
+              Clear answers on Android compatibility, offline Meme Vault storage, sharing, safety filtering, and local data erasure.
+            </p>
             <div className="border-b-2 border-gold mt-8" />
           </div>
         </section>
 
         {/* ─── Full FAQ Accordion List ─── */}
         <FAQ />
+
+        {/* ─── Explore Related Pages ─── */}
+        <section className="py-14 px-4 bg-[#131313] border-t border-purple/20">
+          <div className="max-w-4xl mx-auto">
+            <div className="sec-marker">
+              <b>02</b> — EXPLORE MORE<span className="rule"></span>
+            </div>
+            <h2 className="font-anton text-3xl text-text uppercase mb-6">
+              More About Meme Capsule
+            </h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {EXPLORE_LINKS.map((item) => (
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  className="group border-2 border-purple/60 bg-surface p-4 hover:border-gold transition-colors flex flex-col justify-between"
+                  data-cursor
+                >
+                  <div>
+                    <h3 className="font-anton text-lg text-gold uppercase group-hover:text-purpleLight transition-colors">
+                      {item.title}
+                    </h3>
+                    <p className="font-oswald text-sm text-muted mt-1.5 leading-snug">
+                      {item.desc}
+                    </p>
+                  </div>
+                  <span className="mt-3 inline-flex items-center gap-1 font-oswald text-xs uppercase tracking-widest text-purpleLight group-hover:text-gold transition-colors">
+                    Open
+                    <ArrowRight size={13} aria-hidden="true" />
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
 
         {/* ─── Download CTA ─── */}
         <section className="py-16 px-4 bg-[#131313] border-t border-purple/20 text-center">
