@@ -23,6 +23,11 @@
   Link: <https://media.memecapsule.wtf>; rel=preconnect; crossorigin
   Link: <https://meme-capsule-eww.pages.dev>; rel=preconnect; crossorigin
 
+/live-drop/
+  Cache-Control: public, max-age=0, s-maxage=3600, stale-while-revalidate=86400
+  Link: <https://media.memecapsule.wtf>; rel=preconnect; crossorigin
+  Link: <https://meme-capsule-eww.pages.dev>; rel=preconnect; crossorigin
+
 # Hashed Vite build assets: 1 year immutable cache
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
