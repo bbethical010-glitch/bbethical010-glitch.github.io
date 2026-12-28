@@ -13,75 +13,85 @@ interface ScreenshotItem {
 }
 
 const SCREENSHOTS: ScreenshotItem[] = [
-  { 
-    id: 1, 
-    title: 'Home Screen', 
-    subtitle: 'Take The Risk • One Tap Drop', 
-    url: '/screenshots/page_02_home.jpg', 
-    webpUrl: '/screenshots/page_02_home.webp',
-    webpCardUrl: '/screenshots/page_02_home-560.webp',
-    avifUrl: '/screenshots/page_02_home.avif',
-    avifCardUrl: '/screenshots/page_02_home-560.avif',
+  {
+    id: 1,
+    title: 'One Tap. One Meme.',
+    subtitle: 'Skip the scroll and get quick laughs',
+    url: '/screenshots/01-one-tap-one-meme.jpg',
+    webpUrl: '/screenshots/01-one-tap-one-meme.webp',
+    webpCardUrl: '/screenshots/01-one-tap-one-meme-560.webp',
+    avifUrl: '/screenshots/01-one-tap-one-meme.avif',
+    avifCardUrl: '/screenshots/01-one-tap-one-meme-560.avif',
   },
-  { 
-    id: 2, 
-    title: 'Meme Loaded', 
-    subtitle: 'Default Drop View', 
-    url: '/screenshots/page_04_default.jpg', 
-    webpUrl: '/screenshots/page_04_default.webp',
-    webpCardUrl: '/screenshots/page_04_default-560.webp',
-    avifUrl: '/screenshots/page_04_default.avif',
-    avifCardUrl: '/screenshots/page_04_default-560.avif',
+  {
+    id: 2,
+    title: 'Tap for a Drop',
+    subtitle: 'Hit the button for a fresh surprise',
+    url: '/screenshots/02-tap-for-a-drop.jpg',
+    webpUrl: '/screenshots/02-tap-for-a-drop.webp',
+    webpCardUrl: '/screenshots/02-tap-for-a-drop-560.webp',
+    avifUrl: '/screenshots/02-tap-for-a-drop.avif',
+    avifCardUrl: '/screenshots/02-tap-for-a-drop-560.avif',
   },
-  { 
-    id: 3, 
-    title: 'Share Meme', 
-    subtitle: 'Multi-App Quick Share Sheet', 
-    url: '/screenshots/page_08_share.jpg', 
-    webpUrl: '/screenshots/page_08_share.webp',
-    webpCardUrl: '/screenshots/page_08_share-560.webp',
-    avifUrl: '/screenshots/page_08_share.avif',
-    avifCardUrl: '/screenshots/page_08_share-560.avif',
+  {
+    id: 3,
+    title: 'React Your Way',
+    subtitle: 'Hold like to pick a reaction',
+    url: '/screenshots/03-react-your-way.jpg',
+    webpUrl: '/screenshots/03-react-your-way.webp',
+    webpCardUrl: '/screenshots/03-react-your-way-560.webp',
+    avifUrl: '/screenshots/03-react-your-way.avif',
+    avifCardUrl: '/screenshots/03-react-your-way-560.avif',
   },
-  { 
-    id: 4, 
-    title: 'Pin to Mood Board', 
-    subtitle: 'One-Tap Custom Board Pinning', 
-    url: '/screenshots/page_11_pin_sheet.jpg', 
-    webpUrl: '/screenshots/page_11_pin_sheet.webp',
-    webpCardUrl: '/screenshots/page_11_pin_sheet-560.webp',
-    avifUrl: '/screenshots/page_11_pin_sheet.avif',
-    avifCardUrl: '/screenshots/page_11_pin_sheet-560.avif',
+  {
+    id: 4,
+    title: 'Save Your Favorites',
+    subtitle: 'Keep every favorite meme in one place',
+    url: '/screenshots/04-save-your-favorites.jpg',
+    webpUrl: '/screenshots/04-save-your-favorites.webp',
+    webpCardUrl: '/screenshots/04-save-your-favorites-560.webp',
+    avifUrl: '/screenshots/04-save-your-favorites.avif',
+    avifCardUrl: '/screenshots/04-save-your-favorites-560.avif',
   },
-  { 
-    id: 5, 
-    title: 'Meme Vault', 
-    subtitle: 'Phone Gallery Grid & Filters', 
-    url: '/screenshots/page_09_vault_tab.jpg', 
-    webpUrl: '/screenshots/page_09_vault_tab.webp',
-    webpCardUrl: '/screenshots/page_09_vault_tab-560.webp',
-    avifUrl: '/screenshots/page_09_vault_tab.avif',
-    avifCardUrl: '/screenshots/page_09_vault_tab-560.avif',
+  {
+    id: 5,
+    title: 'Swipe Your Vault',
+    subtitle: 'Browse saved memes in a clean gallery',
+    url: '/screenshots/05-swipe-your-vault.jpg',
+    webpUrl: '/screenshots/05-swipe-your-vault.webp',
+    webpCardUrl: '/screenshots/05-swipe-your-vault-560.webp',
+    avifUrl: '/screenshots/05-swipe-your-vault.avif',
+    avifCardUrl: '/screenshots/05-swipe-your-vault-560.avif',
   },
-  { 
-    id: 6, 
-    title: 'Vault Gallery Viewer', 
-    subtitle: 'Swipe Pager & Filmstrip', 
-    url: '/screenshots/page_12_vault_preview.jpg', 
-    webpUrl: '/screenshots/page_12_vault_preview.webp',
-    webpCardUrl: '/screenshots/page_12_vault_preview-560.webp',
-    avifUrl: '/screenshots/page_12_vault_preview.avif',
-    avifCardUrl: '/screenshots/page_12_vault_preview-560.avif',
+  {
+    id: 6,
+    title: 'Group by Mood',
+    subtitle: 'Pin memes into neat themed boards',
+    url: '/screenshots/06-group-by-mood.jpg',
+    webpUrl: '/screenshots/06-group-by-mood.webp',
+    webpCardUrl: '/screenshots/06-group-by-mood-560.webp',
+    avifUrl: '/screenshots/06-group-by-mood.avif',
+    avifCardUrl: '/screenshots/06-group-by-mood-560.avif',
   },
-  { 
-    id: 7, 
-    title: 'Mood Boards', 
-    subtitle: 'Personal Archive & Pinboards', 
-    url: '/screenshots/page_10_moodboards.jpg', 
-    webpUrl: '/screenshots/page_10_moodboards.webp',
-    webpCardUrl: '/screenshots/page_10_moodboards-560.webp',
-    avifUrl: '/screenshots/page_10_moodboards.avif',
-    avifCardUrl: '/screenshots/page_10_moodboards-560.avif',
+  {
+    id: 7,
+    title: 'Pick Any Color',
+    subtitle: 'Name a board and pick its color',
+    url: '/screenshots/07-pick-any-color.jpg',
+    webpUrl: '/screenshots/07-pick-any-color.webp',
+    webpCardUrl: '/screenshots/07-pick-any-color-560.webp',
+    avifUrl: '/screenshots/07-pick-any-color.avif',
+    avifCardUrl: '/screenshots/07-pick-any-color-560.avif',
+  },
+  {
+    id: 8,
+    title: 'Switch Your Theme',
+    subtitle: 'Change the look with five color kits',
+    url: '/screenshots/08-switch-your-theme.jpg',
+    webpUrl: '/screenshots/08-switch-your-theme.webp',
+    webpCardUrl: '/screenshots/08-switch-your-theme-560.webp',
+    avifUrl: '/screenshots/08-switch-your-theme.avif',
+    avifCardUrl: '/screenshots/08-switch-your-theme-560.avif',
   },
 ]
 
@@ -129,69 +139,51 @@ function PhoneMockup({ item, onClick, delay }: { item: ScreenshotItem, onClick: 
         onMouseLeave={handleMouseLeave}
         onMouseEnter={handleMouseEnter}
       >
-        {/* Realistic Android Phone Frame */}
+        {/* Poster Card (images already include phone bezel & headline) */}
         <div 
           ref={ref}
-          className="relative w-[240px] md:w-[280px] rounded-[2.5rem] border-[10px] border-[#18181b] bg-[#09090b] transition-transform duration-150 ease-out preserve-3d"
+          className="relative w-[240px] md:w-[280px] aspect-[9/16] rounded-none border-[3px] border-purple bg-[#131313] overflow-hidden transition-transform duration-150 ease-out preserve-3d"
           style={{ 
             boxShadow: isHovered 
-              ? '25px 25px 0px -10px #f4c300, 0 0 0 2px rgba(155,48,255,0.8)' // Neo-brutalist harsh shadow on hover
-              : '10px 10px 30px -10px rgba(0,0,0,0.8)' 
+              ? '14px 14px 0px #f4c300, 0 0 0 2px rgba(155,48,255,0.9)'
+              : '8px 8px 0px rgba(155,48,255,0.35)'
           }}
         >
-          {/* Phone Screen */}
-          <div className="w-full bg-[#131313] relative rounded-[1.75rem] overflow-hidden flex flex-col">
-            {/* Top Camera Punch-hole Bezel Strip */}
-            <div className="w-full h-6 bg-[#131313] flex items-center justify-center shrink-0 z-20">
-              <div className="w-3.5 h-3.5 bg-[#09090b] rounded-full border border-[#27272a] shadow-inner flex items-center justify-center">
-                <div className="w-1.5 h-1.5 bg-[#18181b] rounded-full"></div>
-              </div>
-            </div>
-
-            <div className="w-full aspect-[1080/2220] bg-[#1c1b1b] relative overflow-hidden">
-              <picture>
-                <source
-                  srcSet={`${item.avifCardUrl} 560w, ${item.avifUrl} 1080w`}
-                  sizes="(min-width: 768px) 280px, 240px"
-                  type="image/avif"
-                />
-                <source
-                  srcSet={`${item.webpCardUrl} 560w, ${item.webpUrl} 1080w`}
-                  sizes="(min-width: 768px) 280px, 240px"
-                  type="image/webp"
-                />
-                <img 
-                  src={item.webpCardUrl} 
-                  alt={`${item.title} — Meme Capsule Android App Screenshot`} 
-                  className="w-full h-full object-cover select-none pointer-events-none"
-                  loading="lazy"
-                  decoding="async"
-                  width="560"
-                  height="1152"
-                />
-              </picture>
-              
-              {/* Hover Action Overlay */}
-              <div 
-                className={`absolute inset-0 bg-purple/30 backdrop-blur-[2px] flex items-center justify-center transition-opacity duration-300 ${isHovered ? 'opacity-100' : 'opacity-0'}`}
-              >
-                <div className="bg-gold text-bg p-4 rounded-none border-2 border-purple shadow-[4px_4px_0px_#dd0061] transform transition-transform duration-300 translate-z-10 group-hover:scale-110">
-                  <ZoomIn size={28} strokeWidth={2.5} />
-                </div>
-              </div>
+          <picture>
+            <source
+              srcSet={`${item.avifCardUrl} 560w, ${item.avifUrl} 1080w`}
+              sizes="(min-width: 768px) 280px, 240px"
+              type="image/avif"
+            />
+            <source
+              srcSet={`${item.webpCardUrl} 560w, ${item.webpUrl} 1080w`}
+              sizes="(min-width: 768px) 280px, 240px"
+              type="image/webp"
+            />
+            <img 
+              src={item.webpCardUrl} 
+              alt={`${item.title} — ${item.subtitle} | Meme Capsule Android App`} 
+              className="w-full h-full object-cover select-none pointer-events-none"
+              loading="lazy"
+              decoding="async"
+              width="560"
+              height="996"
+            />
+          </picture>
+          
+          {/* Hover Action Overlay */}
+          <div 
+            className={`absolute inset-0 bg-purple/25 backdrop-blur-[2px] flex items-center justify-center transition-opacity duration-300 ${isHovered ? 'opacity-100' : 'opacity-0'}`}
+          >
+            <div className="bg-gold text-bg p-4 rounded-none border-2 border-purple shadow-[4px_4px_0px_#dd0061] transform transition-transform duration-300 translate-z-10 group-hover:scale-110">
+              <ZoomIn size={28} strokeWidth={2.5} />
             </div>
           </div>
-
-          {/* Hardware Buttons */}
-          {/* Power Button */}
-          <div className="absolute -right-[13px] top-[120px] w-[3px] h-[45px] bg-[#18181b] rounded-r-md border-r border-t border-b border-[#27272a]"></div>
-          {/* Volume Buttons */}
-          <div className="absolute -left-[13px] top-[100px] w-[3px] h-[80px] bg-[#18181b] rounded-l-md border-l border-t border-b border-[#27272a]"></div>
         </div>
       </div>
       
-      {/* Title Below Phone */}
-      <div className="mt-8 text-center transition-transform duration-300 group-hover:translate-y-2">
+      {/* Title Below Card */}
+      <div className="mt-6 text-center transition-transform duration-300 group-hover:translate-y-1">
         <span className="font-anton font-bold text-xl text-text uppercase tracking-widest group-hover:text-gold transition-colors block">
           {item.title}
         </span>
@@ -370,25 +362,27 @@ export function Screenshots() {
 
           {/* Large Image Container */}
           <div 
-            className="relative h-full max-h-[90vh] aspect-[1080/2220] rounded-[2rem] border-[6px] border-purple overflow-hidden shadow-[0_0_80px_rgba(155,48,255,0.4)]"
+            className="relative flex flex-col max-h-[92vh] max-w-[92vw] rounded-none border-[4px] border-purple bg-[#131313] overflow-hidden shadow-[0_0_80px_rgba(155,48,255,0.4)]"
             onClick={(e) => e.stopPropagation()} // Prevent close when clicking image
           >
-            <picture>
-              <source srcSet={selectedItem.avifUrl} type="image/avif" />
-              <source srcSet={selectedItem.webpUrl} type="image/webp" />
-              <img 
-                src={selectedItem.url} 
-                alt={`${selectedItem.title} — Meme Capsule Android App Screenshot`} 
-                className="w-full h-full object-cover"
-                loading="lazy"
-                decoding="async"
-                width="1080"
-                height="2220"
-              />
-            </picture>
-            {/* Title Bar at bottom */}
-            <div className="absolute bottom-0 left-0 right-0 bg-[#131313]/90 backdrop-blur-md p-6 border-t-[3px] border-purple text-center">
-              <span className="font-anton text-2xl sm:text-3xl text-gold uppercase tracking-widest block">{selectedItem.title}</span>
+            <div className="flex items-center justify-center bg-[#131313]">
+              <picture>
+                <source srcSet={selectedItem.avifUrl} type="image/avif" />
+                <source srcSet={selectedItem.webpUrl} type="image/webp" />
+                <img 
+                  src={selectedItem.url} 
+                  alt={`${selectedItem.title} — ${selectedItem.subtitle} | Meme Capsule Android App`} 
+                  className="max-h-[78vh] w-auto aspect-[9/16] object-contain"
+                  loading="eager"
+                  decoding="async"
+                  width="1080"
+                  height="1920"
+                />
+              </picture>
+            </div>
+            {/* Title Bar below image */}
+            <div className="bg-[#131313] px-6 py-4 border-t-[3px] border-purple text-center shrink-0">
+              <span className="font-anton text-xl sm:text-2xl text-gold uppercase tracking-widest block">{selectedItem.title}</span>
               <span className="font-mono text-xs sm:text-sm text-text/80 uppercase mt-1 tracking-wider block">{selectedItem.subtitle}</span>
             </div>
           </div>
