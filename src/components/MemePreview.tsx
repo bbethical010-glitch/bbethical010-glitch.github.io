@@ -27,92 +27,96 @@ export function MemePreview() {
   const batchStartedRef = useRef(false)
 
   /**
-   * Fetches a single unique meme from the API (or fallback), sniffing dimensions.
+   * Fetches a single unique meme from the API (or fallback), sniffing dimensions once.
    */
-  const fetchSingleMeme = useCallback(async (retriesLeft = 3): Promise<MemeItem> => {
-    try {
-      const res = await fetch(`${CONFIG.apiBase}/api/random-meme`)
-      if (!res.ok) throw new Error(`HTTP error ${res.status}`)
+  const fetchSingleMeme = useCallback(
+    async (retriesLeft = 3, signal?: AbortSignal): Promise<MemeItem | null> => {
+      try {
+        const res = await fetch(`${CONFIG.apiBase}/api/random-meme`, {
+          cache: 'no-store',
+          signal,
+        })
+        if (!res.ok) throw new Error(`HTTP error ${res.status}`)
 
-      const data = await res.json()
-      const item = data?.meme || data
+        const data = await res.json()
+        const item = data?.meme || data
 
-      const url = item?.url || item?.imageUrl
-      const title = item?.title || 'Capsule Drop'
-      const rarity = item?.rarity || 'Common'
-      const category = item?.category || 'Synced'
-      const id = item?.id || `meme-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`
+        const url = item?.url || item?.imageUrl
+        const title = item?.title || 'Capsule Drop'
+        const rarity = item?.rarity || 'Common'
+        const category = item?.category || 'Synced'
+        const id = item?.id || `meme-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`
 
-      // De-duplication check within current session
-      if (seenIds.current.has(id) && retriesLeft > 0) {
-        return await fetchSingleMeme(retriesLeft - 1)
+        // De-duplication check within current session
+        if (seenIds.current.has(id) && retriesLeft > 0) {
+          return await fetchSingleMeme(retriesLeft - 1, signal)
+        }
+
+        seenIds.current.add(id)
+
+        const apiW = Number(item?.width || item?.naturalWidth)
+        const apiH = Number(item?.height || item?.naturalHeight)
+        const dims =
+          apiW > 0 && apiH > 0
+            ? { width: apiW, height: apiH }
+            : await sniffImageDimensions(url)
+
+        return {
+          id,
+          url,
+          title,
+          rarity,
+          category,
+          naturalWidth: dims.width,
+          naturalHeight: dims.height,
+        }
+      } catch (err) {
+        if (err instanceof DOMException && err.name === 'AbortError') return null
+        // Gracefully fall back to local curated Cloudflare R2 backup array
+        const availableFallbacks = FALLBACK_MEMES.filter(
+          (fb) => !seenIds.current.has(`fb-url:${fb.url}`)
+        )
+        const pool = availableFallbacks.length > 0 ? availableFallbacks : FALLBACK_MEMES
+        const chosen = pool[Math.floor(Math.random() * pool.length)]
+        seenIds.current.add(`fb-url:${chosen.url}`)
+        const fallbackId = `fb-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`
+
+        seenIds.current.add(fallbackId)
+
+        // Pre-sniff fallback dimensions
+        const dims = await sniffImageDimensions(chosen.url)
+
+        return {
+          ...chosen,
+          id: fallbackId,
+          naturalWidth: dims.width,
+          naturalHeight: dims.height,
+        }
       }
-
-      seenIds.current.add(id)
-
-      // Pre-sniff dimensions for instant canvas sizing (with 1.5s timeout)
-      const dims = await sniffImageDimensions(url)
-
-      return {
-        id,
-        url,
-        title,
-        rarity,
-        category,
-        naturalWidth: dims.width,
-        naturalHeight: dims.height,
-      }
-    } catch {
-      // Gracefully fall back to local curated Cloudflare R2 backup array
-      const availableFallbacks = FALLBACK_MEMES.filter(
-        (_, i) => !seenIds.current.has(`fb-${i}`)
-      )
-      const pool = availableFallbacks.length > 0 ? availableFallbacks : FALLBACK_MEMES
-      const chosen = pool[Math.floor(Math.random() * pool.length)]
-      const fallbackId = `fb-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`
-
-      seenIds.current.add(fallbackId)
-
-      // Pre-sniff fallback dimensions
-      const dims = await sniffImageDimensions(chosen.url)
-
-      return {
-        ...chosen,
-        id: fallbackId,
-        naturalWidth: dims.width,
-        naturalHeight: dims.height,
-      }
-    }
-  }, [])
+    },
+    []
+  )
 
   /**
    * Batch load all 10 memes concurrently on component mount.
-   * All 10 memes are fetched and their image assets are cached in browser memory upfront.
+   * Dimension sniffing warms the browser cache once per chosen URL (no duplicate preloads).
    */
   useEffect(() => {
     if (batchStartedRef.current) return
     batchStartedRef.current = true
 
-    // 1. Immediately warm browser cache for all 10 fallback images
-    FALLBACK_MEMES.forEach((fb) => {
-      const img = new Image()
-      img.src = fb.url
-    })
-
-    // 2. Concurrently batch-fetch all 10 candidate memes from Cloudflare edge API
+    const controller = new AbortController()
     let isCancelled = false
 
     const loadAllMemesBatch = async () => {
       try {
-        const fetchPromises = Array.from({ length: MAX_SESSION_MEMES }, () => fetchSingleMeme())
-        const batchResults = await Promise.all(fetchPromises)
+        const fetchPromises = Array.from({ length: MAX_SESSION_MEMES }, () =>
+          fetchSingleMeme(3, controller.signal)
+        )
+        const rawResults = await Promise.all(fetchPromises)
+        const batchResults = rawResults.filter((m): m is MemeItem => m !== null)
 
         if (!isCancelled && batchResults.length === MAX_SESSION_MEMES) {
-          // Pre-cache newly fetched image assets
-          batchResults.forEach((m) => {
-            const img = new Image()
-            img.src = m.url
-          })
           setQueue(batchResults)
         }
       } catch (err) {
@@ -124,6 +128,7 @@ export function MemePreview() {
 
     return () => {
       isCancelled = true
+      controller.abort()
     }
   }, [fetchSingleMeme])
 

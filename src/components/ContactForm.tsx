@@ -31,6 +31,9 @@ export function ContactForm() {
       _hp: (formData.get('_hp') as string)?.trim() || '',
     }
 
+    const controller = new AbortController()
+    const timeoutId = setTimeout(() => controller.abort(), 12000)
+
     try {
       const res = await fetch(`${CONFIG.apiBase}/api/contact`, {
         method: 'POST',
@@ -38,6 +41,7 @@ export function ContactForm() {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify(payload),
+        signal: controller.signal,
       })
 
       const data = (await res.json()) as { success?: boolean; error?: string }
@@ -47,9 +51,17 @@ export function ContactForm() {
       }
 
       setStatus('success')
-    } catch (err: any) {
-      setErrorMessage(err.message || 'Something went wrong. Please check your network and try again.')
+    } catch (err: unknown) {
+      const message =
+        err instanceof DOMException && err.name === 'AbortError'
+          ? 'Request timed out. Your message is still here — please try again.'
+          : err instanceof Error
+            ? err.message
+            : 'Something went wrong. Please check your network and try again.'
+      setErrorMessage(message)
       setStatus('error')
+    } finally {
+      clearTimeout(timeoutId)
     }
   }
 
@@ -80,7 +92,7 @@ export function ContactForm() {
             </button>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+          <form onSubmit={handleSubmit} aria-busy={status === 'submitting'} className="flex flex-col gap-5">
             {/* Honeypot field for bot deterrence */}
             <input
               type="text"
@@ -93,6 +105,8 @@ export function ContactForm() {
 
             {status === 'error' && (
               <div
+                role="alert"
+                aria-live="assertive"
                 className="neo-card bg-surface p-4 text-left border-2 border-pink text-pink font-oswald text-sm"
                 style={{ boxShadow: '4px 4px 0px #dd0061' }}
               >

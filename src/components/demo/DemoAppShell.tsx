@@ -121,6 +121,8 @@ export function DemoAppShell({ onStatsChange }: DemoAppShellProps) {
   const stackRef = useRef<MemeStackHandle>(null)
   const seenIds = useRef<Set<string>>(new Set())
   const batchStartedRef = useRef(false)
+  const downloadsUsedRef = useRef(0)
+  const downloadingRef = useRef(false)
   const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const longPressTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
@@ -150,58 +152,70 @@ export function DemoAppShell({ onStatsChange }: DemoAppShellProps) {
     onStatsChange,
   ])
 
-  const fetchSingleMeme = useCallback(async (retriesLeft = 3): Promise<MemeItem> => {
-    try {
-      const res = await fetch(`${CONFIG.apiBase}/api/random-meme`)
-      if (!res.ok) throw new Error(`HTTP ${res.status}`)
-      const data = await res.json()
-      const item = data?.meme || data
-      const url = item?.url || item?.imageUrl
-      const title = item?.title || 'Capsule Drop'
-      const rarity = item?.rarity || 'Common'
-      const category = item?.category || 'Synced'
-      const id = item?.id || `meme-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`
+  const fetchSingleMeme = useCallback(
+    async (retriesLeft = 3, signal?: AbortSignal): Promise<MemeItem | null> => {
+      try {
+        const res = await fetch(`${CONFIG.apiBase}/api/random-meme`, {
+          cache: 'no-store',
+          signal,
+        })
+        if (!res.ok) throw new Error(`HTTP ${res.status}`)
+        const data = await res.json()
+        const item = data?.meme || data
+        const url = item?.url || item?.imageUrl
+        const title = item?.title || 'Capsule Drop'
+        const rarity = item?.rarity || 'Common'
+        const category = item?.category || 'Synced'
+        const id = item?.id || `meme-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`
 
-      if (seenIds.current.has(id) && retriesLeft > 0) {
-        return await fetchSingleMeme(retriesLeft - 1)
-      }
-      seenIds.current.add(id)
-      const dims = await sniffImageDimensions(url)
-      return { id, url, title, rarity, category, naturalWidth: dims.width, naturalHeight: dims.height }
-    } catch {
-      const chosen = FALLBACK_MEMES[Math.floor(Math.random() * FALLBACK_MEMES.length)]
-      const fallbackId = `fb-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`
-      const dims = await sniffImageDimensions(chosen.url)
-      return {
-        ...chosen,
-        id: fallbackId,
-        naturalWidth: dims.width,
-        naturalHeight: dims.height,
-      }
-    }
-  }, [])
+        if (seenIds.current.has(id) && retriesLeft > 0) {
+          return await fetchSingleMeme(retriesLeft - 1, signal)
+        }
+        seenIds.current.add(id)
 
-  // Prefetch 12 candidate memes concurrently on mount
+        const apiW = Number(item?.width || item?.naturalWidth)
+        const apiH = Number(item?.height || item?.naturalHeight)
+        const dims =
+          apiW > 0 && apiH > 0
+            ? { width: apiW, height: apiH }
+            : await sniffImageDimensions(url)
+
+        return { id, url, title, rarity, category, naturalWidth: dims.width, naturalHeight: dims.height }
+      } catch (err) {
+        if (err instanceof DOMException && err.name === 'AbortError') return null
+        const availableFallbacks = FALLBACK_MEMES.filter(
+          (fb) => !seenIds.current.has(`fb-url:${fb.url}`)
+        )
+        const pool = availableFallbacks.length > 0 ? availableFallbacks : FALLBACK_MEMES
+        const chosen = pool[Math.floor(Math.random() * pool.length)]
+        seenIds.current.add(`fb-url:${chosen.url}`)
+        const fallbackId = `fb-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`
+        const dims = await sniffImageDimensions(chosen.url)
+        return {
+          ...chosen,
+          id: fallbackId,
+          naturalWidth: dims.width,
+          naturalHeight: dims.height,
+        }
+      }
+    },
+    []
+  )
+
+  // Prefetch 10 candidate memes concurrently on mount (no duplicate fallback/image downloads)
   useEffect(() => {
     if (batchStartedRef.current) return
     batchStartedRef.current = true
+    const controller = new AbortController()
     let cancelled = false
-
-    FALLBACK_MEMES.forEach((fb) => {
-      const img = new Image()
-      img.src = fb.url
-    })
 
     const loadBatch = async () => {
       try {
-        const results = await Promise.all(
-          Array.from({ length: TOTAL_POOL_SIZE }, () => fetchSingleMeme())
+        const rawResults = await Promise.all(
+          Array.from({ length: TOTAL_POOL_SIZE }, () => fetchSingleMeme(3, controller.signal))
         )
+        const results = rawResults.filter((m): m is MemeItem => m !== null)
         if (!cancelled && results.length === TOTAL_POOL_SIZE) {
-          results.forEach((m) => {
-            const img = new Image()
-            img.src = m.url
-          })
           setQueue(results)
         }
       } catch {
@@ -212,6 +226,7 @@ export function DemoAppShell({ onStatsChange }: DemoAppShellProps) {
 
     return () => {
       cancelled = true
+      controller.abort()
     }
   }, [fetchSingleMeme])
 
@@ -356,7 +371,8 @@ export function DemoAppShell({ onStatsChange }: DemoAppShellProps) {
   }
 
   const handleDownloadMeme = async (meme: MemeItem) => {
-    if (downloadsUsed >= DEMO_LIMITS.maxDownloads) {
+    if (downloadingRef.current) return
+    if (downloadsUsedRef.current >= DEMO_LIMITS.maxDownloads) {
       setLimitPrompt({
         title: `DEMO DOWNLOADS USED (${DEMO_LIMITS.maxDownloads}/${DEMO_LIMITS.maxDownloads})`,
         message: `Web demo allows ${DEMO_LIMITS.maxDownloads} downloads per session. Install the Android app for direct MediaStore saving into Pictures/Meme Capsule with zero watermarks.`,
@@ -364,9 +380,14 @@ export function DemoAppShell({ onStatsChange }: DemoAppShellProps) {
       })
       return
     }
-    setDownloadsUsed((prev) => prev + 1)
+    downloadingRef.current = true
+    const nextCount = downloadsUsedRef.current + 1
+    downloadsUsedRef.current = nextCount
+    setDownloadsUsed(nextCount)
+    showToast(`DOWNLOADING... (${nextCount}/${DEMO_LIMITS.maxDownloads} DEMO)`)
     try {
       const response = await fetch(meme.url)
+      if (!response.ok) throw new Error(`HTTP ${response.status}`)
       const blob = await response.blob()
       const objectUrl = URL.createObjectURL(blob)
       const a = document.createElement('a')
@@ -376,10 +397,19 @@ export function DemoAppShell({ onStatsChange }: DemoAppShellProps) {
       a.click()
       document.body.removeChild(a)
       URL.revokeObjectURL(objectUrl)
-      showToast(`DOWNLOADED! (${downloadsUsed + 1}/${DEMO_LIMITS.maxDownloads} DEMO)`)
+      showToast(`DOWNLOADED! (${nextCount}/${DEMO_LIMITS.maxDownloads} DEMO)`)
     } catch {
-      window.open(meme.url, '_blank', 'noopener,noreferrer')
-      showToast(`OPENED IMAGE (${downloadsUsed + 1}/${DEMO_LIMITS.maxDownloads} DEMO)`)
+      const opened = window.open(meme.url, '_blank', 'noopener,noreferrer')
+      if (opened) {
+        showToast(`OPENED IMAGE (${nextCount}/${DEMO_LIMITS.maxDownloads} DEMO)`)
+      } else {
+        // Roll back optimistic count if both fetch and tab fallback failed
+        downloadsUsedRef.current = Math.max(0, nextCount - 1)
+        setDownloadsUsed(downloadsUsedRef.current)
+        showToast('DOWNLOAD FAILED — TRY AGAIN')
+      }
+    } finally {
+      downloadingRef.current = false
     }
   }
 
@@ -892,7 +922,15 @@ export function DemoAppShell({ onStatsChange }: DemoAppShellProps) {
                       onClick={() => setLightboxMeme(m)}
                       className="aspect-square bg-black overflow-hidden block w-full"
                     >
-                      <img src={m.url} alt={m.title || 'Saved meme'} loading="lazy" decoding="async" className="w-full h-full object-cover" />
+                      <img
+                        src={m.url}
+                        alt={m.title || 'Saved meme'}
+                        width={m.naturalWidth || 400}
+                        height={m.naturalHeight || 400}
+                        loading="lazy"
+                        decoding="async"
+                        className="w-full h-full object-cover"
+                      />
                     </button>
                     <div className="flex items-center justify-between p-1.5 border-t border-purple/30">
                       <button
@@ -1070,7 +1108,15 @@ export function DemoAppShell({ onStatsChange }: DemoAppShellProps) {
                       onClick={() => setLightboxMeme(meme)}
                       className="aspect-square bg-black overflow-hidden block w-full"
                     >
-                      <img src={meme.url} alt={meme.title || 'Pinned meme'} loading="lazy" decoding="async" className="w-full h-full object-cover" />
+                      <img
+                        src={meme.url}
+                        alt={meme.title || 'Pinned meme'}
+                        width={meme.naturalWidth || 400}
+                        height={meme.naturalHeight || 400}
+                        loading="lazy"
+                        decoding="async"
+                        className="w-full h-full object-cover"
+                      />
                     </button>
                     <div className="p-2 flex items-center justify-between border-t border-gold/25">
                       <span className="font-oswald text-[10px] text-gold uppercase truncate">
@@ -1354,6 +1400,8 @@ export function DemoAppShell({ onStatsChange }: DemoAppShellProps) {
             <img
               src={lightboxMeme.url}
               alt={lightboxMeme.title || 'Saved meme preview'}
+              width={lightboxMeme.naturalWidth || 400}
+              height={lightboxMeme.naturalHeight || 500}
               loading="lazy"
               decoding="async"
               className="w-full max-h-[65vh] object-contain bg-black"

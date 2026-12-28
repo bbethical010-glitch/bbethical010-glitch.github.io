@@ -234,7 +234,8 @@ function MemberPortraitFrame({
           alt={`Portrait of ${member.name}, ${member.title} at Meme Capsule`}
           width={800}
           height={800}
-          loading={isFirst ? undefined : 'lazy'}
+          loading={isFirst ? 'eager' : 'lazy'}
+          fetchPriority={isFirst ? 'high' : undefined}
           decoding="async"
           className="w-full h-full object-cover rounded-none block group-hover:grayscale transition-all duration-300 motion-reduce:transition-none"
         />

@@ -107,7 +107,7 @@ export function Hero() {
             className="google-play-badge-btn inline-block"
             data-cursor
           >
-            <img src="/google-play-badge.svg" alt="Get it on Google Play" className="h-[64px] md:h-[72px] w-auto" width="180" height="53" />
+            <img src="/google-play-badge.svg" alt="Get it on Google Play" className="h-[64px] md:h-[72px] w-auto" width="180" height="53" decoding="async" />
           </a>
           <Link to="/live-drop" className="neo-button-secondary px-8 py-4 text-lg inline-block" data-cursor>
             See it in Action

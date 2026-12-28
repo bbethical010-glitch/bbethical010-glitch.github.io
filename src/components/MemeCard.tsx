@@ -17,25 +17,13 @@ interface MemeCardProps {
 }
 
 export function MemeCard({ meme, isFront = false, onDimensionsLoaded }: MemeCardProps) {
-  const [loaded, setLoaded] = useState(() => {
-    if (!meme?.url || typeof window === 'undefined') return false
-    const testImg = new Image()
-    testImg.src = meme.url
-    return testImg.complete && testImg.naturalWidth > 0
-  })
+  const [loaded, setLoaded] = useState(false)
   const [error, setError] = useState(false)
 
   useEffect(() => {
-    if (!meme?.url) return
-
-    // Quick check if already cached in browser
-    const testImg = new Image()
-    testImg.src = meme.url
-    if (testImg.complete && testImg.naturalWidth > 0) {
-      setLoaded(true)
-      onDimensionsLoaded?.(meme.id, testImg.naturalWidth, testImg.naturalHeight)
-    }
-  }, [meme?.url, meme?.id, onDimensionsLoaded])
+    setLoaded(false)
+    setError(false)
+  }, [meme?.url])
 
   // Watchdog timer (1.5s) to prevent permanent stuck loading state
   useEffect(() => {
@@ -68,6 +56,8 @@ export function MemeCard({ meme, isFront = false, onDimensionsLoaded }: MemeCard
       <img
         src={meme.url}
         alt={meme.title || 'Meme Capsule Drop'}
+        width={meme.naturalWidth || 400}
+        height={meme.naturalHeight || 500}
         loading={isFront ? 'eager' : 'lazy'}
         decoding="async"
         fetchPriority={isFront ? 'high' : 'low'}
